@@ -2,14 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Univariate Viz — Exercises – COMP/STAT212 Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -534,14 +539,14 @@ cookieconsent.run({
 <section id="setup" class="level2"><h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <p>Load the data first.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co"># Import data</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a>hikes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/high_peaks.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Import data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>hikes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/high_peaks.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="exercise-1-research-questions" class="level2"><h2 class="anchored" data-anchor-id="exercise-1-research-questions">Exercise 1: Research Questions</h2>
 <p>Let’s dig into the <code>hikes</code> data, starting with the <code>elevation</code> and difficulty <code>ratings</code> of the hikes:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="fu">head</span>(hikes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">head</span>(hikes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>             peak elevation difficulty ascent length time    rating
 1     Mt. Marcy        5344          5   3166   14.8 10.0  moderate
@@ -558,14 +563,14 @@ cookieconsent.run({
 </ol></section><section id="exercise-2-load-tidyverse" class="level2"><h2 class="anchored" data-anchor-id="exercise-2-load-tidyverse">Exercise 2: Load tidyverse</h2>
 <p>We’ll address the above questions using <code>ggplot</code> tools. Try running the following chunk and simply take note of the error message – this is one you’ll get a lot!</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="co"># Use the ggplot function</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a><span class="co">#ggplot(hikes, aes(x = rating))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># Use the ggplot function</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="co">#ggplot(hikes, aes(x = rating))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In order to use <code>ggplot</code> tools, we have to first <em>load</em> the <code>tidyverse</code> package in which they live. We’ve <em>installed</em> the package but we need to tell R when we want to <em>use</em> it. Run the chunk below to load the library. You’ll need to do this within any .qmd file that uses <code>ggplot()</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a><span class="co"># Load the package</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># Load the package</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="exercise-3-bar-chart-of-ratings---part-1" class="level2"><h2 class="anchored" data-anchor-id="exercise-3-bar-chart-of-ratings---part-1">Exercise 3: Bar Chart of Ratings - Part 1</h2>
@@ -576,7 +581,7 @@ cookieconsent.run({
 </ol>
 <p>All of these questions can be answered with: (1) a <strong>bar chart</strong>; of (2) the <em>categorical</em> data recorded in the <code>rating</code> column. First, set up the plotting <strong>frame</strong>:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
@@ -598,9 +603,9 @@ cookieconsent.run({
 <li>Not all of these are “good” plots. We’re just exploring <code>ggplot</code>.</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb7-3"><a href="#cb7-3"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
@@ -609,10 +614,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb8-3"><a href="#cb8-3"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb8-4"><a href="#cb8-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
@@ -621,10 +626,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb9-2"><a href="#cb9-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb9-3"><a href="#cb9-3"></a>  <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
-<span id="cb9-4"><a href="#cb9-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>  <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
@@ -633,10 +638,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
@@ -645,11 +650,11 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb11-2"><a href="#cb11-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb11-3"><a href="#cb11-3"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>)  <span class="sc">+</span></span>
-<span id="cb11-4"><a href="#cb11-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>) <span class="sc">+</span></span>
-<span id="cb11-5"><a href="#cb11-5"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>)  <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
@@ -689,7 +694,7 @@ cookieconsent.run({
 <li>Explain why this might <em>not</em> be an effective visualization for this and other quantitative variables. (What questions does / doesn’t it help answer?)</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="co"># write your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="co"># write your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="exercise-7-a-histogram-of-elevation" class="level2"><h2 class="anchored" data-anchor-id="exercise-7-a-histogram-of-elevation">Exercise 7: A Histogram of Elevation</h2>
@@ -717,7 +722,7 @@ cookieconsent.run({
 </section></section><section id="exercise-8-building-histograms---part-1" class="level2"><h2 class="anchored" data-anchor-id="exercise-8-building-histograms---part-1">Exercise 8: Building Histograms - Part 1</h2>
 <p>2-MINUTE CHALLENGE: Thinking of the bar chart code, try to <em>intuit</em> what line you can tack on to the below frame of <code>elevation</code> to add a histogram layer. Don’t forget a <code>+</code>. If it doesn’t come to you within 2 minutes, <em>no problem</em> – all will be revealed in the next exercise.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
@@ -728,9 +733,9 @@ cookieconsent.run({
 </section><section id="exercise-9-building-histograms---part-2" class="level2"><h2 class="anchored" data-anchor-id="exercise-9-building-histograms---part-2">Exercise 9: Building Histograms - Part 2</h2>
 <p>Let’s build some histograms. Try each chunk below, <em>one by one</em>. In each chunk, make a comment about how both the code and the corresponding plot both changed.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb14-3"><a href="#cb14-3"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
@@ -739,9 +744,9 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb15-2"><a href="#cb15-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb15-3"><a href="#cb15-3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
@@ -750,9 +755,9 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb16-2"><a href="#cb16-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb16-3"><a href="#cb16-3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
@@ -761,10 +766,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb17-2"><a href="#cb17-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb17-3"><a href="#cb17-3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb17-4"><a href="#cb17-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
@@ -773,10 +778,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb18-2"><a href="#cb18-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
-<span id="cb18-4"><a href="#cb18-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
@@ -785,10 +790,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb19-2"><a href="#cb19-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb19-3"><a href="#cb19-3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb19-4"><a href="#cb19-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
@@ -797,10 +802,10 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb20-2"><a href="#cb20-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb20-3"><a href="#cb20-3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
-<span id="cb20-4"><a href="#cb20-4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
@@ -820,8 +825,8 @@ cookieconsent.run({
 <p><strong>Density plots</strong> are essentially smooth versions of the histogram. Instead of sorting observations into discrete bins, the “density” of observations is calculated across the entire range of outcomes. The greater the number of observations, the greater the density! The density is then scaled so that the area under the density curve <strong>always equals 1</strong> and the area under any fraction of the curve represents the fraction of cases that lie in that range.</p>
 <p>Check out a density plot of elevation. Notice that the y-axis (density) has no contextual interpretation – it’s a relative measure. The <em>higher</em> the density, the more <em>common</em> are elevations in that range.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb21-2"><a href="#cb21-2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
@@ -841,7 +846,7 @@ cookieconsent.run({
 <li><p>TRY IT! Test out those lines in the chunk below. Was your intuition correct?</p></li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a><span class="co"># Write your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="co"># Write your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <ul>
@@ -851,19 +856,19 @@ cookieconsent.run({
 </section><section id="exercise-13-code-communication" class="level2"><h2 class="anchored" data-anchor-id="exercise-13-code-communication">Exercise 13: Code = communication</h2>
 <p>We <em>obviously</em> won’t be done until we talk about communication. All code above has a similar <em>general</em> structure (where the details can change):</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a><span class="fu">ggplot</span>(___, <span class="fu">aes</span>(<span class="at">x =</span> ___)) <span class="sc">+</span> </span>
-<span id="cb23-2"><a href="#cb23-2"></a>  <span class="fu">geom___</span>(<span class="at">color =</span> <span class="st">"___"</span>, <span class="at">fill =</span> <span class="st">"___"</span>) <span class="sc">+</span> </span>
-<span id="cb23-3"><a href="#cb23-3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"___"</span>, <span class="at">y =</span> <span class="st">"___"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a><span class="fu">ggplot</span>(___, <span class="fu">aes</span>(<span class="at">x =</span> ___)) <span class="sc">+</span> </span>
+<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a>  <span class="fu">geom___</span>(<span class="at">color =</span> <span class="st">"___"</span>, <span class="at">fill =</span> <span class="st">"___"</span>) <span class="sc">+</span> </span>
+<span id="cb23-3"><a href="#cb23-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"___"</span>, <span class="at">y =</span> <span class="st">"___"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <ul>
 <li>Though not <em>necessary</em> to the code working, it’s common, good practice to <em>indent</em> or <em>tab</em> the lines of code after the first line (counterexample below). Why?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1"></a><span class="co"># YUCK</span></span>
-<span id="cb24-2"><a href="#cb24-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb24-3"><a href="#cb24-3"></a><span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
-<span id="cb24-4"><a href="#cb24-4"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a><span class="co"># YUCK</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-label="3"></a><span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-label="4"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
@@ -875,8 +880,8 @@ cookieconsent.run({
 <li>Though not <em>necessary</em> to the code working, it’s common, good practice to put a <em>line break</em> after each <code>+</code> (counterexample below). Why?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a><span class="co"># YUCK </span></span>
-<span id="cb25-2"><a href="#cb25-2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a><span class="co"># YUCK </span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-label="2"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="03-univariate-viz-exercises_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
@@ -888,11 +893,11 @@ cookieconsent.run({
 <section id="part-a-2" class="level4"><h4 class="anchored" data-anchor-id="part-a-2">Part a</h4>
 <p>Practice your viz skills to learn about some of the variables in one of the following datasets:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a><span class="co"># Data on students in this class</span></span>
-<span id="cb26-2"><a href="#cb26-2"></a><span class="co">#survey &lt;- read.csv("../data/survey.csv")</span></span>
-<span id="cb26-3"><a href="#cb26-3"></a></span>
-<span id="cb26-4"><a href="#cb26-4"></a><span class="co"># World Cup data</span></span>
-<span id="cb26-5"><a href="#cb26-5"></a>world_cup <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2022/2022-11-29/worldcups.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a><span class="co"># Data on students in this class</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a><span class="co">#survey &lt;- read.csv("../data/survey.csv")</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-label="3"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-label="4"></a><span class="co"># World Cup data</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-label="5"></a>world_cup <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2022/2022-11-29/worldcups.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="part-b-2" class="level4"><h4 class="anchored" data-anchor-id="part-b-2">Part b</h4>
@@ -1019,16 +1024,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1393,361 +1398,361 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1"></a><span class="co">---</span></span>
-<span id="cb27-2"><a href="#cb27-2"></a><span class="an">title:</span><span class="co"> "Univariate Viz — Exercises"</span></span>
-<span id="cb27-3"><a href="#cb27-3"></a><span class="co">---</span></span>
-<span id="cb27-4"><a href="#cb27-4"></a></span>
-<span id="cb27-5"><a href="#cb27-5"></a>::: {.callout-important title="ICA Instructions"}</span>
-<span id="cb27-6"><a href="#cb27-6"></a>Before starting, review the <span class="co">[</span><span class="ot">ICA Instructions ⭐</span><span class="co">](https://hash-mac.github.io/ds112site-f26/activities/ica-instructions.html)</span> for details on pair programming and activity procedures.</span>
-<span id="cb27-7"><a href="#cb27-7"></a>:::</span>
-<span id="cb27-8"><a href="#cb27-8"></a></span>
-<span id="cb27-9"><a href="#cb27-9"></a><span class="fu">## Setup</span></span>
-<span id="cb27-10"><a href="#cb27-10"></a></span>
-<span id="cb27-11"><a href="#cb27-11"></a>Load the data first.</span>
-<span id="cb27-12"><a href="#cb27-12"></a></span>
-<span id="cb27-15"><a href="#cb27-15"></a><span class="in">```{r}</span></span>
-<span id="cb27-16"><a href="#cb27-16"></a><span class="co"># Import data</span></span>
-<span id="cb27-17"><a href="#cb27-17"></a>hikes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/high_peaks.csv"</span>)</span>
-<span id="cb27-18"><a href="#cb27-18"></a><span class="in">```</span></span>
-<span id="cb27-19"><a href="#cb27-19"></a></span>
-<span id="cb27-20"><a href="#cb27-20"></a><span class="fu">## Exercise 1: Research Questions</span></span>
-<span id="cb27-21"><a href="#cb27-21"></a></span>
-<span id="cb27-22"><a href="#cb27-22"></a>Let's dig into the <span class="in">`hikes`</span> data, starting with the <span class="in">`elevation`</span> and difficulty <span class="in">`ratings`</span> of the hikes:</span>
-<span id="cb27-23"><a href="#cb27-23"></a></span>
-<span id="cb27-26"><a href="#cb27-26"></a><span class="in">```{r}</span></span>
-<span id="cb27-27"><a href="#cb27-27"></a><span class="fu">head</span>(hikes)</span>
-<span id="cb27-28"><a href="#cb27-28"></a><span class="in">```</span></span>
-<span id="cb27-29"><a href="#cb27-29"></a></span>
-<span id="cb27-30"><a href="#cb27-30"></a>a.  What features would we like a visualization of the *categorical* difficulty <span class="in">`rating`</span> variable to capture?</span>
-<span id="cb27-31"><a href="#cb27-31"></a>b.  What about a visualization of the *quantitative* <span class="in">`elevation`</span> variable?</span>
-<span id="cb27-32"><a href="#cb27-32"></a></span>
-<span id="cb27-33"><a href="#cb27-33"></a><span class="fu">## Exercise 2: Load tidyverse</span></span>
-<span id="cb27-34"><a href="#cb27-34"></a></span>
-<span id="cb27-35"><a href="#cb27-35"></a>We'll address the above questions using <span class="in">`ggplot`</span> tools.</span>
-<span id="cb27-36"><a href="#cb27-36"></a>Try running the following chunk and simply take note of the error message -- this is one you'll get a lot!</span>
-<span id="cb27-37"><a href="#cb27-37"></a></span>
-<span id="cb27-40"><a href="#cb27-40"></a><span class="in">```{r}</span></span>
-<span id="cb27-41"><a href="#cb27-41"></a><span class="co"># Use the ggplot function</span></span>
-<span id="cb27-42"><a href="#cb27-42"></a><span class="co">#ggplot(hikes, aes(x = rating))</span></span>
-<span id="cb27-43"><a href="#cb27-43"></a><span class="in">```</span></span>
-<span id="cb27-44"><a href="#cb27-44"></a></span>
-<span id="cb27-45"><a href="#cb27-45"></a>In order to use <span class="in">`ggplot`</span> tools, we have to first *load* the <span class="in">`tidyverse`</span> package in which they live.</span>
-<span id="cb27-46"><a href="#cb27-46"></a>We've *installed* the package but we need to tell R when we want to *use* it.</span>
-<span id="cb27-47"><a href="#cb27-47"></a>Run the chunk below to load the library.</span>
-<span id="cb27-48"><a href="#cb27-48"></a>You'll need to do this within any .qmd file that uses <span class="in">`ggplot()`</span>.</span>
-<span id="cb27-49"><a href="#cb27-49"></a></span>
-<span id="cb27-52"><a href="#cb27-52"></a><span class="in">```{r}</span></span>
-<span id="cb27-53"><a href="#cb27-53"></a><span class="co"># Load the package</span></span>
-<span id="cb27-54"><a href="#cb27-54"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb27-55"><a href="#cb27-55"></a><span class="in">```</span></span>
-<span id="cb27-56"><a href="#cb27-56"></a></span>
-<span id="cb27-57"><a href="#cb27-57"></a><span class="fu">## Exercise 3: Bar Chart of Ratings - Part 1</span></span>
-<span id="cb27-58"><a href="#cb27-58"></a></span>
-<span id="cb27-59"><a href="#cb27-59"></a>Consider some specific research questions about the difficulty <span class="in">`rating`</span> of the hikes:</span>
-<span id="cb27-60"><a href="#cb27-60"></a></span>
-<span id="cb27-61"><a href="#cb27-61"></a><span class="ss">1.  </span>How many hikes fall into each category?</span>
-<span id="cb27-62"><a href="#cb27-62"></a><span class="ss">2.  </span>Are the hikes evenly distributed among these categories, or are some more common than others?</span>
-<span id="cb27-63"><a href="#cb27-63"></a></span>
-<span id="cb27-64"><a href="#cb27-64"></a>All of these questions can be answered with: (1) a **bar chart**; of (2) the *categorical* data recorded in the <span class="in">`rating`</span> column.</span>
-<span id="cb27-65"><a href="#cb27-65"></a>First, set up the plotting **frame**:</span>
-<span id="cb27-66"><a href="#cb27-66"></a></span>
-<span id="cb27-69"><a href="#cb27-69"></a><span class="in">```{r}</span></span>
-<span id="cb27-70"><a href="#cb27-70"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating))</span>
-<span id="cb27-71"><a href="#cb27-71"></a><span class="in">```</span></span>
-<span id="cb27-72"><a href="#cb27-72"></a></span>
-<span id="cb27-73"><a href="#cb27-73"></a>Think about:</span>
-<span id="cb27-74"><a href="#cb27-74"></a></span>
-<span id="cb27-75"><a href="#cb27-75"></a><span class="ss">-   </span>What did this do? What do you observe?</span>
-<span id="cb27-76"><a href="#cb27-76"></a><span class="ss">-   </span>What, in general, is the first argument of the <span class="in">`ggplot()`</span> function?</span>
-<span id="cb27-77"><a href="#cb27-77"></a><span class="ss">-   </span>What is the purpose of writing <span class="in">`x = rating`</span>?</span>
-<span id="cb27-78"><a href="#cb27-78"></a><span class="ss">-   </span>What do you think <span class="in">`aes`</span> stands for?!?</span>
-<span id="cb27-79"><a href="#cb27-79"></a></span>
-<span id="cb27-80"><a href="#cb27-80"></a><span class="fu">## Exercise 4: Bar Chart of Ratings - Part 2</span></span>
-<span id="cb27-81"><a href="#cb27-81"></a></span>
-<span id="cb27-82"><a href="#cb27-82"></a>Now let's add a **geometric layer** to the frame / canvas, and start customizing the plot's **theme**.</span>
-<span id="cb27-83"><a href="#cb27-83"></a>To this end, try each chunk below, *one by one*.</span>
-<span id="cb27-84"><a href="#cb27-84"></a>In each chunk, make a comment about how both the code and the corresponding plot both changed.</span>
-<span id="cb27-85"><a href="#cb27-85"></a></span>
-<span id="cb27-86"><a href="#cb27-86"></a>NOTE:</span>
-<span id="cb27-87"><a href="#cb27-87"></a></span>
-<span id="cb27-88"><a href="#cb27-88"></a><span class="ss">-   </span>Pay attention to the general code properties and structure, not memorization.</span>
-<span id="cb27-89"><a href="#cb27-89"></a><span class="ss">-   </span>Not all of these are "good" plots. We're just exploring <span class="in">`ggplot`</span>.</span>
-<span id="cb27-90"><a href="#cb27-90"></a></span>
-<span id="cb27-93"><a href="#cb27-93"></a><span class="in">```{r}</span></span>
-<span id="cb27-94"><a href="#cb27-94"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-95"><a href="#cb27-95"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb27-96"><a href="#cb27-96"></a>  <span class="fu">geom_bar</span>()</span>
-<span id="cb27-97"><a href="#cb27-97"></a><span class="in">```</span></span>
-<span id="cb27-98"><a href="#cb27-98"></a></span>
-<span id="cb27-101"><a href="#cb27-101"></a><span class="in">```{r}</span></span>
-<span id="cb27-102"><a href="#cb27-102"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-103"><a href="#cb27-103"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb27-104"><a href="#cb27-104"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb27-105"><a href="#cb27-105"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-106"><a href="#cb27-106"></a><span class="in">```</span></span>
-<span id="cb27-107"><a href="#cb27-107"></a></span>
-<span id="cb27-110"><a href="#cb27-110"></a><span class="in">```{r}</span></span>
-<span id="cb27-111"><a href="#cb27-111"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-112"><a href="#cb27-112"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb27-113"><a href="#cb27-113"></a>  <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
-<span id="cb27-114"><a href="#cb27-114"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-115"><a href="#cb27-115"></a><span class="in">```</span></span>
-<span id="cb27-116"><a href="#cb27-116"></a></span>
-<span id="cb27-119"><a href="#cb27-119"></a><span class="in">```{r}</span></span>
-<span id="cb27-120"><a href="#cb27-120"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-121"><a href="#cb27-121"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb27-122"><a href="#cb27-122"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
-<span id="cb27-123"><a href="#cb27-123"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-124"><a href="#cb27-124"></a><span class="in">```</span></span>
-<span id="cb27-125"><a href="#cb27-125"></a></span>
-<span id="cb27-128"><a href="#cb27-128"></a><span class="in">```{r}</span></span>
-<span id="cb27-129"><a href="#cb27-129"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-130"><a href="#cb27-130"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
-<span id="cb27-131"><a href="#cb27-131"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>)  <span class="sc">+</span></span>
-<span id="cb27-132"><a href="#cb27-132"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>) <span class="sc">+</span></span>
-<span id="cb27-133"><a href="#cb27-133"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb27-134"><a href="#cb27-134"></a><span class="in">```</span></span>
-<span id="cb27-135"><a href="#cb27-135"></a></span>
-<span id="cb27-136"><a href="#cb27-136"></a><span class="fu">## Exercise 5: Bar Chart Follow-up</span></span>
-<span id="cb27-137"><a href="#cb27-137"></a></span>
-<span id="cb27-138"><a href="#cb27-138"></a><span class="fu">#### Part a</span></span>
-<span id="cb27-139"><a href="#cb27-139"></a></span>
-<span id="cb27-140"><a href="#cb27-140"></a>Reflect on the <span class="in">`ggplot()`</span> code.</span>
-<span id="cb27-141"><a href="#cb27-141"></a></span>
-<span id="cb27-142"><a href="#cb27-142"></a><span class="ss">-   </span>What's the purpose of the <span class="in">`+`</span>? When do we use it?</span>
-<span id="cb27-143"><a href="#cb27-143"></a><span class="ss">-   </span>We added the bars using <span class="in">`geom_bar()`</span>? Why "geom"?</span>
-<span id="cb27-144"><a href="#cb27-144"></a><span class="ss">-   </span>What does <span class="in">`labs()`</span> stand for?</span>
-<span id="cb27-145"><a href="#cb27-145"></a><span class="ss">-   </span>What's the difference between <span class="in">`color`</span> and <span class="in">`fill`</span>?</span>
-<span id="cb27-146"><a href="#cb27-146"></a></span>
-<span id="cb27-147"><a href="#cb27-147"></a><span class="fu">#### Part b</span></span>
-<span id="cb27-148"><a href="#cb27-148"></a></span>
-<span id="cb27-149"><a href="#cb27-149"></a>In general, bar charts allow us to examine the following properties of a *categorical* variable:</span>
-<span id="cb27-150"><a href="#cb27-150"></a></span>
-<span id="cb27-151"><a href="#cb27-151"></a><span class="ss">-   </span>**observed categories**: What categories did we observe?</span>
-<span id="cb27-152"><a href="#cb27-152"></a><span class="ss">-   </span>**variability between categories**: Are observations evenly spread out among the categories, or are some categories more common than others?</span>
-<span id="cb27-153"><a href="#cb27-153"></a></span>
-<span id="cb27-154"><a href="#cb27-154"></a>We must then *translate* this information into the *context* of our analysis, here hikes in the Adirondacks.</span>
-<span id="cb27-155"><a href="#cb27-155"></a>Summarize below what you learned from the bar chart, in context.</span>
-<span id="cb27-156"><a href="#cb27-156"></a></span>
-<span id="cb27-157"><a href="#cb27-157"></a><span class="fu">#### Part c</span></span>
-<span id="cb27-158"><a href="#cb27-158"></a></span>
-<span id="cb27-159"><a href="#cb27-159"></a>Is there anything you don't like about this barplot?</span>
-<span id="cb27-160"><a href="#cb27-160"></a>For example: check out the x-axis again.</span>
-<span id="cb27-161"><a href="#cb27-161"></a></span>
-<span id="cb27-162"><a href="#cb27-162"></a><span class="fu">## Exercise 6: Sad Bar Chart</span></span>
-<span id="cb27-163"><a href="#cb27-163"></a></span>
-<span id="cb27-164"><a href="#cb27-164"></a>Let's now consider some research questions related to the *quantitative* <span class="in">`elevation`</span> variable:</span>
-<span id="cb27-165"><a href="#cb27-165"></a></span>
-<span id="cb27-166"><a href="#cb27-166"></a><span class="ss">1.  </span>Among the hikes, what's the *range* of elevation and how are the hikes *distributed* within this range (eg, evenly, in clumps, "normally")?</span>
-<span id="cb27-167"><a href="#cb27-167"></a><span class="ss">2.  </span>What's a *typical* elevation?</span>
-<span id="cb27-168"><a href="#cb27-168"></a><span class="ss">3.  </span>Are there any *outliers*, ie, hikes that have unusually high or low elevations?</span>
-<span id="cb27-169"><a href="#cb27-169"></a></span>
-<span id="cb27-170"><a href="#cb27-170"></a>Here:</span>
-<span id="cb27-171"><a href="#cb27-171"></a></span>
-<span id="cb27-172"><a href="#cb27-172"></a><span class="ss">-   </span>Construct a **bar chart** of the *quantitative* <span class="in">`elevation`</span> variable.</span>
-<span id="cb27-173"><a href="#cb27-173"></a><span class="ss">-   </span>Explain why this might *not* be an effective visualization for this and other quantitative variables. (What questions does / doesn't it help answer?)</span>
-<span id="cb27-174"><a href="#cb27-174"></a></span>
-<span id="cb27-177"><a href="#cb27-177"></a><span class="in">```{r}</span></span>
-<span id="cb27-178"><a href="#cb27-178"></a><span class="co"># write your code here</span></span>
-<span id="cb27-179"><a href="#cb27-179"></a></span>
-<span id="cb27-180"><a href="#cb27-180"></a><span class="in">```</span></span>
-<span id="cb27-181"><a href="#cb27-181"></a></span>
-<span id="cb27-182"><a href="#cb27-182"></a><span class="fu">## Exercise 7: A Histogram of Elevation</span></span>
-<span id="cb27-183"><a href="#cb27-183"></a></span>
-<span id="cb27-184"><a href="#cb27-184"></a>Quantitative variables require different viz than categorical variables.</span>
-<span id="cb27-185"><a href="#cb27-185"></a>Especially when there are many possible outcomes of the quantitative variable.</span>
-<span id="cb27-186"><a href="#cb27-186"></a>It's typically insufficient to simply count up the number of times we've observed a particular outcome as the bar graph did above.</span>
-<span id="cb27-187"><a href="#cb27-187"></a>It gives us a sense of ranges and typical outcomes, but not a good sense of how the observations are distributed across this range.</span>
-<span id="cb27-188"><a href="#cb27-188"></a>We'll explore two methods for graphing quantitative variables: **histograms** and **density plots**.</span>
-<span id="cb27-189"><a href="#cb27-189"></a></span>
-<span id="cb27-190"><a href="#cb27-190"></a>**Histograms** are constructed by (1) dividing up the observed range of the variable into 'bins' of equal width; and (2) counting up the number of cases that fall into each bin.</span>
-<span id="cb27-191"><a href="#cb27-191"></a>Check out the example below:</span>
-<span id="cb27-192"><a href="#cb27-192"></a></span>
-<span id="cb27-193"><a href="#cb27-193"></a><span class="al">![](https://mac-stat.github.io/images/112/histogram_demo.png)</span>{width="50%"}</span>
-<span id="cb27-194"><a href="#cb27-194"></a></span>
-<span id="cb27-195"><a href="#cb27-195"></a><span class="fu">#### Part a</span></span>
-<span id="cb27-196"><a href="#cb27-196"></a></span>
-<span id="cb27-197"><a href="#cb27-197"></a>Let's dig into some details.</span>
-<span id="cb27-198"><a href="#cb27-198"></a></span>
-<span id="cb27-199"><a href="#cb27-199"></a><span class="ss">-   </span>How many hikes have an elevation between 4500 and 4700 feet?</span>
-<span id="cb27-200"><a href="#cb27-200"></a><span class="ss">-   </span>How many total hikes have an elevation of at least 5100 feet?</span>
-<span id="cb27-201"><a href="#cb27-201"></a></span>
-<span id="cb27-202"><a href="#cb27-202"></a><span class="fu">#### Part b</span></span>
-<span id="cb27-203"><a href="#cb27-203"></a></span>
-<span id="cb27-204"><a href="#cb27-204"></a>Now the bigger picture.</span>
-<span id="cb27-205"><a href="#cb27-205"></a>In general, histograms allow us to examine the following properties of a *quantitative* variable:</span>
-<span id="cb27-206"><a href="#cb27-206"></a></span>
-<span id="cb27-207"><a href="#cb27-207"></a><span class="ss">-   </span>**typical outcome:** Where’s the center of the data points? What's typical?</span>
-<span id="cb27-208"><a href="#cb27-208"></a><span class="ss">-   </span>**variability &amp; range:** How spread out are the outcomes? What are the max and min outcomes?</span>
-<span id="cb27-209"><a href="#cb27-209"></a><span class="ss">-   </span>**shape:** How are values distributed along the observed range? Is the distribution symmetric, right-skewed, left-skewed, bi-modal, or uniform (flat)?</span>
-<span id="cb27-210"><a href="#cb27-210"></a><span class="ss">-   </span>**outliers:** Are there any outliers, ie, outcomes that are unusually large/small?</span>
-<span id="cb27-211"><a href="#cb27-211"></a></span>
-<span id="cb27-212"><a href="#cb27-212"></a>We must then *translate* this information into the *context* of our analysis, here hikes in the Adirondacks.</span>
-<span id="cb27-213"><a href="#cb27-213"></a>Addressing each of the features in the above list, summarize below what you learned from the histogram, in context.</span>
-<span id="cb27-214"><a href="#cb27-214"></a></span>
-<span id="cb27-215"><a href="#cb27-215"></a><span class="fu">## Exercise 8: Building Histograms - Part 1</span></span>
-<span id="cb27-216"><a href="#cb27-216"></a></span>
-<span id="cb27-217"><a href="#cb27-217"></a>2-MINUTE CHALLENGE: Thinking of the bar chart code, try to *intuit* what line you can tack on to the below frame of <span class="in">`elevation`</span> to add a histogram layer.</span>
-<span id="cb27-218"><a href="#cb27-218"></a>Don't forget a <span class="in">`+`</span>.</span>
-<span id="cb27-219"><a href="#cb27-219"></a>If it doesn't come to you within 2 minutes, *no problem* -- all will be revealed in the next exercise.</span>
-<span id="cb27-220"><a href="#cb27-220"></a></span>
-<span id="cb27-223"><a href="#cb27-223"></a><span class="in">```{r}</span></span>
-<span id="cb27-224"><a href="#cb27-224"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation))</span>
-<span id="cb27-225"><a href="#cb27-225"></a><span class="in">```</span></span>
-<span id="cb27-226"><a href="#cb27-226"></a></span>
-<span id="cb27-227"><a href="#cb27-227"></a><span class="fu">## Exercise 9: Building Histograms - Part 2</span></span>
-<span id="cb27-228"><a href="#cb27-228"></a></span>
-<span id="cb27-229"><a href="#cb27-229"></a>Let's build some histograms.</span>
-<span id="cb27-230"><a href="#cb27-230"></a>Try each chunk below, *one by one*.</span>
-<span id="cb27-231"><a href="#cb27-231"></a>In each chunk, make a comment about how both the code and the corresponding plot both changed.</span>
-<span id="cb27-232"><a href="#cb27-232"></a></span>
-<span id="cb27-235"><a href="#cb27-235"></a><span class="in">```{r}</span></span>
-<span id="cb27-236"><a href="#cb27-236"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-237"><a href="#cb27-237"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-238"><a href="#cb27-238"></a>  <span class="fu">geom_histogram</span>()</span>
-<span id="cb27-239"><a href="#cb27-239"></a><span class="in">```</span></span>
-<span id="cb27-240"><a href="#cb27-240"></a></span>
-<span id="cb27-243"><a href="#cb27-243"></a><span class="in">```{r}</span></span>
-<span id="cb27-244"><a href="#cb27-244"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-245"><a href="#cb27-245"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-246"><a href="#cb27-246"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) </span>
-<span id="cb27-247"><a href="#cb27-247"></a><span class="in">```</span></span>
-<span id="cb27-248"><a href="#cb27-248"></a></span>
-<span id="cb27-251"><a href="#cb27-251"></a><span class="in">```{r}</span></span>
-<span id="cb27-252"><a href="#cb27-252"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-253"><a href="#cb27-253"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-254"><a href="#cb27-254"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) </span>
-<span id="cb27-255"><a href="#cb27-255"></a><span class="in">```</span></span>
-<span id="cb27-256"><a href="#cb27-256"></a></span>
-<span id="cb27-259"><a href="#cb27-259"></a><span class="in">```{r}</span></span>
-<span id="cb27-260"><a href="#cb27-260"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-261"><a href="#cb27-261"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-262"><a href="#cb27-262"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb27-263"><a href="#cb27-263"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-264"><a href="#cb27-264"></a><span class="in">```</span></span>
-<span id="cb27-265"><a href="#cb27-265"></a></span>
-<span id="cb27-268"><a href="#cb27-268"></a><span class="in">```{r}</span></span>
-<span id="cb27-269"><a href="#cb27-269"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-270"><a href="#cb27-270"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-271"><a href="#cb27-271"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
-<span id="cb27-272"><a href="#cb27-272"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-273"><a href="#cb27-273"></a><span class="in">```</span></span>
-<span id="cb27-274"><a href="#cb27-274"></a></span>
-<span id="cb27-277"><a href="#cb27-277"></a><span class="in">```{r}</span></span>
-<span id="cb27-278"><a href="#cb27-278"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-279"><a href="#cb27-279"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-280"><a href="#cb27-280"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb27-281"><a href="#cb27-281"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-282"><a href="#cb27-282"></a><span class="in">```</span></span>
-<span id="cb27-283"><a href="#cb27-283"></a></span>
-<span id="cb27-286"><a href="#cb27-286"></a><span class="in">```{r}</span></span>
-<span id="cb27-287"><a href="#cb27-287"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
-<span id="cb27-288"><a href="#cb27-288"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-289"><a href="#cb27-289"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
-<span id="cb27-290"><a href="#cb27-290"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-291"><a href="#cb27-291"></a><span class="in">```</span></span>
-<span id="cb27-292"><a href="#cb27-292"></a></span>
-<span id="cb27-293"><a href="#cb27-293"></a><span class="fu">## Exercise 10: Histogram Follow-up</span></span>
-<span id="cb27-294"><a href="#cb27-294"></a></span>
-<span id="cb27-295"><a href="#cb27-295"></a><span class="ss">-   </span>What function added the histogram layer / geometry?</span>
-<span id="cb27-296"><a href="#cb27-296"></a><span class="ss">-   </span>What's the difference between <span class="in">`color`</span> and <span class="in">`fill`</span>?</span>
-<span id="cb27-297"><a href="#cb27-297"></a><span class="ss">-   </span>Why does adding <span class="in">`color = "white"`</span> improve the visualization?</span>
-<span id="cb27-298"><a href="#cb27-298"></a><span class="ss">-   </span>What did <span class="in">`binwidth`</span> do?</span>
-<span id="cb27-299"><a href="#cb27-299"></a><span class="ss">-   </span>Why does the histogram become ineffective if the <span class="in">`binwidth`</span> is too big (eg, 1000 feet)?</span>
-<span id="cb27-300"><a href="#cb27-300"></a><span class="ss">-   </span>Why does the histogram become ineffective if the <span class="in">`binwidth`</span> is too small (eg, 5 feet)?</span>
-<span id="cb27-301"><a href="#cb27-301"></a></span>
-<span id="cb27-302"><a href="#cb27-302"></a><span class="fu">## Exercise 11: Density Plots</span></span>
-<span id="cb27-303"><a href="#cb27-303"></a></span>
-<span id="cb27-304"><a href="#cb27-304"></a>**Density plots** are essentially smooth versions of the histogram.</span>
-<span id="cb27-305"><a href="#cb27-305"></a>Instead of sorting observations into discrete bins, the "density" of observations is calculated across the entire range of outcomes.</span>
-<span id="cb27-306"><a href="#cb27-306"></a>The greater the number of observations, the greater the density!</span>
-<span id="cb27-307"><a href="#cb27-307"></a>The density is then scaled so that the area under the density curve **always equals 1** and the area under any fraction of the curve represents the fraction of cases that lie in that range.</span>
-<span id="cb27-308"><a href="#cb27-308"></a></span>
-<span id="cb27-309"><a href="#cb27-309"></a>Check out a density plot of elevation.</span>
-<span id="cb27-310"><a href="#cb27-310"></a>Notice that the y-axis (density) has no contextual interpretation -- it's a relative measure.</span>
-<span id="cb27-311"><a href="#cb27-311"></a>The *higher* the density, the more *common* are elevations in that range.</span>
-<span id="cb27-312"><a href="#cb27-312"></a></span>
-<span id="cb27-315"><a href="#cb27-315"></a><span class="in">```{r}</span></span>
-<span id="cb27-316"><a href="#cb27-316"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-317"><a href="#cb27-317"></a>  <span class="fu">geom_density</span>()</span>
-<span id="cb27-318"><a href="#cb27-318"></a><span class="in">```</span></span>
-<span id="cb27-319"><a href="#cb27-319"></a></span>
-<span id="cb27-320"><a href="#cb27-320"></a>**Questions**</span>
-<span id="cb27-321"><a href="#cb27-321"></a></span>
-<span id="cb27-322"><a href="#cb27-322"></a><span class="ss">-   </span>INTUITION CHECK: Before tweaking the code and thinking back to <span class="in">`geom_bar()`</span> and <span class="in">`geom_histogram()`</span>, how do you *anticipate* the following code will change the plot?</span>
-<span id="cb27-323"><a href="#cb27-323"></a></span>
-<span id="cb27-324"><a href="#cb27-324"></a><span class="ss">    -   </span><span class="in">`geom_density(color = "blue")`</span></span>
-<span id="cb27-325"><a href="#cb27-325"></a><span class="ss">    -   </span><span class="in">`geom_density(fill = "orange")`</span></span>
-<span id="cb27-326"><a href="#cb27-326"></a></span>
-<span id="cb27-327"><a href="#cb27-327"></a><span class="ss">-   </span>TRY IT!</span>
-<span id="cb27-328"><a href="#cb27-328"></a>    Test out those lines in the chunk below.</span>
-<span id="cb27-329"><a href="#cb27-329"></a>    Was your intuition correct?</span>
-<span id="cb27-330"><a href="#cb27-330"></a></span>
-<span id="cb27-333"><a href="#cb27-333"></a><span class="in">```{r}</span></span>
-<span id="cb27-334"><a href="#cb27-334"></a><span class="co"># Write your code here</span></span>
-<span id="cb27-335"><a href="#cb27-335"></a></span>
-<span id="cb27-336"><a href="#cb27-336"></a><span class="in">```</span></span>
-<span id="cb27-337"><a href="#cb27-337"></a></span>
-<span id="cb27-338"><a href="#cb27-338"></a><span class="ss">-   </span>Examine the density plot. How does it compare to the histogram? What does it tell you about the *typical* elevation, *variability / range* in elevations, and *shape* of the distribution of *elevations* within this range?</span>
-<span id="cb27-339"><a href="#cb27-339"></a></span>
-<span id="cb27-340"><a href="#cb27-340"></a><span class="fu">## Exercise 12: Density Plots vs Histograms</span></span>
-<span id="cb27-341"><a href="#cb27-341"></a></span>
-<span id="cb27-342"><a href="#cb27-342"></a>The histogram and density plot both allow us to visualize the behavior of a quantitative variable: typical outcome, variability / range, shape, and outliers.</span>
-<span id="cb27-343"><a href="#cb27-343"></a>What are the pros/cons of each?</span>
-<span id="cb27-344"><a href="#cb27-344"></a>What do you like/not like about each?</span>
-<span id="cb27-345"><a href="#cb27-345"></a></span>
-<span id="cb27-346"><a href="#cb27-346"></a><span class="fu">## Exercise 13: Code = communication</span></span>
-<span id="cb27-347"><a href="#cb27-347"></a></span>
-<span id="cb27-348"><a href="#cb27-348"></a>We *obviously* won't be done until we talk about communication.</span>
-<span id="cb27-349"><a href="#cb27-349"></a>All code above has a similar *general* structure (where the details can change):</span>
-<span id="cb27-350"><a href="#cb27-350"></a></span>
-<span id="cb27-353"><a href="#cb27-353"></a><span class="in">```{r}</span></span>
-<span id="cb27-354"><a href="#cb27-354"></a><span class="co">#| eval: false</span></span>
-<span id="cb27-355"><a href="#cb27-355"></a></span>
-<span id="cb27-356"><a href="#cb27-356"></a><span class="fu">ggplot</span>(___, <span class="fu">aes</span>(<span class="at">x =</span> ___)) <span class="sc">+</span> </span>
-<span id="cb27-357"><a href="#cb27-357"></a>  <span class="fu">geom___</span>(<span class="at">color =</span> <span class="st">"___"</span>, <span class="at">fill =</span> <span class="st">"___"</span>) <span class="sc">+</span> </span>
-<span id="cb27-358"><a href="#cb27-358"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"___"</span>, <span class="at">y =</span> <span class="st">"___"</span>)</span>
-<span id="cb27-359"><a href="#cb27-359"></a><span class="in">```</span></span>
-<span id="cb27-360"><a href="#cb27-360"></a></span>
-<span id="cb27-361"><a href="#cb27-361"></a><span class="ss">-   </span>Though not *necessary* to the code working, it's common, good practice to *indent* or *tab* the lines of code after the first line (counterexample below). Why?</span>
-<span id="cb27-362"><a href="#cb27-362"></a></span>
-<span id="cb27-365"><a href="#cb27-365"></a><span class="in">```{r}</span></span>
-<span id="cb27-366"><a href="#cb27-366"></a><span class="co"># YUCK</span></span>
-<span id="cb27-367"><a href="#cb27-367"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
-<span id="cb27-368"><a href="#cb27-368"></a><span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
-<span id="cb27-369"><a href="#cb27-369"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-370"><a href="#cb27-370"></a><span class="in">```</span></span>
-<span id="cb27-371"><a href="#cb27-371"></a></span>
-<span id="cb27-372"><a href="#cb27-372"></a><span class="ss">-   </span>Though not *necessary* to the code working, it's common, good practice to put a *line break* after each <span class="in">`+`</span> (counterexample below). Why?</span>
-<span id="cb27-373"><a href="#cb27-373"></a></span>
-<span id="cb27-376"><a href="#cb27-376"></a><span class="in">```{r}</span></span>
-<span id="cb27-377"><a href="#cb27-377"></a><span class="co"># YUCK </span></span>
-<span id="cb27-378"><a href="#cb27-378"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
-<span id="cb27-379"><a href="#cb27-379"></a><span class="in">```</span></span>
-<span id="cb27-380"><a href="#cb27-380"></a></span>
-<span id="cb27-381"><a href="#cb27-381"></a><span class="fu">## Exercise 14: Practice</span></span>
-<span id="cb27-382"><a href="#cb27-382"></a></span>
-<span id="cb27-383"><a href="#cb27-383"></a><span class="fu">#### Part a</span></span>
-<span id="cb27-384"><a href="#cb27-384"></a></span>
-<span id="cb27-385"><a href="#cb27-385"></a>Practice your viz skills to learn about some of the variables in one of the following datasets:</span>
-<span id="cb27-386"><a href="#cb27-386"></a></span>
-<span id="cb27-389"><a href="#cb27-389"></a><span class="in">```{r}</span></span>
-<span id="cb27-390"><a href="#cb27-390"></a><span class="co"># Data on students in this class</span></span>
-<span id="cb27-391"><a href="#cb27-391"></a><span class="co">#survey &lt;- read.csv("../data/survey.csv")</span></span>
-<span id="cb27-392"><a href="#cb27-392"></a></span>
-<span id="cb27-393"><a href="#cb27-393"></a><span class="co"># World Cup data</span></span>
-<span id="cb27-394"><a href="#cb27-394"></a>world_cup <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2022/2022-11-29/worldcups.csv"</span>)</span>
-<span id="cb27-395"><a href="#cb27-395"></a><span class="in">```</span></span>
-<span id="cb27-396"><a href="#cb27-396"></a></span>
-<span id="cb27-397"><a href="#cb27-397"></a><span class="fu">#### Part b</span></span>
-<span id="cb27-398"><a href="#cb27-398"></a></span>
-<span id="cb27-399"><a href="#cb27-399"></a>Check out the <span class="co">[</span><span class="ot">RStudio Data Visualization cheat sheet</span><span class="co">](https://raw.githubusercontent.com/rstudio/cheatsheets/main/data-visualization.pdf)</span> to learn more features of <span class="in">`ggplot`</span>.</span>
-<span id="cb27-400"><a href="#cb27-400"></a></span>
-<span id="cb27-401"><a href="#cb27-401"></a>::: {.callout-warning title="Check → Commit → Push"}</span>
-<span id="cb27-402"><a href="#cb27-402"></a>When done, don't forgot to click **Render Book** and check the resulting HTML files.</span>
-<span id="cb27-403"><a href="#cb27-403"></a>If happy, jump to GitHub Desktop and commit the changes with the message **Finish uni viz** and push to GitHub.</span>
-<span id="cb27-404"><a href="#cb27-404"></a>Wait few seconds, then visit your portfolio website and make sure the changes are there.</span>
-<span id="cb27-405"><a href="#cb27-405"></a>:::</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Univariate Viz — Exercises"</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a><span class="co">---</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-label="4"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-label="5"></a>::: {.callout-important title="ICA Instructions"}</span>
+<span id="cb27-6"><a href="#cb27-6" aria-label="6"></a>Before starting, review the <span class="co">[</span><span class="ot">ICA Instructions ⭐</span><span class="co">](https://hash-mac.github.io/ds112site-f26/activities/ica-instructions.html)</span> for details on pair programming and activity procedures.</span>
+<span id="cb27-7"><a href="#cb27-7" aria-label="7"></a>:::</span>
+<span id="cb27-8"><a href="#cb27-8" aria-label="8"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-label="9"></a><span class="fu">## Setup</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-label="10"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-label="11"></a>Load the data first.</span>
+<span id="cb27-12"><a href="#cb27-12" aria-label="12"></a></span>
+<span id="cb27-15"><a href="#cb27-15" aria-label="13"></a><span class="in">```{r}</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-label="14"></a><span class="co"># Import data</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-label="15"></a>hikes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/high_peaks.csv"</span>)</span>
+<span id="cb27-18"><a href="#cb27-18" aria-label="16"></a><span class="in">```</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-label="17"></a></span>
+<span id="cb27-20"><a href="#cb27-20" aria-label="18"></a><span class="fu">## Exercise 1: Research Questions</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-label="19"></a></span>
+<span id="cb27-22"><a href="#cb27-22" aria-label="20"></a>Let's dig into the <span class="in">`hikes`</span> data, starting with the <span class="in">`elevation`</span> and difficulty <span class="in">`ratings`</span> of the hikes:</span>
+<span id="cb27-23"><a href="#cb27-23" aria-label="21"></a></span>
+<span id="cb27-26"><a href="#cb27-26" aria-label="22"></a><span class="in">```{r}</span></span>
+<span id="cb27-27"><a href="#cb27-27" aria-label="23"></a><span class="fu">head</span>(hikes)</span>
+<span id="cb27-28"><a href="#cb27-28" aria-label="24"></a><span class="in">```</span></span>
+<span id="cb27-29"><a href="#cb27-29" aria-label="25"></a></span>
+<span id="cb27-30"><a href="#cb27-30" aria-label="26"></a>a.  What features would we like a visualization of the *categorical* difficulty <span class="in">`rating`</span> variable to capture?</span>
+<span id="cb27-31"><a href="#cb27-31" aria-label="27"></a>b.  What about a visualization of the *quantitative* <span class="in">`elevation`</span> variable?</span>
+<span id="cb27-32"><a href="#cb27-32" aria-label="28"></a></span>
+<span id="cb27-33"><a href="#cb27-33" aria-label="29"></a><span class="fu">## Exercise 2: Load tidyverse</span></span>
+<span id="cb27-34"><a href="#cb27-34" aria-label="30"></a></span>
+<span id="cb27-35"><a href="#cb27-35" aria-label="31"></a>We'll address the above questions using <span class="in">`ggplot`</span> tools.</span>
+<span id="cb27-36"><a href="#cb27-36" aria-label="32"></a>Try running the following chunk and simply take note of the error message -- this is one you'll get a lot!</span>
+<span id="cb27-37"><a href="#cb27-37" aria-label="33"></a></span>
+<span id="cb27-40"><a href="#cb27-40" aria-label="34"></a><span class="in">```{r}</span></span>
+<span id="cb27-41"><a href="#cb27-41" aria-label="35"></a><span class="co"># Use the ggplot function</span></span>
+<span id="cb27-42"><a href="#cb27-42" aria-label="36"></a><span class="co">#ggplot(hikes, aes(x = rating))</span></span>
+<span id="cb27-43"><a href="#cb27-43" aria-label="37"></a><span class="in">```</span></span>
+<span id="cb27-44"><a href="#cb27-44" aria-label="38"></a></span>
+<span id="cb27-45"><a href="#cb27-45" aria-label="39"></a>In order to use <span class="in">`ggplot`</span> tools, we have to first *load* the <span class="in">`tidyverse`</span> package in which they live.</span>
+<span id="cb27-46"><a href="#cb27-46" aria-label="40"></a>We've *installed* the package but we need to tell R when we want to *use* it.</span>
+<span id="cb27-47"><a href="#cb27-47" aria-label="41"></a>Run the chunk below to load the library.</span>
+<span id="cb27-48"><a href="#cb27-48" aria-label="42"></a>You'll need to do this within any .qmd file that uses <span class="in">`ggplot()`</span>.</span>
+<span id="cb27-49"><a href="#cb27-49" aria-label="43"></a></span>
+<span id="cb27-52"><a href="#cb27-52" aria-label="44"></a><span class="in">```{r}</span></span>
+<span id="cb27-53"><a href="#cb27-53" aria-label="45"></a><span class="co"># Load the package</span></span>
+<span id="cb27-54"><a href="#cb27-54" aria-label="46"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb27-55"><a href="#cb27-55" aria-label="47"></a><span class="in">```</span></span>
+<span id="cb27-56"><a href="#cb27-56" aria-label="48"></a></span>
+<span id="cb27-57"><a href="#cb27-57" aria-label="49"></a><span class="fu">## Exercise 3: Bar Chart of Ratings - Part 1</span></span>
+<span id="cb27-58"><a href="#cb27-58" aria-label="50"></a></span>
+<span id="cb27-59"><a href="#cb27-59" aria-label="51"></a>Consider some specific research questions about the difficulty <span class="in">`rating`</span> of the hikes:</span>
+<span id="cb27-60"><a href="#cb27-60" aria-label="52"></a></span>
+<span id="cb27-61"><a href="#cb27-61" aria-label="53"></a><span class="ss">1.  </span>How many hikes fall into each category?</span>
+<span id="cb27-62"><a href="#cb27-62" aria-label="54"></a><span class="ss">2.  </span>Are the hikes evenly distributed among these categories, or are some more common than others?</span>
+<span id="cb27-63"><a href="#cb27-63" aria-label="55"></a></span>
+<span id="cb27-64"><a href="#cb27-64" aria-label="56"></a>All of these questions can be answered with: (1) a **bar chart**; of (2) the *categorical* data recorded in the <span class="in">`rating`</span> column.</span>
+<span id="cb27-65"><a href="#cb27-65" aria-label="57"></a>First, set up the plotting **frame**:</span>
+<span id="cb27-66"><a href="#cb27-66" aria-label="58"></a></span>
+<span id="cb27-69"><a href="#cb27-69" aria-label="59"></a><span class="in">```{r}</span></span>
+<span id="cb27-70"><a href="#cb27-70" aria-label="60"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating))</span>
+<span id="cb27-71"><a href="#cb27-71" aria-label="61"></a><span class="in">```</span></span>
+<span id="cb27-72"><a href="#cb27-72" aria-label="62"></a></span>
+<span id="cb27-73"><a href="#cb27-73" aria-label="63"></a>Think about:</span>
+<span id="cb27-74"><a href="#cb27-74" aria-label="64"></a></span>
+<span id="cb27-75"><a href="#cb27-75" aria-label="65"></a><span class="ss">-   </span>What did this do? What do you observe?</span>
+<span id="cb27-76"><a href="#cb27-76" aria-label="66"></a><span class="ss">-   </span>What, in general, is the first argument of the <span class="in">`ggplot()`</span> function?</span>
+<span id="cb27-77"><a href="#cb27-77" aria-label="67"></a><span class="ss">-   </span>What is the purpose of writing <span class="in">`x = rating`</span>?</span>
+<span id="cb27-78"><a href="#cb27-78" aria-label="68"></a><span class="ss">-   </span>What do you think <span class="in">`aes`</span> stands for?!?</span>
+<span id="cb27-79"><a href="#cb27-79" aria-label="69"></a></span>
+<span id="cb27-80"><a href="#cb27-80" aria-label="70"></a><span class="fu">## Exercise 4: Bar Chart of Ratings - Part 2</span></span>
+<span id="cb27-81"><a href="#cb27-81" aria-label="71"></a></span>
+<span id="cb27-82"><a href="#cb27-82" aria-label="72"></a>Now let's add a **geometric layer** to the frame / canvas, and start customizing the plot's **theme**.</span>
+<span id="cb27-83"><a href="#cb27-83" aria-label="73"></a>To this end, try each chunk below, *one by one*.</span>
+<span id="cb27-84"><a href="#cb27-84" aria-label="74"></a>In each chunk, make a comment about how both the code and the corresponding plot both changed.</span>
+<span id="cb27-85"><a href="#cb27-85" aria-label="75"></a></span>
+<span id="cb27-86"><a href="#cb27-86" aria-label="76"></a>NOTE:</span>
+<span id="cb27-87"><a href="#cb27-87" aria-label="77"></a></span>
+<span id="cb27-88"><a href="#cb27-88" aria-label="78"></a><span class="ss">-   </span>Pay attention to the general code properties and structure, not memorization.</span>
+<span id="cb27-89"><a href="#cb27-89" aria-label="79"></a><span class="ss">-   </span>Not all of these are "good" plots. We're just exploring <span class="in">`ggplot`</span>.</span>
+<span id="cb27-90"><a href="#cb27-90" aria-label="80"></a></span>
+<span id="cb27-93"><a href="#cb27-93" aria-label="81"></a><span class="in">```{r}</span></span>
+<span id="cb27-94"><a href="#cb27-94" aria-label="82"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-95"><a href="#cb27-95" aria-label="83"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb27-96"><a href="#cb27-96" aria-label="84"></a>  <span class="fu">geom_bar</span>()</span>
+<span id="cb27-97"><a href="#cb27-97" aria-label="85"></a><span class="in">```</span></span>
+<span id="cb27-98"><a href="#cb27-98" aria-label="86"></a></span>
+<span id="cb27-101"><a href="#cb27-101" aria-label="87"></a><span class="in">```{r}</span></span>
+<span id="cb27-102"><a href="#cb27-102" aria-label="88"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-103"><a href="#cb27-103" aria-label="89"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb27-104"><a href="#cb27-104" aria-label="90"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb27-105"><a href="#cb27-105" aria-label="91"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-106"><a href="#cb27-106" aria-label="92"></a><span class="in">```</span></span>
+<span id="cb27-107"><a href="#cb27-107" aria-label="93"></a></span>
+<span id="cb27-110"><a href="#cb27-110" aria-label="94"></a><span class="in">```{r}</span></span>
+<span id="cb27-111"><a href="#cb27-111" aria-label="95"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-112"><a href="#cb27-112" aria-label="96"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb27-113"><a href="#cb27-113" aria-label="97"></a>  <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb27-114"><a href="#cb27-114" aria-label="98"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-115"><a href="#cb27-115" aria-label="99"></a><span class="in">```</span></span>
+<span id="cb27-116"><a href="#cb27-116" aria-label="100"></a></span>
+<span id="cb27-119"><a href="#cb27-119" aria-label="101"></a><span class="in">```{r}</span></span>
+<span id="cb27-120"><a href="#cb27-120" aria-label="102"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-121"><a href="#cb27-121" aria-label="103"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb27-122"><a href="#cb27-122" aria-label="104"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb27-123"><a href="#cb27-123" aria-label="105"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-124"><a href="#cb27-124" aria-label="106"></a><span class="in">```</span></span>
+<span id="cb27-125"><a href="#cb27-125" aria-label="107"></a></span>
+<span id="cb27-128"><a href="#cb27-128" aria-label="108"></a><span class="in">```{r}</span></span>
+<span id="cb27-129"><a href="#cb27-129" aria-label="109"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-130"><a href="#cb27-130" aria-label="110"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> rating)) <span class="sc">+</span></span>
+<span id="cb27-131"><a href="#cb27-131" aria-label="111"></a>  <span class="fu">geom_bar</span>(<span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>)  <span class="sc">+</span></span>
+<span id="cb27-132"><a href="#cb27-132" aria-label="112"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rating"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>) <span class="sc">+</span></span>
+<span id="cb27-133"><a href="#cb27-133" aria-label="113"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb27-134"><a href="#cb27-134" aria-label="114"></a><span class="in">```</span></span>
+<span id="cb27-135"><a href="#cb27-135" aria-label="115"></a></span>
+<span id="cb27-136"><a href="#cb27-136" aria-label="116"></a><span class="fu">## Exercise 5: Bar Chart Follow-up</span></span>
+<span id="cb27-137"><a href="#cb27-137" aria-label="117"></a></span>
+<span id="cb27-138"><a href="#cb27-138" aria-label="118"></a><span class="fu">#### Part a</span></span>
+<span id="cb27-139"><a href="#cb27-139" aria-label="119"></a></span>
+<span id="cb27-140"><a href="#cb27-140" aria-label="120"></a>Reflect on the <span class="in">`ggplot()`</span> code.</span>
+<span id="cb27-141"><a href="#cb27-141" aria-label="121"></a></span>
+<span id="cb27-142"><a href="#cb27-142" aria-label="122"></a><span class="ss">-   </span>What's the purpose of the <span class="in">`+`</span>? When do we use it?</span>
+<span id="cb27-143"><a href="#cb27-143" aria-label="123"></a><span class="ss">-   </span>We added the bars using <span class="in">`geom_bar()`</span>? Why "geom"?</span>
+<span id="cb27-144"><a href="#cb27-144" aria-label="124"></a><span class="ss">-   </span>What does <span class="in">`labs()`</span> stand for?</span>
+<span id="cb27-145"><a href="#cb27-145" aria-label="125"></a><span class="ss">-   </span>What's the difference between <span class="in">`color`</span> and <span class="in">`fill`</span>?</span>
+<span id="cb27-146"><a href="#cb27-146" aria-label="126"></a></span>
+<span id="cb27-147"><a href="#cb27-147" aria-label="127"></a><span class="fu">#### Part b</span></span>
+<span id="cb27-148"><a href="#cb27-148" aria-label="128"></a></span>
+<span id="cb27-149"><a href="#cb27-149" aria-label="129"></a>In general, bar charts allow us to examine the following properties of a *categorical* variable:</span>
+<span id="cb27-150"><a href="#cb27-150" aria-label="130"></a></span>
+<span id="cb27-151"><a href="#cb27-151" aria-label="131"></a><span class="ss">-   </span>**observed categories**: What categories did we observe?</span>
+<span id="cb27-152"><a href="#cb27-152" aria-label="132"></a><span class="ss">-   </span>**variability between categories**: Are observations evenly spread out among the categories, or are some categories more common than others?</span>
+<span id="cb27-153"><a href="#cb27-153" aria-label="133"></a></span>
+<span id="cb27-154"><a href="#cb27-154" aria-label="134"></a>We must then *translate* this information into the *context* of our analysis, here hikes in the Adirondacks.</span>
+<span id="cb27-155"><a href="#cb27-155" aria-label="135"></a>Summarize below what you learned from the bar chart, in context.</span>
+<span id="cb27-156"><a href="#cb27-156" aria-label="136"></a></span>
+<span id="cb27-157"><a href="#cb27-157" aria-label="137"></a><span class="fu">#### Part c</span></span>
+<span id="cb27-158"><a href="#cb27-158" aria-label="138"></a></span>
+<span id="cb27-159"><a href="#cb27-159" aria-label="139"></a>Is there anything you don't like about this barplot?</span>
+<span id="cb27-160"><a href="#cb27-160" aria-label="140"></a>For example: check out the x-axis again.</span>
+<span id="cb27-161"><a href="#cb27-161" aria-label="141"></a></span>
+<span id="cb27-162"><a href="#cb27-162" aria-label="142"></a><span class="fu">## Exercise 6: Sad Bar Chart</span></span>
+<span id="cb27-163"><a href="#cb27-163" aria-label="143"></a></span>
+<span id="cb27-164"><a href="#cb27-164" aria-label="144"></a>Let's now consider some research questions related to the *quantitative* <span class="in">`elevation`</span> variable:</span>
+<span id="cb27-165"><a href="#cb27-165" aria-label="145"></a></span>
+<span id="cb27-166"><a href="#cb27-166" aria-label="146"></a><span class="ss">1.  </span>Among the hikes, what's the *range* of elevation and how are the hikes *distributed* within this range (eg, evenly, in clumps, "normally")?</span>
+<span id="cb27-167"><a href="#cb27-167" aria-label="147"></a><span class="ss">2.  </span>What's a *typical* elevation?</span>
+<span id="cb27-168"><a href="#cb27-168" aria-label="148"></a><span class="ss">3.  </span>Are there any *outliers*, ie, hikes that have unusually high or low elevations?</span>
+<span id="cb27-169"><a href="#cb27-169" aria-label="149"></a></span>
+<span id="cb27-170"><a href="#cb27-170" aria-label="150"></a>Here:</span>
+<span id="cb27-171"><a href="#cb27-171" aria-label="151"></a></span>
+<span id="cb27-172"><a href="#cb27-172" aria-label="152"></a><span class="ss">-   </span>Construct a **bar chart** of the *quantitative* <span class="in">`elevation`</span> variable.</span>
+<span id="cb27-173"><a href="#cb27-173" aria-label="153"></a><span class="ss">-   </span>Explain why this might *not* be an effective visualization for this and other quantitative variables. (What questions does / doesn't it help answer?)</span>
+<span id="cb27-174"><a href="#cb27-174" aria-label="154"></a></span>
+<span id="cb27-177"><a href="#cb27-177" aria-label="155"></a><span class="in">```{r}</span></span>
+<span id="cb27-178"><a href="#cb27-178" aria-label="156"></a><span class="co"># write your code here</span></span>
+<span id="cb27-179"><a href="#cb27-179" aria-label="157"></a></span>
+<span id="cb27-180"><a href="#cb27-180" aria-label="158"></a><span class="in">```</span></span>
+<span id="cb27-181"><a href="#cb27-181" aria-label="159"></a></span>
+<span id="cb27-182"><a href="#cb27-182" aria-label="160"></a><span class="fu">## Exercise 7: A Histogram of Elevation</span></span>
+<span id="cb27-183"><a href="#cb27-183" aria-label="161"></a></span>
+<span id="cb27-184"><a href="#cb27-184" aria-label="162"></a>Quantitative variables require different viz than categorical variables.</span>
+<span id="cb27-185"><a href="#cb27-185" aria-label="163"></a>Especially when there are many possible outcomes of the quantitative variable.</span>
+<span id="cb27-186"><a href="#cb27-186" aria-label="164"></a>It's typically insufficient to simply count up the number of times we've observed a particular outcome as the bar graph did above.</span>
+<span id="cb27-187"><a href="#cb27-187" aria-label="165"></a>It gives us a sense of ranges and typical outcomes, but not a good sense of how the observations are distributed across this range.</span>
+<span id="cb27-188"><a href="#cb27-188" aria-label="166"></a>We'll explore two methods for graphing quantitative variables: **histograms** and **density plots**.</span>
+<span id="cb27-189"><a href="#cb27-189" aria-label="167"></a></span>
+<span id="cb27-190"><a href="#cb27-190" aria-label="168"></a>**Histograms** are constructed by (1) dividing up the observed range of the variable into 'bins' of equal width; and (2) counting up the number of cases that fall into each bin.</span>
+<span id="cb27-191"><a href="#cb27-191" aria-label="169"></a>Check out the example below:</span>
+<span id="cb27-192"><a href="#cb27-192" aria-label="170"></a></span>
+<span id="cb27-193"><a href="#cb27-193" aria-label="171"></a><span class="al">![](https://mac-stat.github.io/images/112/histogram_demo.png)</span>{width="50%"}</span>
+<span id="cb27-194"><a href="#cb27-194" aria-label="172"></a></span>
+<span id="cb27-195"><a href="#cb27-195" aria-label="173"></a><span class="fu">#### Part a</span></span>
+<span id="cb27-196"><a href="#cb27-196" aria-label="174"></a></span>
+<span id="cb27-197"><a href="#cb27-197" aria-label="175"></a>Let's dig into some details.</span>
+<span id="cb27-198"><a href="#cb27-198" aria-label="176"></a></span>
+<span id="cb27-199"><a href="#cb27-199" aria-label="177"></a><span class="ss">-   </span>How many hikes have an elevation between 4500 and 4700 feet?</span>
+<span id="cb27-200"><a href="#cb27-200" aria-label="178"></a><span class="ss">-   </span>How many total hikes have an elevation of at least 5100 feet?</span>
+<span id="cb27-201"><a href="#cb27-201" aria-label="179"></a></span>
+<span id="cb27-202"><a href="#cb27-202" aria-label="180"></a><span class="fu">#### Part b</span></span>
+<span id="cb27-203"><a href="#cb27-203" aria-label="181"></a></span>
+<span id="cb27-204"><a href="#cb27-204" aria-label="182"></a>Now the bigger picture.</span>
+<span id="cb27-205"><a href="#cb27-205" aria-label="183"></a>In general, histograms allow us to examine the following properties of a *quantitative* variable:</span>
+<span id="cb27-206"><a href="#cb27-206" aria-label="184"></a></span>
+<span id="cb27-207"><a href="#cb27-207" aria-label="185"></a><span class="ss">-   </span>**typical outcome:** Where’s the center of the data points? What's typical?</span>
+<span id="cb27-208"><a href="#cb27-208" aria-label="186"></a><span class="ss">-   </span>**variability &amp; range:** How spread out are the outcomes? What are the max and min outcomes?</span>
+<span id="cb27-209"><a href="#cb27-209" aria-label="187"></a><span class="ss">-   </span>**shape:** How are values distributed along the observed range? Is the distribution symmetric, right-skewed, left-skewed, bi-modal, or uniform (flat)?</span>
+<span id="cb27-210"><a href="#cb27-210" aria-label="188"></a><span class="ss">-   </span>**outliers:** Are there any outliers, ie, outcomes that are unusually large/small?</span>
+<span id="cb27-211"><a href="#cb27-211" aria-label="189"></a></span>
+<span id="cb27-212"><a href="#cb27-212" aria-label="190"></a>We must then *translate* this information into the *context* of our analysis, here hikes in the Adirondacks.</span>
+<span id="cb27-213"><a href="#cb27-213" aria-label="191"></a>Addressing each of the features in the above list, summarize below what you learned from the histogram, in context.</span>
+<span id="cb27-214"><a href="#cb27-214" aria-label="192"></a></span>
+<span id="cb27-215"><a href="#cb27-215" aria-label="193"></a><span class="fu">## Exercise 8: Building Histograms - Part 1</span></span>
+<span id="cb27-216"><a href="#cb27-216" aria-label="194"></a></span>
+<span id="cb27-217"><a href="#cb27-217" aria-label="195"></a>2-MINUTE CHALLENGE: Thinking of the bar chart code, try to *intuit* what line you can tack on to the below frame of <span class="in">`elevation`</span> to add a histogram layer.</span>
+<span id="cb27-218"><a href="#cb27-218" aria-label="196"></a>Don't forget a <span class="in">`+`</span>.</span>
+<span id="cb27-219"><a href="#cb27-219" aria-label="197"></a>If it doesn't come to you within 2 minutes, *no problem* -- all will be revealed in the next exercise.</span>
+<span id="cb27-220"><a href="#cb27-220" aria-label="198"></a></span>
+<span id="cb27-223"><a href="#cb27-223" aria-label="199"></a><span class="in">```{r}</span></span>
+<span id="cb27-224"><a href="#cb27-224" aria-label="200"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation))</span>
+<span id="cb27-225"><a href="#cb27-225" aria-label="201"></a><span class="in">```</span></span>
+<span id="cb27-226"><a href="#cb27-226" aria-label="202"></a></span>
+<span id="cb27-227"><a href="#cb27-227" aria-label="203"></a><span class="fu">## Exercise 9: Building Histograms - Part 2</span></span>
+<span id="cb27-228"><a href="#cb27-228" aria-label="204"></a></span>
+<span id="cb27-229"><a href="#cb27-229" aria-label="205"></a>Let's build some histograms.</span>
+<span id="cb27-230"><a href="#cb27-230" aria-label="206"></a>Try each chunk below, *one by one*.</span>
+<span id="cb27-231"><a href="#cb27-231" aria-label="207"></a>In each chunk, make a comment about how both the code and the corresponding plot both changed.</span>
+<span id="cb27-232"><a href="#cb27-232" aria-label="208"></a></span>
+<span id="cb27-235"><a href="#cb27-235" aria-label="209"></a><span class="in">```{r}</span></span>
+<span id="cb27-236"><a href="#cb27-236" aria-label="210"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-237"><a href="#cb27-237" aria-label="211"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-238"><a href="#cb27-238" aria-label="212"></a>  <span class="fu">geom_histogram</span>()</span>
+<span id="cb27-239"><a href="#cb27-239" aria-label="213"></a><span class="in">```</span></span>
+<span id="cb27-240"><a href="#cb27-240" aria-label="214"></a></span>
+<span id="cb27-243"><a href="#cb27-243" aria-label="215"></a><span class="in">```{r}</span></span>
+<span id="cb27-244"><a href="#cb27-244" aria-label="216"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-245"><a href="#cb27-245" aria-label="217"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-246"><a href="#cb27-246" aria-label="218"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) </span>
+<span id="cb27-247"><a href="#cb27-247" aria-label="219"></a><span class="in">```</span></span>
+<span id="cb27-248"><a href="#cb27-248" aria-label="220"></a></span>
+<span id="cb27-251"><a href="#cb27-251" aria-label="221"></a><span class="in">```{r}</span></span>
+<span id="cb27-252"><a href="#cb27-252" aria-label="222"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-253"><a href="#cb27-253" aria-label="223"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-254"><a href="#cb27-254" aria-label="224"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) </span>
+<span id="cb27-255"><a href="#cb27-255" aria-label="225"></a><span class="in">```</span></span>
+<span id="cb27-256"><a href="#cb27-256" aria-label="226"></a></span>
+<span id="cb27-259"><a href="#cb27-259" aria-label="227"></a><span class="in">```{r}</span></span>
+<span id="cb27-260"><a href="#cb27-260" aria-label="228"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-261"><a href="#cb27-261" aria-label="229"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-262"><a href="#cb27-262" aria-label="230"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb27-263"><a href="#cb27-263" aria-label="231"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-264"><a href="#cb27-264" aria-label="232"></a><span class="in">```</span></span>
+<span id="cb27-265"><a href="#cb27-265" aria-label="233"></a></span>
+<span id="cb27-268"><a href="#cb27-268" aria-label="234"></a><span class="in">```{r}</span></span>
+<span id="cb27-269"><a href="#cb27-269" aria-label="235"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-270"><a href="#cb27-270" aria-label="236"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-271"><a href="#cb27-271" aria-label="237"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
+<span id="cb27-272"><a href="#cb27-272" aria-label="238"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-273"><a href="#cb27-273" aria-label="239"></a><span class="in">```</span></span>
+<span id="cb27-274"><a href="#cb27-274" aria-label="240"></a></span>
+<span id="cb27-277"><a href="#cb27-277" aria-label="241"></a><span class="in">```{r}</span></span>
+<span id="cb27-278"><a href="#cb27-278" aria-label="242"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-279"><a href="#cb27-279" aria-label="243"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-280"><a href="#cb27-280" aria-label="244"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb27-281"><a href="#cb27-281" aria-label="245"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-282"><a href="#cb27-282" aria-label="246"></a><span class="in">```</span></span>
+<span id="cb27-283"><a href="#cb27-283" aria-label="247"></a></span>
+<span id="cb27-286"><a href="#cb27-286" aria-label="248"></a><span class="in">```{r}</span></span>
+<span id="cb27-287"><a href="#cb27-287" aria-label="249"></a><span class="co"># COMMENT on the change in the code and the corresponding change in the plot</span></span>
+<span id="cb27-288"><a href="#cb27-288" aria-label="250"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-289"><a href="#cb27-289" aria-label="251"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
+<span id="cb27-290"><a href="#cb27-290" aria-label="252"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-291"><a href="#cb27-291" aria-label="253"></a><span class="in">```</span></span>
+<span id="cb27-292"><a href="#cb27-292" aria-label="254"></a></span>
+<span id="cb27-293"><a href="#cb27-293" aria-label="255"></a><span class="fu">## Exercise 10: Histogram Follow-up</span></span>
+<span id="cb27-294"><a href="#cb27-294" aria-label="256"></a></span>
+<span id="cb27-295"><a href="#cb27-295" aria-label="257"></a><span class="ss">-   </span>What function added the histogram layer / geometry?</span>
+<span id="cb27-296"><a href="#cb27-296" aria-label="258"></a><span class="ss">-   </span>What's the difference between <span class="in">`color`</span> and <span class="in">`fill`</span>?</span>
+<span id="cb27-297"><a href="#cb27-297" aria-label="259"></a><span class="ss">-   </span>Why does adding <span class="in">`color = "white"`</span> improve the visualization?</span>
+<span id="cb27-298"><a href="#cb27-298" aria-label="260"></a><span class="ss">-   </span>What did <span class="in">`binwidth`</span> do?</span>
+<span id="cb27-299"><a href="#cb27-299" aria-label="261"></a><span class="ss">-   </span>Why does the histogram become ineffective if the <span class="in">`binwidth`</span> is too big (eg, 1000 feet)?</span>
+<span id="cb27-300"><a href="#cb27-300" aria-label="262"></a><span class="ss">-   </span>Why does the histogram become ineffective if the <span class="in">`binwidth`</span> is too small (eg, 5 feet)?</span>
+<span id="cb27-301"><a href="#cb27-301" aria-label="263"></a></span>
+<span id="cb27-302"><a href="#cb27-302" aria-label="264"></a><span class="fu">## Exercise 11: Density Plots</span></span>
+<span id="cb27-303"><a href="#cb27-303" aria-label="265"></a></span>
+<span id="cb27-304"><a href="#cb27-304" aria-label="266"></a>**Density plots** are essentially smooth versions of the histogram.</span>
+<span id="cb27-305"><a href="#cb27-305" aria-label="267"></a>Instead of sorting observations into discrete bins, the "density" of observations is calculated across the entire range of outcomes.</span>
+<span id="cb27-306"><a href="#cb27-306" aria-label="268"></a>The greater the number of observations, the greater the density!</span>
+<span id="cb27-307"><a href="#cb27-307" aria-label="269"></a>The density is then scaled so that the area under the density curve **always equals 1** and the area under any fraction of the curve represents the fraction of cases that lie in that range.</span>
+<span id="cb27-308"><a href="#cb27-308" aria-label="270"></a></span>
+<span id="cb27-309"><a href="#cb27-309" aria-label="271"></a>Check out a density plot of elevation.</span>
+<span id="cb27-310"><a href="#cb27-310" aria-label="272"></a>Notice that the y-axis (density) has no contextual interpretation -- it's a relative measure.</span>
+<span id="cb27-311"><a href="#cb27-311" aria-label="273"></a>The *higher* the density, the more *common* are elevations in that range.</span>
+<span id="cb27-312"><a href="#cb27-312" aria-label="274"></a></span>
+<span id="cb27-315"><a href="#cb27-315" aria-label="275"></a><span class="in">```{r}</span></span>
+<span id="cb27-316"><a href="#cb27-316" aria-label="276"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-317"><a href="#cb27-317" aria-label="277"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb27-318"><a href="#cb27-318" aria-label="278"></a><span class="in">```</span></span>
+<span id="cb27-319"><a href="#cb27-319" aria-label="279"></a></span>
+<span id="cb27-320"><a href="#cb27-320" aria-label="280"></a>**Questions**</span>
+<span id="cb27-321"><a href="#cb27-321" aria-label="281"></a></span>
+<span id="cb27-322"><a href="#cb27-322" aria-label="282"></a><span class="ss">-   </span>INTUITION CHECK: Before tweaking the code and thinking back to <span class="in">`geom_bar()`</span> and <span class="in">`geom_histogram()`</span>, how do you *anticipate* the following code will change the plot?</span>
+<span id="cb27-323"><a href="#cb27-323" aria-label="283"></a></span>
+<span id="cb27-324"><a href="#cb27-324" aria-label="284"></a><span class="ss">    -   </span><span class="in">`geom_density(color = "blue")`</span></span>
+<span id="cb27-325"><a href="#cb27-325" aria-label="285"></a><span class="ss">    -   </span><span class="in">`geom_density(fill = "orange")`</span></span>
+<span id="cb27-326"><a href="#cb27-326" aria-label="286"></a></span>
+<span id="cb27-327"><a href="#cb27-327" aria-label="287"></a><span class="ss">-   </span>TRY IT!</span>
+<span id="cb27-328"><a href="#cb27-328" aria-label="288"></a>    Test out those lines in the chunk below.</span>
+<span id="cb27-329"><a href="#cb27-329" aria-label="289"></a>    Was your intuition correct?</span>
+<span id="cb27-330"><a href="#cb27-330" aria-label="290"></a></span>
+<span id="cb27-333"><a href="#cb27-333" aria-label="291"></a><span class="in">```{r}</span></span>
+<span id="cb27-334"><a href="#cb27-334" aria-label="292"></a><span class="co"># Write your code here</span></span>
+<span id="cb27-335"><a href="#cb27-335" aria-label="293"></a></span>
+<span id="cb27-336"><a href="#cb27-336" aria-label="294"></a><span class="in">```</span></span>
+<span id="cb27-337"><a href="#cb27-337" aria-label="295"></a></span>
+<span id="cb27-338"><a href="#cb27-338" aria-label="296"></a><span class="ss">-   </span>Examine the density plot. How does it compare to the histogram? What does it tell you about the *typical* elevation, *variability / range* in elevations, and *shape* of the distribution of *elevations* within this range?</span>
+<span id="cb27-339"><a href="#cb27-339" aria-label="297"></a></span>
+<span id="cb27-340"><a href="#cb27-340" aria-label="298"></a><span class="fu">## Exercise 12: Density Plots vs Histograms</span></span>
+<span id="cb27-341"><a href="#cb27-341" aria-label="299"></a></span>
+<span id="cb27-342"><a href="#cb27-342" aria-label="300"></a>The histogram and density plot both allow us to visualize the behavior of a quantitative variable: typical outcome, variability / range, shape, and outliers.</span>
+<span id="cb27-343"><a href="#cb27-343" aria-label="301"></a>What are the pros/cons of each?</span>
+<span id="cb27-344"><a href="#cb27-344" aria-label="302"></a>What do you like/not like about each?</span>
+<span id="cb27-345"><a href="#cb27-345" aria-label="303"></a></span>
+<span id="cb27-346"><a href="#cb27-346" aria-label="304"></a><span class="fu">## Exercise 13: Code = communication</span></span>
+<span id="cb27-347"><a href="#cb27-347" aria-label="305"></a></span>
+<span id="cb27-348"><a href="#cb27-348" aria-label="306"></a>We *obviously* won't be done until we talk about communication.</span>
+<span id="cb27-349"><a href="#cb27-349" aria-label="307"></a>All code above has a similar *general* structure (where the details can change):</span>
+<span id="cb27-350"><a href="#cb27-350" aria-label="308"></a></span>
+<span id="cb27-353"><a href="#cb27-353" aria-label="309"></a><span class="in">```{r}</span></span>
+<span id="cb27-354"><a href="#cb27-354" aria-label="310"></a><span class="co">#| eval: false</span></span>
+<span id="cb27-355"><a href="#cb27-355" aria-label="311"></a></span>
+<span id="cb27-356"><a href="#cb27-356" aria-label="312"></a><span class="fu">ggplot</span>(___, <span class="fu">aes</span>(<span class="at">x =</span> ___)) <span class="sc">+</span> </span>
+<span id="cb27-357"><a href="#cb27-357" aria-label="313"></a>  <span class="fu">geom___</span>(<span class="at">color =</span> <span class="st">"___"</span>, <span class="at">fill =</span> <span class="st">"___"</span>) <span class="sc">+</span> </span>
+<span id="cb27-358"><a href="#cb27-358" aria-label="314"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"___"</span>, <span class="at">y =</span> <span class="st">"___"</span>)</span>
+<span id="cb27-359"><a href="#cb27-359" aria-label="315"></a><span class="in">```</span></span>
+<span id="cb27-360"><a href="#cb27-360" aria-label="316"></a></span>
+<span id="cb27-361"><a href="#cb27-361" aria-label="317"></a><span class="ss">-   </span>Though not *necessary* to the code working, it's common, good practice to *indent* or *tab* the lines of code after the first line (counterexample below). Why?</span>
+<span id="cb27-362"><a href="#cb27-362" aria-label="318"></a></span>
+<span id="cb27-365"><a href="#cb27-365" aria-label="319"></a><span class="in">```{r}</span></span>
+<span id="cb27-366"><a href="#cb27-366" aria-label="320"></a><span class="co"># YUCK</span></span>
+<span id="cb27-367"><a href="#cb27-367" aria-label="321"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span></span>
+<span id="cb27-368"><a href="#cb27-368" aria-label="322"></a><span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span></span>
+<span id="cb27-369"><a href="#cb27-369" aria-label="323"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-370"><a href="#cb27-370" aria-label="324"></a><span class="in">```</span></span>
+<span id="cb27-371"><a href="#cb27-371" aria-label="325"></a></span>
+<span id="cb27-372"><a href="#cb27-372" aria-label="326"></a><span class="ss">-   </span>Though not *necessary* to the code working, it's common, good practice to put a *line break* after each <span class="in">`+`</span> (counterexample below). Why?</span>
+<span id="cb27-373"><a href="#cb27-373" aria-label="327"></a></span>
+<span id="cb27-376"><a href="#cb27-376" aria-label="328"></a><span class="in">```{r}</span></span>
+<span id="cb27-377"><a href="#cb27-377" aria-label="329"></a><span class="co"># YUCK </span></span>
+<span id="cb27-378"><a href="#cb27-378" aria-label="330"></a><span class="fu">ggplot</span>(hikes, <span class="fu">aes</span>(<span class="at">x =</span> elevation)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">binwidth =</span> <span class="dv">200</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Elevation (feet)"</span>, <span class="at">y =</span> <span class="st">"Number of hikes"</span>)</span>
+<span id="cb27-379"><a href="#cb27-379" aria-label="331"></a><span class="in">```</span></span>
+<span id="cb27-380"><a href="#cb27-380" aria-label="332"></a></span>
+<span id="cb27-381"><a href="#cb27-381" aria-label="333"></a><span class="fu">## Exercise 14: Practice</span></span>
+<span id="cb27-382"><a href="#cb27-382" aria-label="334"></a></span>
+<span id="cb27-383"><a href="#cb27-383" aria-label="335"></a><span class="fu">#### Part a</span></span>
+<span id="cb27-384"><a href="#cb27-384" aria-label="336"></a></span>
+<span id="cb27-385"><a href="#cb27-385" aria-label="337"></a>Practice your viz skills to learn about some of the variables in one of the following datasets:</span>
+<span id="cb27-386"><a href="#cb27-386" aria-label="338"></a></span>
+<span id="cb27-389"><a href="#cb27-389" aria-label="339"></a><span class="in">```{r}</span></span>
+<span id="cb27-390"><a href="#cb27-390" aria-label="340"></a><span class="co"># Data on students in this class</span></span>
+<span id="cb27-391"><a href="#cb27-391" aria-label="341"></a><span class="co">#survey &lt;- read.csv("../data/survey.csv")</span></span>
+<span id="cb27-392"><a href="#cb27-392" aria-label="342"></a></span>
+<span id="cb27-393"><a href="#cb27-393" aria-label="343"></a><span class="co"># World Cup data</span></span>
+<span id="cb27-394"><a href="#cb27-394" aria-label="344"></a>world_cup <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2022/2022-11-29/worldcups.csv"</span>)</span>
+<span id="cb27-395"><a href="#cb27-395" aria-label="345"></a><span class="in">```</span></span>
+<span id="cb27-396"><a href="#cb27-396" aria-label="346"></a></span>
+<span id="cb27-397"><a href="#cb27-397" aria-label="347"></a><span class="fu">#### Part b</span></span>
+<span id="cb27-398"><a href="#cb27-398" aria-label="348"></a></span>
+<span id="cb27-399"><a href="#cb27-399" aria-label="349"></a>Check out the <span class="co">[</span><span class="ot">RStudio Data Visualization cheat sheet</span><span class="co">](https://raw.githubusercontent.com/rstudio/cheatsheets/main/data-visualization.pdf)</span> to learn more features of <span class="in">`ggplot`</span>.</span>
+<span id="cb27-400"><a href="#cb27-400" aria-label="350"></a></span>
+<span id="cb27-401"><a href="#cb27-401" aria-label="351"></a>::: {.callout-warning title="Check → Commit → Push"}</span>
+<span id="cb27-402"><a href="#cb27-402" aria-label="352"></a>When done, don't forgot to click **Render Book** and check the resulting HTML files.</span>
+<span id="cb27-403"><a href="#cb27-403" aria-label="353"></a>If happy, jump to GitHub Desktop and commit the changes with the message **Finish uni viz** and push to GitHub.</span>
+<span id="cb27-404"><a href="#cb27-404" aria-label="354"></a>Wait few seconds, then visit your portfolio website and make sure the changes are there.</span>
+<span id="cb27-405"><a href="#cb27-405" aria-label="355"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

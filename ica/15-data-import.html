@@ -2,14 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Data Import – COMP/STAT212 Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -579,15 +584,15 @@ cookieconsent.run({
 <p>NOTE: Windows normally writes paths with backslashes (<code>\</code>), but a single <code>\</code> has a special meaning inside R strings. In R, use forward slashes (<code>/</code>) or double backslashes (<code>\\</code>) instead.</p>
 <p>Putting this together, use <code>read_csv()</code> with the appropriate absolute file path to import your data into RStudio. Save this as <code>imdb_messy</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2"></a>imdb_messy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"/Users/lindsayedmonson/Stat112/ds112-portfolio-ledmonso/data/imdb_5000_messy.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>imdb_messy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"/Users/lindsayedmonson/Stat112/ds112-portfolio-ledmonso/data/imdb_5000_messy.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="check-working-directory" class="level3"><h3 class="anchored" data-anchor-id="check-working-directory">✏️ Check Working Directory</h3>
 <p>Absolute file paths can get really long, depending upon our number of sub-folders, and they should not be used when sharing code with others. Instead, <strong>relative file paths</strong> should be used. A <strong>relative file path</strong> describes the location of a file from the current “working directory”, i.e.&nbsp;where RStudio would currently look for on your computer. Check what your working directory is <em>inside this qmd</em>:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="co"># This should be the folder where you stored this qmd!</span></span>
-<span id="cb2-2"><a href="#cb2-2"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># This should be the folder where you stored this qmd!</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] "/Users/lindsayedmonson/Stat112/ds112-portfolio-ledmonso/ica"</code></pre>
 </div>
@@ -602,7 +607,7 @@ cookieconsent.run({
 <p><strong>NOTE</strong>: <code>..</code> means go up one level in the file hierarchy, ie, go to the parent folder/directory.</p>
 <p>Putting this together, use <code>read_csv()</code> with the appropriate relative file path to import your data into RStudio. Save this as <code>imdb_temp</code> (<code>temp</code> for “temporary”). Convince yourself that this worked, i.e.&nbsp;you get the same dataset as <code>imdb_messy</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="File Paths">
@@ -627,8 +632,8 @@ cookieconsent.run({
 </ul>
 <p>The “data import cheat sheet” at the top of this qmd, or Google, are handy resources here. As one example…</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a><span class="co"># Try importing only the first 5 rows</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>, <span class="at">n_max =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># Try importing only the first 5 rows</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>, <span class="at">n_max =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 29
    ...1 color director_name     num_critic_for_reviews duration
@@ -667,9 +672,9 @@ cookieconsent.run({
 </section><section id="summarize-variables" class="level3"><h3 class="anchored" data-anchor-id="summarize-variables">✏️ Summarize Variables</h3>
 <p>Do a quick <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> of each variable in the dataset. <em>One</em> way to do this is below:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="sc">|&gt;</span>  <span class="co"># convert characters to factors in order to summarize</span></span>
-<span id="cb7-3"><a href="#cb7-3"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="sc">|&gt;</span>  <span class="co"># convert characters to factors in order to summarize</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>      ...1                  color               director_name 
  Min.   :   1   B&amp;W            :  10   Steven Spielberg:  26  
@@ -677,8 +682,8 @@ cookieconsent.run({
  Median :2522   color          :  30   Clint Eastwood  :  20  
  Mean   :2522   Color          :4755   Martin Scorsese :  20  
  3rd Qu.:3782   COLOR          :  30   Ridley Scott    :  17  
- Max.   :5043   NA's           :  19   (Other)         :4834  
-                                       NA's            : 104  
+ Max.   :5043   NAs            :  19   (Other)         :4834  
+                                       NAs             : 104  
  num_critic_for_reviews    duration     director_facebook_likes
  Min.   :  1.0          Min.   :  7.0   Min.   :    0.0        
  1st Qu.: 50.0          1st Qu.: 93.0   1st Qu.:    7.0        
@@ -686,7 +691,7 @@ cookieconsent.run({
  Mean   :140.2          Mean   :107.2   Mean   :  686.5        
  3rd Qu.:195.0          3rd Qu.:118.0   3rd Qu.:  194.5        
  Max.   :813.0          Max.   :511.0   Max.   :23000.0        
- NA's   :50             NA's   :15      NA's   :104            
+ NAs    :50             NAs    :15      NAs    :104            
  actor_3_facebook_likes          actor_2_name  actor_1_facebook_likes
  Min.   :    0.0        Morgan Freeman :  20   Min.   :     0        
  1st Qu.:  133.0        Charlize Theron:  15   1st Qu.:   614        
@@ -694,7 +699,7 @@ cookieconsent.run({
  Mean   :  645.0        James Franco   :  11   Mean   :  6560        
  3rd Qu.:  636.0        Meryl Streep   :  11   3rd Qu.: 11000        
  Max.   :23000.0        (Other)        :4959   Max.   :640000        
- NA's   :23             NA's           :  13   NA's   :7             
+ NAs    :23             NAs            :  13   NAs    :7             
      gross                            genres             actor_1_name 
  Min.   :      162   Drama               : 236   Robert De Niro:  49  
  1st Qu.:  5340988   Comedy              : 209   Johnny Depp   :  41  
@@ -702,7 +707,7 @@ cookieconsent.run({
  Mean   : 48468408   Comedy|Drama|Romance: 187   J.K. Simmons  :  31  
  3rd Qu.: 62309438   Comedy|Romance      : 158   Bruce Willis  :  30  
  Max.   :760505847   Drama|Romance       : 152   (Other)       :4852  
- NA's   :884         (Other)             :3910   NA's          :   7  
+ NAs    :884         (Other)             :3910   NAs           :   7  
                     movie_title   num_voted_users   cast_total_facebook_likes
  Ben-Hur&nbsp;                 :   3   Min.   :      5   Min.   :     0           
  Halloween&nbsp;               :   3   1st Qu.:   8594   1st Qu.:  1411           
@@ -718,7 +723,7 @@ cookieconsent.run({
  Anne Hathaway :   7   Mean   : 1.371      
  Jon Gries     :   7   3rd Qu.: 2.000      
  (Other)       :4982   Max.   :43.000      
- NA's          :  23   NA's   :13          
+ NAs           :  23   NAs    :13          
                                                                            plot_keywords 
  based on novel                                                                   :   4  
  1940s|child hero|fantasy world|orphan|reference to peter pan                     :   3  
@@ -726,7 +731,7 @@ cookieconsent.run({
  animal name in title|ape abducts a woman|gorilla|island|king kong                :   3  
  assistant|experiment|frankenstein|medical student|scientist                      :   3  
  (Other)                                                                          :4874  
- NA's                                                                             : 153  
+ NAs                                                                              : 153  
                                              movie_imdb_link
  http://www.imdb.com/title/tt0077651/?ref_=fn_tt_tt_1:   3  
  http://www.imdb.com/title/tt0232500/?ref_=fn_tt_tt_1:   3  
@@ -742,7 +747,7 @@ cookieconsent.run({
  Mean   : 272.8       Hindi   :  28   Canada : 126   Not Rated: 116  
  3rd Qu.: 326.0       Mandarin:  26   Germany:  97   G        : 112  
  Max.   :5060.0       (Other) : 160   (Other): 406   (Other)  : 232  
- NA's   :21           NA's    :  12   NA's   :   5   NA's     : 303  
+ NAs    :21           NAs     :  12   NAs    :   5   NAs      : 303  
      budget            title_year   actor_2_facebook_likes   imdb_score   
  Min.   :2.180e+02   Min.   :1916   Min.   :     0         Min.   :1.600  
  1st Qu.:6.000e+06   1st Qu.:1999   1st Qu.:   281         1st Qu.:5.800  
@@ -750,7 +755,7 @@ cookieconsent.run({
  Mean   :3.975e+07   Mean   :2002   Mean   :  1652         Mean   :6.442  
  3rd Qu.:4.500e+07   3rd Qu.:2011   3rd Qu.:   918         3rd Qu.:7.200  
  Max.   :1.222e+10   Max.   :2016   Max.   :137000         Max.   :9.500  
- NA's   :492         NA's   :108    NA's   :13                            
+ NAs    :492         NAs    :108    NAs    :13                            
   aspect_ratio   movie_facebook_likes
  Min.   : 1.18   Min.   :     0      
  1st Qu.: 1.85   1st Qu.:     0      
@@ -758,9 +763,9 @@ cookieconsent.run({
  Mean   : 2.22   Mean   :  7526      
  3rd Qu.: 2.35   3rd Qu.:  3000      
  Max.   :16.00   Max.   :349000      
- NA's   :329                         </code></pre>
+ NAs    :329                         </code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a><span class="co"># many NAs and there are many color variables</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co"># many NAs and there are many color variables</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Follow-up:</p>
@@ -776,8 +781,8 @@ cookieconsent.run({
 <li>More specifically, what different categories does the <code>color</code> variable take, and how many movies fall into each of these categories?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a>imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb10-2"><a href="#cb10-2"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 2
   color               n
@@ -801,14 +806,14 @@ cookieconsent.run({
 <p><code>fct_relevel()</code>, <code>fct_recode()</code>, <code>fct_reorder()</code></p>
 <p>Store your results in <code>imdb_temp</code> (don’t overwrite <code>imdb_messy</code>). To check your work, print out a <code>count()</code> table of the <code>color</code> variable in <code>imdb_temp</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb12-2"><a href="#cb12-2"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
-<span id="cb12-3"><a href="#cb12-3"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
-<span id="cb12-4"><a href="#cb12-4"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
-<span id="cb12-5"><a href="#cb12-5"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>,</span>
-<span id="cb12-6"><a href="#cb12-6"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>))</span>
-<span id="cb12-7"><a href="#cb12-7"></a>imdb_temp <span class="sc">|&gt;</span></span>
-<span id="cb12-8"><a href="#cb12-8"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
   color           n
@@ -822,14 +827,14 @@ cookieconsent.run({
 <p>Repeat ✏️ Recode with Factors using one of our string functions from the <strong>Strings</strong> lesson:</p>
 <p><code>str_replace()</code>, <code>str_replace_all()</code>, <code>str_to_lower()</code>, <code>str_sub()</code>, <code>str_length()</code>, <code>str_detect()</code></p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb14-2"><a href="#cb14-2"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"COLOR"</span>, <span class="st">"Color"</span>),</span>
-<span id="cb14-3"><a href="#cb14-3"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"color"</span>, <span class="st">"Color"</span>),</span>
-<span id="cb14-4"><a href="#cb14-4"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"B&amp;W"</span>, <span class="st">"Black_White"</span>),</span>
-<span id="cb14-5"><a href="#cb14-5"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"Black and White"</span>, <span class="st">"Black_White"</span>))</span>
-<span id="cb14-6"><a href="#cb14-6"></a></span>
-<span id="cb14-7"><a href="#cb14-7"></a>imdb_temp <span class="sc">|&gt;</span></span>
-<span id="cb14-8"><a href="#cb14-8"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"COLOR"</span>, <span class="st">"Color"</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"color"</span>, <span class="st">"Color"</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"B&amp;W"</span>, <span class="st">"Black_White"</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-label="5"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"Black and White"</span>, <span class="st">"Black_White"</span>))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-label="6"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-label="7"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-label="8"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
   color           n
@@ -853,13 +858,13 @@ cookieconsent.run({
 <p>Let’s consider the first 2 questions in this exercise.</p>
 <p>As a first step, let’s simply understand the <em>volume</em> of NAs. Specifically:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="co"># Count the total number of rows in imdb_messy</span></span>
-<span id="cb16-2"><a href="#cb16-2"></a><span class="fu">dim</span>(imdb_messy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="co"># Count the total number of rows in imdb_messy</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a><span class="fu">dim</span>(imdb_messy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 5043   29</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="co"># Then count the number of NAs in each column</span></span>
-<span id="cb18-2"><a href="#cb18-2"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(imdb_messy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a><span class="co"># Then count the number of NAs in each column</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(imdb_messy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>                     ...1                     color             director_name 
                         0                        19                       104 
@@ -882,9 +887,9 @@ cookieconsent.run({
              aspect_ratio      movie_facebook_likes 
                       329                         0 </code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="co"># Then count the number of NAs in a specific column</span></span>
-<span id="cb20-2"><a href="#cb20-2"></a>imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb20-3"><a href="#cb20-3"></a> <span class="fu">count</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a><span class="co"># Then count the number of NAs in a specific column</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a> <span class="fu">count</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 2
   `sum(is.na(actor_1_facebook_likes))`     n
@@ -900,8 +905,8 @@ cookieconsent.run({
 </section><section id="find-missing-likes" class="level3"><h3 class="anchored" data-anchor-id="find-missing-likes">✏️ Find Missing Likes</h3>
 <p>Consider a more specific example. Obtain a dataset of movies that are missing data on <code>actor_1_facebook_likes</code>. Then explain why you think there are NAs. HINT: <code>is.na(___)</code></p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a>imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb22-2"><a href="#cb22-2"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(actor_1_facebook_likes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(actor_1_facebook_likes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 7 × 29
    ...1 color director_name     num_critic_for_reviews duration
@@ -931,8 +936,8 @@ cookieconsent.run({
 </ul>
 <p>Calculate the average duration of a film. THINK: How can we deal with the NA’s?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1"></a>imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb24-2"><a href="#cb24-2"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(duration, <span class="at">na.rm =</span> T))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(duration, <span class="at">na.rm =</span> T))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   `mean(duration, na.rm = T)`
@@ -946,12 +951,12 @@ cookieconsent.run({
 </h3>
 <p>Try out the <code>drop_na()</code> function:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(imdb_messy)</span>
-<span id="cb26-2"><a href="#cb26-2"></a><span class="fu">nrow</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(imdb_messy)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a><span class="fu">nrow</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 3756</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1"></a><span class="co"># dropped over 1000 movies</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a><span class="co"># dropped over 1000 movies</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Follow-up questions:</p>
@@ -972,8 +977,8 @@ cookieconsent.run({
 </ul></section><section id="keep-complete-cases" class="level3"><h3 class="anchored" data-anchor-id="keep-complete-cases">✏️ Keep Complete Cases</h3>
 <p><code>drop_na()</code> removes data points that have <em>any</em> NA values, even if we don’t care about the variable(s) for which data is missing. This can result in losing a lot of data points that <em>do</em> have data on the variables we actually care about! For example, suppose we only want to explore the relationship between film <code>duration</code> and whether it’s in <code>color</code>. Check out a plot:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a><span class="fu">ggplot</span>(imdb_messy, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
-<span id="cb29-2"><a href="#cb29-2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-label="1"></a><span class="fu">ggplot</span>(imdb_messy, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-label="2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="15-data-import_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
@@ -988,14 +993,14 @@ cookieconsent.run({
 <li>How many movies remain in your new dataset? Hence why this is better than using the dataset from ✏️ Try <code>drop_na()</code>?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb30-2"><a href="#cb30-2"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(duration), <span class="sc">!</span><span class="fu">is.na</span>(color))</span>
-<span id="cb30-3"><a href="#cb30-3"></a><span class="fu">dim</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-label="2"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(duration), <span class="sc">!</span><span class="fu">is.na</span>(color))</span>
+<span id="cb30-3"><a href="#cb30-3" aria-label="3"></a><span class="fu">dim</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 5010   29</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1"></a><span class="fu">ggplot</span>(imdb_temp, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
-<span id="cb32-2"><a href="#cb32-2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-label="1"></a><span class="fu">ggplot</span>(imdb_temp, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-label="2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="15-data-import_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1006,12 +1011,12 @@ cookieconsent.run({
 </section><section id="replace-nas" class="level3"><h3 class="anchored" data-anchor-id="replace-nas">✏️ Replace NAs</h3>
 <p>In some cases, missing data is more <em>non</em>-data than <em>unknown</em> data. For example, the films with NAs for <code>actor_1_facebook_likes</code> actually have <em>0</em> Facebook likes–they don’t even have actors! In these cases, we can <em>replace</em> the NAs with a 0. Use the <code>replace_na()</code> function to create a new dataset (<code>imdb_temp</code>) that replaces the NAs in <code>actor_1_facebook_likes</code> with 0. You’ll have to check out the help file for this function.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb33-2"><a href="#cb33-2"></a>  <span class="fu">mutate</span>(<span class="at">actor_1_facebook_likes =</span></span>
-<span id="cb33-3"><a href="#cb33-3"></a>         <span class="fu">replace_na</span>(actor_1_facebook_likes, <span class="dv">0</span>))</span>
-<span id="cb33-4"><a href="#cb33-4"></a></span>
-<span id="cb33-5"><a href="#cb33-5"></a>imdb_temp <span class="sc">|&gt;</span></span>
-<span id="cb33-6"><a href="#cb33-6"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">actor_1_facebook_likes =</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-label="3"></a>         <span class="fu">replace_na</span>(actor_1_facebook_likes, <span class="dv">0</span>))</span>
+<span id="cb33-4"><a href="#cb33-4" aria-label="4"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-label="5"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-label="6"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   `sum(is.na(actor_1_facebook_likes))`
@@ -1137,16 +1142,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1511,383 +1516,383 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1"></a><span class="co">---</span></span>
-<span id="cb35-2"><a href="#cb35-2"></a><span class="an">title:</span><span class="co"> "Data Import"</span></span>
-<span id="cb35-3"><a href="#cb35-3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
-<span id="cb35-4"><a href="#cb35-4"></a><span class="co">---</span></span>
-<span id="cb35-5"><a href="#cb35-5"></a></span>
-<span id="cb35-6"><a href="#cb35-6"></a><span class="fu">## Import Data</span></span>
-<span id="cb35-7"><a href="#cb35-7"></a></span>
-<span id="cb35-8"><a href="#cb35-8"></a>Suppose our goal is to work with data on movie reviews, and that we've already gone through the work to find a dataset.</span>
-<span id="cb35-9"><a href="#cb35-9"></a>Let's work with it!</span>
-<span id="cb35-10"><a href="#cb35-10"></a></span>
-<span id="cb35-11"><a href="#cb35-11"></a><span class="fu">### ✏️ Download Data</span></span>
-<span id="cb35-12"><a href="#cb35-12"></a></span>
-<span id="cb35-13"><a href="#cb35-13"></a>On your laptop:</span>
-<span id="cb35-14"><a href="#cb35-14"></a></span>
-<span id="cb35-15"><a href="#cb35-15"></a><span class="ss">-   </span>Download the "imdb_5000_messy.csv" file linked at the bottom of the Table of Contents</span>
-<span id="cb35-16"><a href="#cb35-16"></a><span class="ss">-   </span>Move it to the *data* folder in your portfolio repository</span>
-<span id="cb35-17"><a href="#cb35-17"></a></span>
-<span id="cb35-18"><a href="#cb35-18"></a><span class="fu">### ✏️ Record Data Source</span></span>
-<span id="cb35-19"><a href="#cb35-19"></a></span>
-<span id="cb35-20"><a href="#cb35-20"></a>Hot tip: After saving your data file, it's important to record appropriate citations and info in either a new qmd (eg: "imdb_5000_messy_README.qmd") or in the qmd where you'll analyze the data.</span>
-<span id="cb35-21"><a href="#cb35-21"></a>These citations should include:</span>
-<span id="cb35-22"><a href="#cb35-22"></a></span>
-<span id="cb35-23"><a href="#cb35-23"></a><span class="ss">-   </span>the data *source*, i.e. where you *found* the data</span>
-<span id="cb35-24"><a href="#cb35-24"></a><span class="ss">-   </span>the data *creator*, i.e. who / what group *collected* the original data</span>
-<span id="cb35-25"><a href="#cb35-25"></a><span class="ss">-   </span>possibly a data *codebook*, i.e. descriptions of the data variables</span>
-<span id="cb35-26"><a href="#cb35-26"></a></span>
-<span id="cb35-27"><a href="#cb35-27"></a>To this end, check out where we originally got our IMDB data:</span>
-<span id="cb35-28"><a href="#cb35-28"></a></span>
-<span id="cb35-29"><a href="#cb35-29"></a><span class="ot">&lt;https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata&gt;</span></span>
-<span id="cb35-30"><a href="#cb35-30"></a></span>
-<span id="cb35-31"><a href="#cb35-31"></a>After visiting that website, take some quick notes here on the data *source* and *creator*.</span>
-<span id="cb35-32"><a href="#cb35-32"></a></span>
-<span id="cb35-33"><a href="#cb35-33"></a><span class="fu">### ✏️ Use Absolute Path</span></span>
-<span id="cb35-34"><a href="#cb35-34"></a></span>
-<span id="cb35-35"><a href="#cb35-35"></a>Now that we have a local copy of our data file, let's get it into RStudio!</span>
-<span id="cb35-36"><a href="#cb35-36"></a>Remember that this process depends on 2 things: the file *type* and *location*.</span>
-<span id="cb35-37"><a href="#cb35-37"></a>Since our file *type* is a csv, we can import it using <span class="in">`read_csv()`</span>.</span>
-<span id="cb35-38"><a href="#cb35-38"></a>But we have to supply the file *location* through a file path.</span>
-<span id="cb35-39"><a href="#cb35-39"></a>To this end, we can either use an **absolute file path** or a **relative file path**.</span>
-<span id="cb35-40"><a href="#cb35-40"></a></span>
-<span id="cb35-41"><a href="#cb35-41"></a>An absolute file path describes the location of a file starting from the root or home directory.</span>
-<span id="cb35-42"><a href="#cb35-42"></a>How we refer to the user root directory depends upon your machine:</span>
-<span id="cb35-43"><a href="#cb35-43"></a></span>
-<span id="cb35-44"><a href="#cb35-44"></a><span class="ss">-   </span>On a Mac: <span class="in">`~`</span></span>
-<span id="cb35-45"><a href="#cb35-45"></a><span class="ss">-   </span>On Windows: typically <span class="in">`C:/Users/&lt;your username&gt;`</span></span>
-<span id="cb35-46"><a href="#cb35-46"></a></span>
-<span id="cb35-47"><a href="#cb35-47"></a>Then the complete file path to the IMDB data file in the data folder, depending on your machine and where you created your portfolio project, can be:</span>
-<span id="cb35-48"><a href="#cb35-48"></a></span>
-<span id="cb35-49"><a href="#cb35-49"></a><span class="ss">-   </span>On a Mac: <span class="in">`~/Desktop/portfolio/data/imdb_5000_messy.csv`</span></span>
-<span id="cb35-50"><a href="#cb35-50"></a><span class="ss">-   </span>On Windows: <span class="in">`C:/Users/&lt;your username&gt;/Desktop/portfolio/data/imdb_5000_messy.csv`</span></span>
-<span id="cb35-51"><a href="#cb35-51"></a></span>
-<span id="cb35-52"><a href="#cb35-52"></a>NOTE: Windows normally writes paths with backslashes (<span class="in">`\`</span>), but a single <span class="in">`\`</span> has a special meaning inside R strings.</span>
-<span id="cb35-53"><a href="#cb35-53"></a>In R, use forward slashes (<span class="in">`/`</span>) or double backslashes (<span class="in">`\\`</span>) instead.</span>
-<span id="cb35-54"><a href="#cb35-54"></a></span>
-<span id="cb35-55"><a href="#cb35-55"></a>Putting this together, use <span class="in">`read_csv()`</span> with the appropriate absolute file path to import your data into RStudio.</span>
-<span id="cb35-56"><a href="#cb35-56"></a>Save this as <span class="in">`imdb_messy`</span>.</span>
-<span id="cb35-57"><a href="#cb35-57"></a></span>
-<span id="cb35-60"><a href="#cb35-60"></a><span class="in">```{r}</span></span>
-<span id="cb35-61"><a href="#cb35-61"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb35-62"><a href="#cb35-62"></a>imdb_messy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"/Users/lindsayedmonson/Stat112/ds112-portfolio-ledmonso/data/imdb_5000_messy.csv"</span>)</span>
-<span id="cb35-63"><a href="#cb35-63"></a><span class="in">```</span></span>
-<span id="cb35-64"><a href="#cb35-64"></a></span>
-<span id="cb35-65"><a href="#cb35-65"></a><span class="fu">### ✏️ Check Working Directory</span></span>
-<span id="cb35-66"><a href="#cb35-66"></a></span>
-<span id="cb35-67"><a href="#cb35-67"></a>Absolute file paths can get really long, depending upon our number of sub-folders, and they should not be used when sharing code with others.</span>
-<span id="cb35-68"><a href="#cb35-68"></a>Instead, **relative file paths** should be used.</span>
-<span id="cb35-69"><a href="#cb35-69"></a>A **relative file path** describes the location of a file from the current "working directory", i.e. where RStudio would currently look for on your computer.</span>
-<span id="cb35-70"><a href="#cb35-70"></a>Check what your working directory is *inside this qmd*:</span>
-<span id="cb35-71"><a href="#cb35-71"></a></span>
-<span id="cb35-74"><a href="#cb35-74"></a><span class="in">```{r}</span></span>
-<span id="cb35-75"><a href="#cb35-75"></a><span class="co"># This should be the folder where you stored this qmd!</span></span>
-<span id="cb35-76"><a href="#cb35-76"></a><span class="fu">getwd</span>()</span>
-<span id="cb35-77"><a href="#cb35-77"></a><span class="in">```</span></span>
-<span id="cb35-78"><a href="#cb35-78"></a></span>
-<span id="cb35-79"><a href="#cb35-79"></a>Next, check what the working directory is for the *console* by typing `getwd()` in the *console*.</span>
-<span id="cb35-80"><a href="#cb35-80"></a>This is probably different, meaning that the relative file paths that will work in your qmd won't work in the console!</span>
-<span id="cb35-81"><a href="#cb35-81"></a>You can either exclusively work inside your qmd, or change the working directory in your console, by navigating to the following in the upper toolbar: **Session → Set Working Directory → To Source File Location**.</span>
-<span id="cb35-82"><a href="#cb35-82"></a></span>
-<span id="cb35-83"><a href="#cb35-83"></a><span class="fu">### ✏️ Use Relative Path</span></span>
-<span id="cb35-84"><a href="#cb35-84"></a></span>
-<span id="cb35-85"><a href="#cb35-85"></a>As a good practice, we created a <span class="in">`data`</span> folder and saved our data file (<span class="in">`imdb_5000_messy.csv`</span>) into it.</span>
-<span id="cb35-86"><a href="#cb35-86"></a></span>
-<span id="cb35-87"><a href="#cb35-87"></a>Since our .qmd analysis and .csv data live in the same project, we don't have to write out *absolute file paths* that go all the way to the root directory.</span>
-<span id="cb35-88"><a href="#cb35-88"></a>We can use *relative file paths* that start from where our code file exists to where the data file exists.</span>
-<span id="cb35-89"><a href="#cb35-89"></a>On both Mac and Windows, this is:</span>
-<span id="cb35-90"><a href="#cb35-90"></a></span>
-<span id="cb35-91"><a href="#cb35-91"></a><span class="ss">-   </span><span class="in">`../data/imdb_5000_messy.csv`</span></span>
-<span id="cb35-92"><a href="#cb35-92"></a></span>
-<span id="cb35-93"><a href="#cb35-93"></a>**NOTE**: <span class="in">`..`</span> means go up one level in the file hierarchy, ie, go to the parent folder/directory.</span>
-<span id="cb35-94"><a href="#cb35-94"></a></span>
-<span id="cb35-95"><a href="#cb35-95"></a>Putting this together, use <span class="in">`read_csv()`</span> with the appropriate relative file path to import your data into RStudio.</span>
-<span id="cb35-96"><a href="#cb35-96"></a>Save this as <span class="in">`imdb_temp`</span> (<span class="in">`temp`</span> for "temporary").</span>
-<span id="cb35-97"><a href="#cb35-97"></a>Convince yourself that this worked, i.e. you get the same dataset as <span class="in">`imdb_messy`</span>.</span>
-<span id="cb35-98"><a href="#cb35-98"></a></span>
-<span id="cb35-101"><a href="#cb35-101"></a><span class="in">```{r}</span></span>
-<span id="cb35-102"><a href="#cb35-102"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>)</span>
-<span id="cb35-103"><a href="#cb35-103"></a><span class="in">```</span></span>
-<span id="cb35-104"><a href="#cb35-104"></a></span>
-<span id="cb35-105"><a href="#cb35-105"></a>::: {.callout-tip title="File Paths"}</span>
-<span id="cb35-106"><a href="#cb35-106"></a>Absolute file paths should be used when referring to files hosted on the web, eg, <span class="in">`https://mac-stat.github.io/data/kiva_partners2.csv`</span>.</span>
-<span id="cb35-107"><a href="#cb35-107"></a>In all other instances, relative file paths should be used.</span>
-<span id="cb35-108"><a href="#cb35-108"></a>:::</span>
-<span id="cb35-109"><a href="#cb35-109"></a></span>
-<span id="cb35-110"><a href="#cb35-110"></a><span class="fu">### ✏️ Import Subset (Optional)</span></span>
-<span id="cb35-111"><a href="#cb35-111"></a></span>
-<span id="cb35-112"><a href="#cb35-112"></a>Sometimes, we don't want to import the *entire* dataset.</span>
-<span id="cb35-113"><a href="#cb35-113"></a>For example, we might want to...</span>
-<span id="cb35-114"><a href="#cb35-114"></a></span>
-<span id="cb35-115"><a href="#cb35-115"></a><span class="ss">-   </span>skip some rows, eg, if they're just "filler"</span>
-<span id="cb35-116"><a href="#cb35-116"></a><span class="ss">-   </span>only import the *first* "n" rows, eg, if the dataset is really large</span>
-<span id="cb35-117"><a href="#cb35-117"></a><span class="ss">-   </span>only import a *random* subset of "n" rows, eg, if the dataset is really large</span>
-<span id="cb35-118"><a href="#cb35-118"></a></span>
-<span id="cb35-119"><a href="#cb35-119"></a>The "data import cheat sheet" at the top of this qmd, or Google, are handy resources here.</span>
-<span id="cb35-120"><a href="#cb35-120"></a>As one example...</span>
-<span id="cb35-121"><a href="#cb35-121"></a></span>
-<span id="cb35-124"><a href="#cb35-124"></a><span class="in">```{r}</span></span>
-<span id="cb35-125"><a href="#cb35-125"></a><span class="co"># Try importing only the first 5 rows</span></span>
-<span id="cb35-126"><a href="#cb35-126"></a><span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>, <span class="at">n_max =</span> <span class="dv">5</span>)</span>
-<span id="cb35-127"><a href="#cb35-127"></a><span class="in">```</span></span>
-<span id="cb35-128"><a href="#cb35-128"></a></span>
-<span id="cb35-129"><a href="#cb35-129"></a>::: {.callout-tip title="Commenting/Uncommenting Code"}</span>
-<span id="cb35-130"><a href="#cb35-130"></a>To comment/uncomment several lines of code at once, highlight them then click <span class="dt">&lt;</span><span class="kw">kbd</span><span class="dt">&gt;</span>ctrl/cmd+shift+c<span class="dt">&lt;/</span><span class="kw">kbd</span><span class="dt">&gt;</span>.</span>
-<span id="cb35-131"><a href="#cb35-131"></a>:::</span>
-<span id="cb35-132"><a href="#cb35-132"></a></span>
-<span id="cb35-133"><a href="#cb35-133"></a><span class="fu">## Check &amp; Clean</span></span>
-<span id="cb35-134"><a href="#cb35-134"></a></span>
-<span id="cb35-135"><a href="#cb35-135"></a><span class="fu">### ✏️ View Data</span></span>
-<span id="cb35-136"><a href="#cb35-136"></a></span>
-<span id="cb35-137"><a href="#cb35-137"></a>After importing new data into RStudio, you MUST do some quick checks of the data.</span>
-<span id="cb35-138"><a href="#cb35-138"></a>Here are two first steps that are especially useful.</span>
-<span id="cb35-139"><a href="#cb35-139"></a></span>
-<span id="cb35-140"><a href="#cb35-140"></a>Open <span class="in">`imdb_messy`</span> in the spreadsheet-like viewer by typing <span class="in">`View(imdb_messy)`</span> in the console.</span>
-<span id="cb35-141"><a href="#cb35-141"></a>Sort this "spreadsheet" by different variables by clicking on the arrows next to the variable names.</span>
-<span id="cb35-142"><a href="#cb35-142"></a>Do you notice anything unexpected?</span>
-<span id="cb35-143"><a href="#cb35-143"></a></span>
-<span id="cb35-144"><a href="#cb35-144"></a><span class="fu">### ✏️ Summarize Variables</span></span>
-<span id="cb35-145"><a href="#cb35-145"></a></span>
-<span id="cb35-146"><a href="#cb35-146"></a>Do a quick <span class="in">`summary()`</span> of each variable in the dataset.</span>
-<span id="cb35-147"><a href="#cb35-147"></a>*One* way to do this is below:</span>
-<span id="cb35-148"><a href="#cb35-148"></a></span>
-<span id="cb35-151"><a href="#cb35-151"></a><span class="in">```{r}</span></span>
-<span id="cb35-152"><a href="#cb35-152"></a>imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb35-153"><a href="#cb35-153"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="sc">|&gt;</span>  <span class="co"># convert characters to factors in order to summarize</span></span>
-<span id="cb35-154"><a href="#cb35-154"></a>  <span class="fu">summary</span>()</span>
-<span id="cb35-155"><a href="#cb35-155"></a></span>
-<span id="cb35-156"><a href="#cb35-156"></a><span class="co"># many NAs and there are many color variables</span></span>
-<span id="cb35-157"><a href="#cb35-157"></a><span class="in">```</span></span>
-<span id="cb35-158"><a href="#cb35-158"></a></span>
-<span id="cb35-159"><a href="#cb35-159"></a>Follow-up:</span>
-<span id="cb35-160"><a href="#cb35-160"></a></span>
-<span id="cb35-161"><a href="#cb35-161"></a><span class="ss">-   </span>What type of info is provided on quantitative variables?</span>
-<span id="cb35-162"><a href="#cb35-162"></a><span class="ss">-   </span>What type of info is provided on categorical variables?</span>
-<span id="cb35-163"><a href="#cb35-163"></a><span class="ss">-   </span>What stands out to you in these summaries? Is there anything you'd need to clean before using this data?</span>
-<span id="cb35-164"><a href="#cb35-164"></a></span>
-<span id="cb35-165"><a href="#cb35-165"></a><span class="fu">### ✏️ Inspect `color`</span></span>
-<span id="cb35-166"><a href="#cb35-166"></a></span>
-<span id="cb35-167"><a href="#cb35-167"></a>If you didn't already in ✏️ Summarize Variables, check out the <span class="in">`color`</span> variable in the <span class="in">`imdb_messy`</span> dataset.</span>
-<span id="cb35-168"><a href="#cb35-168"></a></span>
-<span id="cb35-169"><a href="#cb35-169"></a><span class="ss">-   </span>What's goofy about this / what do we need to fix?</span>
-<span id="cb35-170"><a href="#cb35-170"></a><span class="ss">-   </span>More specifically, what different categories does the <span class="in">`color`</span> variable take, and how many movies fall into each of these categories?</span>
-<span id="cb35-171"><a href="#cb35-171"></a></span>
-<span id="cb35-174"><a href="#cb35-174"></a><span class="in">```{r}</span></span>
-<span id="cb35-175"><a href="#cb35-175"></a>imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb35-176"><a href="#cb35-176"></a>  <span class="fu">count</span>(color)</span>
-<span id="cb35-177"><a href="#cb35-177"></a><span class="in">```</span></span>
-<span id="cb35-178"><a href="#cb35-178"></a></span>
-<span id="cb35-179"><a href="#cb35-179"></a><span class="fu">### ✏️ Explain Code-Based Cleaning</span></span>
-<span id="cb35-180"><a href="#cb35-180"></a></span>
-<span id="cb35-181"><a href="#cb35-181"></a>When working with categorical variables like <span class="in">`color`</span>, the categories must be "clean", i.e. consistent and in the correct format.</span>
-<span id="cb35-182"><a href="#cb35-182"></a>Let's make that happen.</span>
-<span id="cb35-183"><a href="#cb35-183"></a></span>
-<span id="cb35-184"><a href="#cb35-184"></a>We *could* open the .csv file in, say, Excel or Google sheets, clean up the <span class="in">`color`</span> variable, save a clean copy, and then reimport that into RStudio.</span>
-<span id="cb35-185"><a href="#cb35-185"></a>BUT that would be the wrong thing to do.</span>
-<span id="cb35-186"><a href="#cb35-186"></a>Why is it important to use R code, which we then save inside this qmd, to clean our data?</span>
-<span id="cb35-187"><a href="#cb35-187"></a></span>
-<span id="cb35-188"><a href="#cb35-188"></a><span class="at">&gt; That wouldn’t be **reproducible**.</span></span>
-<span id="cb35-189"><a href="#cb35-189"></a><span class="at">&gt; It’s important to log all steps in our data cleaning, so that we and others know and could reproduce those steps.</span></span>
-<span id="cb35-190"><a href="#cb35-190"></a></span>
-<span id="cb35-191"><a href="#cb35-191"></a><span class="fu">### ✏️ Recode with Factors</span></span>
-<span id="cb35-192"><a href="#cb35-192"></a></span>
-<span id="cb35-193"><a href="#cb35-193"></a>Let's use R code to change the <span class="in">`color`</span> variable so that it appropriately combines the various categories into only 2: <span class="in">`Color`</span> and <span class="in">`Black_White`</span>.</span>
-<span id="cb35-194"><a href="#cb35-194"></a>We've learned a couple sets of string-related tools that could be handy here.</span>
-<span id="cb35-195"><a href="#cb35-195"></a>First, starting with the <span class="in">`imdb_messy`</span> data, change the <span class="in">`color`</span> variable using one of the functions we learned in the **Factors** lesson.</span>
-<span id="cb35-196"><a href="#cb35-196"></a></span>
-<span id="cb35-197"><a href="#cb35-197"></a><span class="in">`fct_relevel()`</span>, <span class="in">`fct_recode()`</span>, <span class="in">`fct_reorder()`</span></span>
-<span id="cb35-198"><a href="#cb35-198"></a></span>
-<span id="cb35-199"><a href="#cb35-199"></a>Store your results in <span class="in">`imdb_temp`</span> (don't overwrite <span class="in">`imdb_messy`</span>).</span>
-<span id="cb35-200"><a href="#cb35-200"></a>To check your work, print out a <span class="in">`count()`</span> table of the <span class="in">`color`</span> variable in <span class="in">`imdb_temp`</span>.</span>
-<span id="cb35-201"><a href="#cb35-201"></a></span>
-<span id="cb35-204"><a href="#cb35-204"></a><span class="in">```{r}</span></span>
-<span id="cb35-205"><a href="#cb35-205"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb35-206"><a href="#cb35-206"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
-<span id="cb35-207"><a href="#cb35-207"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
-<span id="cb35-208"><a href="#cb35-208"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
-<span id="cb35-209"><a href="#cb35-209"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>,</span>
-<span id="cb35-210"><a href="#cb35-210"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>))</span>
-<span id="cb35-211"><a href="#cb35-211"></a>imdb_temp <span class="sc">|&gt;</span></span>
-<span id="cb35-212"><a href="#cb35-212"></a>  <span class="fu">count</span>(color)</span>
-<span id="cb35-213"><a href="#cb35-213"></a><span class="in">```</span></span>
-<span id="cb35-214"><a href="#cb35-214"></a></span>
-<span id="cb35-215"><a href="#cb35-215"></a><span class="fu">### ✏️ Recode with Strings</span></span>
-<span id="cb35-216"><a href="#cb35-216"></a></span>
-<span id="cb35-217"><a href="#cb35-217"></a>Repeat ✏️ Recode with Factors using one of our string functions from the **Strings** lesson:</span>
-<span id="cb35-218"><a href="#cb35-218"></a></span>
-<span id="cb35-219"><a href="#cb35-219"></a><span class="in">`str_replace()`</span>, <span class="in">`str_replace_all()`</span>, <span class="in">`str_to_lower()`</span>, <span class="in">`str_sub()`</span>, <span class="in">`str_length()`</span>, <span class="in">`str_detect()`</span></span>
-<span id="cb35-220"><a href="#cb35-220"></a></span>
-<span id="cb35-223"><a href="#cb35-223"></a><span class="in">```{r}</span></span>
-<span id="cb35-224"><a href="#cb35-224"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb35-225"><a href="#cb35-225"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"COLOR"</span>, <span class="st">"Color"</span>),</span>
-<span id="cb35-226"><a href="#cb35-226"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"color"</span>, <span class="st">"Color"</span>),</span>
-<span id="cb35-227"><a href="#cb35-227"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"B&amp;W"</span>, <span class="st">"Black_White"</span>),</span>
-<span id="cb35-228"><a href="#cb35-228"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"Black and White"</span>, <span class="st">"Black_White"</span>))</span>
-<span id="cb35-229"><a href="#cb35-229"></a></span>
-<span id="cb35-230"><a href="#cb35-230"></a>imdb_temp <span class="sc">|&gt;</span></span>
-<span id="cb35-231"><a href="#cb35-231"></a>  <span class="fu">count</span>(color)</span>
-<span id="cb35-232"><a href="#cb35-232"></a><span class="in">```</span></span>
-<span id="cb35-233"><a href="#cb35-233"></a></span>
-<span id="cb35-234"><a href="#cb35-234"></a><span class="fu">## Missing Data</span></span>
-<span id="cb35-235"><a href="#cb35-235"></a></span>
-<span id="cb35-236"><a href="#cb35-236"></a><span class="fu">### ✏️ Count Missing Values</span></span>
-<span id="cb35-237"><a href="#cb35-237"></a></span>
-<span id="cb35-238"><a href="#cb35-238"></a>Throughout these exercises, you've probably noticed that there's a bunch of missing data.</span>
-<span id="cb35-239"><a href="#cb35-239"></a>This is encoded as <span class="in">`NA`</span> (not available) in R.</span>
-<span id="cb35-240"><a href="#cb35-240"></a>There are a few questions to address about missing data:</span>
-<span id="cb35-241"><a href="#cb35-241"></a></span>
-<span id="cb35-242"><a href="#cb35-242"></a><span class="ss">-   </span>*How many* values are missing data? What's the volume of the missingness?</span>
-<span id="cb35-243"><a href="#cb35-243"></a><span class="ss">-   </span>*Why* are some values missing?</span>
-<span id="cb35-244"><a href="#cb35-244"></a><span class="ss">-   </span>*What* should we do about the missing values?</span>
-<span id="cb35-245"><a href="#cb35-245"></a></span>
-<span id="cb35-246"><a href="#cb35-246"></a>Let's consider the first 2 questions in this exercise.</span>
-<span id="cb35-247"><a href="#cb35-247"></a></span>
-<span id="cb35-248"><a href="#cb35-248"></a>As a first step, let's simply understand the *volume* of NAs.</span>
-<span id="cb35-249"><a href="#cb35-249"></a>Specifically:</span>
-<span id="cb35-250"><a href="#cb35-250"></a></span>
-<span id="cb35-253"><a href="#cb35-253"></a><span class="in">```{r}</span></span>
-<span id="cb35-254"><a href="#cb35-254"></a><span class="co"># Count the total number of rows in imdb_messy</span></span>
-<span id="cb35-255"><a href="#cb35-255"></a><span class="fu">dim</span>(imdb_messy)</span>
-<span id="cb35-256"><a href="#cb35-256"></a></span>
-<span id="cb35-257"><a href="#cb35-257"></a><span class="co"># Then count the number of NAs in each column</span></span>
-<span id="cb35-258"><a href="#cb35-258"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(imdb_messy))</span>
-<span id="cb35-259"><a href="#cb35-259"></a></span>
-<span id="cb35-260"><a href="#cb35-260"></a><span class="co"># Then count the number of NAs in a specific column</span></span>
-<span id="cb35-261"><a href="#cb35-261"></a>imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb35-262"><a href="#cb35-262"></a> <span class="fu">count</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span>
-<span id="cb35-263"><a href="#cb35-263"></a><span class="in">```</span></span>
-<span id="cb35-264"><a href="#cb35-264"></a></span>
-<span id="cb35-265"><a href="#cb35-265"></a><span class="fu">### ✏️ Explain Missingness</span></span>
-<span id="cb35-266"><a href="#cb35-266"></a></span>
-<span id="cb35-267"><a href="#cb35-267"></a>As a second step, let's think about *why* some values are missing.</span>
-<span id="cb35-268"><a href="#cb35-268"></a>Study the individual observations with NAs carefully.</span>
-<span id="cb35-269"><a href="#cb35-269"></a>Why do you think they are missing?</span>
-<span id="cb35-270"><a href="#cb35-270"></a>Are certain films more likely to have more NAs than others?</span>
-<span id="cb35-271"><a href="#cb35-271"></a></span>
-<span id="cb35-272"><a href="#cb35-272"></a><span class="at">&gt; Some of these values might be missing because some of these things aren't known.</span></span>
-<span id="cb35-273"><a href="#cb35-273"></a><span class="at">&gt; Maybe some of the directors don't have an imdb profile because they only made one movie or something.</span></span>
-<span id="cb35-274"><a href="#cb35-274"></a><span class="at">&gt; Or the actors don't have facebook so they don't have any likes</span></span>
-<span id="cb35-275"><a href="#cb35-275"></a></span>
-<span id="cb35-276"><a href="#cb35-276"></a><span class="fu">### ✏️ Find Missing Likes</span></span>
-<span id="cb35-277"><a href="#cb35-277"></a></span>
-<span id="cb35-278"><a href="#cb35-278"></a>Consider a more specific example.</span>
-<span id="cb35-279"><a href="#cb35-279"></a>Obtain a dataset of movies that are missing data on <span class="in">`actor_1_facebook_likes`</span>.</span>
-<span id="cb35-280"><a href="#cb35-280"></a>Then explain why you think there are NAs.</span>
-<span id="cb35-281"><a href="#cb35-281"></a>HINT: <span class="in">`is.na(___)`</span></span>
-<span id="cb35-282"><a href="#cb35-282"></a></span>
-<span id="cb35-285"><a href="#cb35-285"></a><span class="in">```{r}</span></span>
-<span id="cb35-286"><a href="#cb35-286"></a>imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb35-287"><a href="#cb35-287"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(actor_1_facebook_likes))</span>
-<span id="cb35-288"><a href="#cb35-288"></a><span class="in">```</span></span>
-<span id="cb35-289"><a href="#cb35-289"></a></span>
-<span id="cb35-290"><a href="#cb35-290"></a><span class="fu">### ✏️ Average Duration</span></span>
-<span id="cb35-291"><a href="#cb35-291"></a></span>
-<span id="cb35-292"><a href="#cb35-292"></a>Next, let's think about what to *do* about the missing values.</span>
-<span id="cb35-293"><a href="#cb35-293"></a>There is no perfect or universal approach here.</span>
-<span id="cb35-294"><a href="#cb35-294"></a>Rather, we must think carefully about...</span>
-<span id="cb35-295"><a href="#cb35-295"></a></span>
-<span id="cb35-296"><a href="#cb35-296"></a><span class="ss">-   </span>Why the values are missing?</span>
-<span id="cb35-297"><a href="#cb35-297"></a><span class="ss">-   </span>What we want to do with our data?</span>
-<span id="cb35-298"><a href="#cb35-298"></a><span class="ss">-   </span>What is the impact of removing or replacing missing data on our work / conclusions?</span>
-<span id="cb35-299"><a href="#cb35-299"></a></span>
-<span id="cb35-300"><a href="#cb35-300"></a>Calculate the average duration of a film.</span>
-<span id="cb35-301"><a href="#cb35-301"></a>THINK: How can we deal with the NA's?</span>
-<span id="cb35-302"><a href="#cb35-302"></a></span>
-<span id="cb35-305"><a href="#cb35-305"></a><span class="in">```{r}</span></span>
-<span id="cb35-306"><a href="#cb35-306"></a>imdb_messy <span class="sc">|&gt;</span> </span>
-<span id="cb35-307"><a href="#cb35-307"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(duration, <span class="at">na.rm =</span> T))</span>
-<span id="cb35-308"><a href="#cb35-308"></a><span class="in">```</span></span>
-<span id="cb35-309"><a href="#cb35-309"></a></span>
-<span id="cb35-310"><a href="#cb35-310"></a>Follow-up:</span>
-<span id="cb35-311"><a href="#cb35-311"></a></span>
-<span id="cb35-312"><a href="#cb35-312"></a>How are the NAs dealt with here?</span>
-<span id="cb35-313"><a href="#cb35-313"></a>Did we have to create and save a new dataset in order to do this analysis?</span>
-<span id="cb35-314"><a href="#cb35-314"></a></span>
-<span id="cb35-315"><a href="#cb35-315"></a><span class="fu">### ✏️ Try `drop_na()`</span></span>
-<span id="cb35-316"><a href="#cb35-316"></a></span>
-<span id="cb35-317"><a href="#cb35-317"></a>Try out the <span class="in">`drop_na()`</span> function:</span>
-<span id="cb35-318"><a href="#cb35-318"></a></span>
-<span id="cb35-321"><a href="#cb35-321"></a><span class="in">```{r}</span></span>
-<span id="cb35-322"><a href="#cb35-322"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(imdb_messy)</span>
-<span id="cb35-323"><a href="#cb35-323"></a><span class="fu">nrow</span>(imdb_temp)</span>
-<span id="cb35-324"><a href="#cb35-324"></a><span class="co"># dropped over 1000 movies</span></span>
-<span id="cb35-325"><a href="#cb35-325"></a><span class="in">```</span></span>
-<span id="cb35-326"><a href="#cb35-326"></a></span>
-<span id="cb35-327"><a href="#cb35-327"></a>Follow-up questions:</span>
-<span id="cb35-328"><a href="#cb35-328"></a></span>
-<span id="cb35-329"><a href="#cb35-329"></a><span class="ss">-   </span>What did <span class="in">`drop_na()`</span> do? How many data points are left?</span>
-<span id="cb35-330"><a href="#cb35-330"></a></span>
-<span id="cb35-331"><a href="#cb35-331"></a><span class="ss">-   </span>In what situations might this function be a good idea?</span>
-<span id="cb35-332"><a href="#cb35-332"></a></span>
-<span id="cb35-333"><a href="#cb35-333"></a><span class="at">    &gt; analysis on many variables</span></span>
-<span id="cb35-334"><a href="#cb35-334"></a></span>
-<span id="cb35-335"><a href="#cb35-335"></a><span class="ss">-   </span>In what situations might this function be a bad idea?</span>
-<span id="cb35-336"><a href="#cb35-336"></a></span>
-<span id="cb35-337"><a href="#cb35-337"></a><span class="at">    &gt; analysis on 1-2 variables</span></span>
-<span id="cb35-338"><a href="#cb35-338"></a></span>
-<span id="cb35-339"><a href="#cb35-339"></a><span class="fu">### ✏️ Keep Complete Cases</span></span>
-<span id="cb35-340"><a href="#cb35-340"></a></span>
-<span id="cb35-341"><a href="#cb35-341"></a><span class="in">`drop_na()`</span> removes data points that have *any* NA values, even if we don't care about the variable(s) for which data is missing.</span>
-<span id="cb35-342"><a href="#cb35-342"></a>This can result in losing a lot of data points that *do* have data on the variables we actually care about!</span>
-<span id="cb35-343"><a href="#cb35-343"></a>For example, suppose we only want to explore the relationship between film <span class="in">`duration`</span> and whether it's in <span class="in">`color`</span>.</span>
-<span id="cb35-344"><a href="#cb35-344"></a>Check out a plot:</span>
-<span id="cb35-345"><a href="#cb35-345"></a></span>
-<span id="cb35-348"><a href="#cb35-348"></a><span class="in">```{r}</span></span>
-<span id="cb35-349"><a href="#cb35-349"></a><span class="fu">ggplot</span>(imdb_messy, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
-<span id="cb35-350"><a href="#cb35-350"></a>  <span class="fu">geom_density</span>()</span>
-<span id="cb35-351"><a href="#cb35-351"></a><span class="in">```</span></span>
-<span id="cb35-352"><a href="#cb35-352"></a></span>
-<span id="cb35-353"><a href="#cb35-353"></a>Follow-up:</span>
-<span id="cb35-354"><a href="#cb35-354"></a></span>
-<span id="cb35-355"><a href="#cb35-355"></a><span class="ss">-   </span>Create a new dataset with *only* and *all* movies that have complete info on <span class="in">`duration`</span> and <span class="in">`color`</span>. HINT: You could use <span class="in">`!is.na(___)`</span> or <span class="in">`drop_na()`</span> (differently than above)</span>
-<span id="cb35-356"><a href="#cb35-356"></a><span class="ss">-   </span>Use this new dataset to create a new and improved plot.</span>
-<span id="cb35-357"><a href="#cb35-357"></a><span class="ss">-   </span>How many movies remain in your new dataset? Hence why this is better than using the dataset from ✏️ Try <span class="in">`drop_na()`</span>?</span>
-<span id="cb35-358"><a href="#cb35-358"></a></span>
-<span id="cb35-361"><a href="#cb35-361"></a><span class="in">```{r}</span></span>
-<span id="cb35-362"><a href="#cb35-362"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb35-363"><a href="#cb35-363"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(duration), <span class="sc">!</span><span class="fu">is.na</span>(color))</span>
-<span id="cb35-364"><a href="#cb35-364"></a><span class="fu">dim</span>(imdb_temp)</span>
-<span id="cb35-365"><a href="#cb35-365"></a></span>
-<span id="cb35-366"><a href="#cb35-366"></a><span class="fu">ggplot</span>(imdb_temp, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
-<span id="cb35-367"><a href="#cb35-367"></a>  <span class="fu">geom_density</span>()</span>
-<span id="cb35-368"><a href="#cb35-368"></a><span class="in">```</span></span>
-<span id="cb35-369"><a href="#cb35-369"></a></span>
-<span id="cb35-370"><a href="#cb35-370"></a><span class="fu">### ✏️ Replace NAs</span></span>
-<span id="cb35-371"><a href="#cb35-371"></a></span>
-<span id="cb35-372"><a href="#cb35-372"></a>In some cases, missing data is more *non*-data than *unknown* data.</span>
-<span id="cb35-373"><a href="#cb35-373"></a>For example, the films with NAs for <span class="in">`actor_1_facebook_likes`</span> actually have *0* Facebook likes--they don't even have actors!</span>
-<span id="cb35-374"><a href="#cb35-374"></a>In these cases, we can *replace* the NAs with a 0.</span>
-<span id="cb35-375"><a href="#cb35-375"></a>Use the <span class="in">`replace_na()`</span> function to create a new dataset (<span class="in">`imdb_temp`</span>) that replaces the NAs in <span class="in">`actor_1_facebook_likes`</span> with 0.</span>
-<span id="cb35-376"><a href="#cb35-376"></a>You'll have to check out the help file for this function.</span>
-<span id="cb35-377"><a href="#cb35-377"></a></span>
-<span id="cb35-380"><a href="#cb35-380"></a><span class="in">```{r}</span></span>
-<span id="cb35-381"><a href="#cb35-381"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
-<span id="cb35-382"><a href="#cb35-382"></a>  <span class="fu">mutate</span>(<span class="at">actor_1_facebook_likes =</span></span>
-<span id="cb35-383"><a href="#cb35-383"></a>         <span class="fu">replace_na</span>(actor_1_facebook_likes, <span class="dv">0</span>))</span>
-<span id="cb35-384"><a href="#cb35-384"></a></span>
-<span id="cb35-385"><a href="#cb35-385"></a>imdb_temp <span class="sc">|&gt;</span></span>
-<span id="cb35-386"><a href="#cb35-386"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span>
-<span id="cb35-387"><a href="#cb35-387"></a></span>
-<span id="cb35-388"><a href="#cb35-388"></a><span class="in">```</span></span>
-<span id="cb35-389"><a href="#cb35-389"></a></span>
-<span id="cb35-390"><a href="#cb35-390"></a><span class="fu">## Project Data</span></span>
-<span id="cb35-391"><a href="#cb35-391"></a></span>
-<span id="cb35-392"><a href="#cb35-392"></a><span class="fu">### ✏️ Explore New Data for Projects</span></span>
-<span id="cb35-393"><a href="#cb35-393"></a></span>
-<span id="cb35-394"><a href="#cb35-394"></a>Let's practice the above ideas while also planting some seeds for the course project.</span>
-<span id="cb35-395"><a href="#cb35-395"></a>Each group will pick and analyze their own dataset.</span>
-<span id="cb35-396"><a href="#cb35-396"></a>The people you're sitting with today aren't necessarily your project groups!</span>
-<span id="cb35-397"><a href="#cb35-397"></a>BUT do some brainstorming together:</span>
-<span id="cb35-398"><a href="#cb35-398"></a></span>
-<span id="cb35-399"><a href="#cb35-399"></a><span class="ss">-   </span>Share with each other: What are some personal hobbies or passions or things you've been thinking about or things you'd like to learn more about?</span>
-<span id="cb35-400"><a href="#cb35-400"></a>    Don't think too hard about this!</span>
-<span id="cb35-401"><a href="#cb35-401"></a>    Just share what's at the top of mind today.</span>
-<span id="cb35-402"><a href="#cb35-402"></a></span>
-<span id="cb35-403"><a href="#cb35-403"></a><span class="ss">-   </span>Each individual: Find a dataset online that's related to one of the topics you shared in the above prompt.</span>
-<span id="cb35-404"><a href="#cb35-404"></a></span>
-<span id="cb35-405"><a href="#cb35-405"></a><span class="ss">-   </span>Discuss what data you found with your group!</span>
-<span id="cb35-406"><a href="#cb35-406"></a></span>
-<span id="cb35-407"><a href="#cb35-407"></a><span class="ss">-   </span>Load the data into RStudio, perform some basic checks, and perform some preliminary cleaning, as necessary.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Data Import"</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-label="3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-label="4"></a><span class="co">---</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-label="5"></a></span>
+<span id="cb35-6"><a href="#cb35-6" aria-label="6"></a><span class="fu">## Import Data</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-label="7"></a></span>
+<span id="cb35-8"><a href="#cb35-8" aria-label="8"></a>Suppose our goal is to work with data on movie reviews, and that we've already gone through the work to find a dataset.</span>
+<span id="cb35-9"><a href="#cb35-9" aria-label="9"></a>Let's work with it!</span>
+<span id="cb35-10"><a href="#cb35-10" aria-label="10"></a></span>
+<span id="cb35-11"><a href="#cb35-11" aria-label="11"></a><span class="fu">### ✏️ Download Data</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-label="12"></a></span>
+<span id="cb35-13"><a href="#cb35-13" aria-label="13"></a>On your laptop:</span>
+<span id="cb35-14"><a href="#cb35-14" aria-label="14"></a></span>
+<span id="cb35-15"><a href="#cb35-15" aria-label="15"></a><span class="ss">-   </span>Download the "imdb_5000_messy.csv" file linked at the bottom of the Table of Contents</span>
+<span id="cb35-16"><a href="#cb35-16" aria-label="16"></a><span class="ss">-   </span>Move it to the *data* folder in your portfolio repository</span>
+<span id="cb35-17"><a href="#cb35-17" aria-label="17"></a></span>
+<span id="cb35-18"><a href="#cb35-18" aria-label="18"></a><span class="fu">### ✏️ Record Data Source</span></span>
+<span id="cb35-19"><a href="#cb35-19" aria-label="19"></a></span>
+<span id="cb35-20"><a href="#cb35-20" aria-label="20"></a>Hot tip: After saving your data file, it's important to record appropriate citations and info in either a new qmd (eg: "imdb_5000_messy_README.qmd") or in the qmd where you'll analyze the data.</span>
+<span id="cb35-21"><a href="#cb35-21" aria-label="21"></a>These citations should include:</span>
+<span id="cb35-22"><a href="#cb35-22" aria-label="22"></a></span>
+<span id="cb35-23"><a href="#cb35-23" aria-label="23"></a><span class="ss">-   </span>the data *source*, i.e. where you *found* the data</span>
+<span id="cb35-24"><a href="#cb35-24" aria-label="24"></a><span class="ss">-   </span>the data *creator*, i.e. who / what group *collected* the original data</span>
+<span id="cb35-25"><a href="#cb35-25" aria-label="25"></a><span class="ss">-   </span>possibly a data *codebook*, i.e. descriptions of the data variables</span>
+<span id="cb35-26"><a href="#cb35-26" aria-label="26"></a></span>
+<span id="cb35-27"><a href="#cb35-27" aria-label="27"></a>To this end, check out where we originally got our IMDB data:</span>
+<span id="cb35-28"><a href="#cb35-28" aria-label="28"></a></span>
+<span id="cb35-29"><a href="#cb35-29" aria-label="29"></a><span class="ot">&lt;https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata&gt;</span></span>
+<span id="cb35-30"><a href="#cb35-30" aria-label="30"></a></span>
+<span id="cb35-31"><a href="#cb35-31" aria-label="31"></a>After visiting that website, take some quick notes here on the data *source* and *creator*.</span>
+<span id="cb35-32"><a href="#cb35-32" aria-label="32"></a></span>
+<span id="cb35-33"><a href="#cb35-33" aria-label="33"></a><span class="fu">### ✏️ Use Absolute Path</span></span>
+<span id="cb35-34"><a href="#cb35-34" aria-label="34"></a></span>
+<span id="cb35-35"><a href="#cb35-35" aria-label="35"></a>Now that we have a local copy of our data file, let's get it into RStudio!</span>
+<span id="cb35-36"><a href="#cb35-36" aria-label="36"></a>Remember that this process depends on 2 things: the file *type* and *location*.</span>
+<span id="cb35-37"><a href="#cb35-37" aria-label="37"></a>Since our file *type* is a csv, we can import it using <span class="in">`read_csv()`</span>.</span>
+<span id="cb35-38"><a href="#cb35-38" aria-label="38"></a>But we have to supply the file *location* through a file path.</span>
+<span id="cb35-39"><a href="#cb35-39" aria-label="39"></a>To this end, we can either use an **absolute file path** or a **relative file path**.</span>
+<span id="cb35-40"><a href="#cb35-40" aria-label="40"></a></span>
+<span id="cb35-41"><a href="#cb35-41" aria-label="41"></a>An absolute file path describes the location of a file starting from the root or home directory.</span>
+<span id="cb35-42"><a href="#cb35-42" aria-label="42"></a>How we refer to the user root directory depends upon your machine:</span>
+<span id="cb35-43"><a href="#cb35-43" aria-label="43"></a></span>
+<span id="cb35-44"><a href="#cb35-44" aria-label="44"></a><span class="ss">-   </span>On a Mac: <span class="in">`~`</span></span>
+<span id="cb35-45"><a href="#cb35-45" aria-label="45"></a><span class="ss">-   </span>On Windows: typically <span class="in">`C:/Users/&lt;your username&gt;`</span></span>
+<span id="cb35-46"><a href="#cb35-46" aria-label="46"></a></span>
+<span id="cb35-47"><a href="#cb35-47" aria-label="47"></a>Then the complete file path to the IMDB data file in the data folder, depending on your machine and where you created your portfolio project, can be:</span>
+<span id="cb35-48"><a href="#cb35-48" aria-label="48"></a></span>
+<span id="cb35-49"><a href="#cb35-49" aria-label="49"></a><span class="ss">-   </span>On a Mac: <span class="in">`~/Desktop/portfolio/data/imdb_5000_messy.csv`</span></span>
+<span id="cb35-50"><a href="#cb35-50" aria-label="50"></a><span class="ss">-   </span>On Windows: <span class="in">`C:/Users/&lt;your username&gt;/Desktop/portfolio/data/imdb_5000_messy.csv`</span></span>
+<span id="cb35-51"><a href="#cb35-51" aria-label="51"></a></span>
+<span id="cb35-52"><a href="#cb35-52" aria-label="52"></a>NOTE: Windows normally writes paths with backslashes (<span class="in">`\`</span>), but a single <span class="in">`\`</span> has a special meaning inside R strings.</span>
+<span id="cb35-53"><a href="#cb35-53" aria-label="53"></a>In R, use forward slashes (<span class="in">`/`</span>) or double backslashes (<span class="in">`\\`</span>) instead.</span>
+<span id="cb35-54"><a href="#cb35-54" aria-label="54"></a></span>
+<span id="cb35-55"><a href="#cb35-55" aria-label="55"></a>Putting this together, use <span class="in">`read_csv()`</span> with the appropriate absolute file path to import your data into RStudio.</span>
+<span id="cb35-56"><a href="#cb35-56" aria-label="56"></a>Save this as <span class="in">`imdb_messy`</span>.</span>
+<span id="cb35-57"><a href="#cb35-57" aria-label="57"></a></span>
+<span id="cb35-60"><a href="#cb35-60" aria-label="58"></a><span class="in">```{r}</span></span>
+<span id="cb35-61"><a href="#cb35-61" aria-label="59"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb35-62"><a href="#cb35-62" aria-label="60"></a>imdb_messy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"/Users/lindsayedmonson/Stat112/ds112-portfolio-ledmonso/data/imdb_5000_messy.csv"</span>)</span>
+<span id="cb35-63"><a href="#cb35-63" aria-label="61"></a><span class="in">```</span></span>
+<span id="cb35-64"><a href="#cb35-64" aria-label="62"></a></span>
+<span id="cb35-65"><a href="#cb35-65" aria-label="63"></a><span class="fu">### ✏️ Check Working Directory</span></span>
+<span id="cb35-66"><a href="#cb35-66" aria-label="64"></a></span>
+<span id="cb35-67"><a href="#cb35-67" aria-label="65"></a>Absolute file paths can get really long, depending upon our number of sub-folders, and they should not be used when sharing code with others.</span>
+<span id="cb35-68"><a href="#cb35-68" aria-label="66"></a>Instead, **relative file paths** should be used.</span>
+<span id="cb35-69"><a href="#cb35-69" aria-label="67"></a>A **relative file path** describes the location of a file from the current "working directory", i.e. where RStudio would currently look for on your computer.</span>
+<span id="cb35-70"><a href="#cb35-70" aria-label="68"></a>Check what your working directory is *inside this qmd*:</span>
+<span id="cb35-71"><a href="#cb35-71" aria-label="69"></a></span>
+<span id="cb35-74"><a href="#cb35-74" aria-label="70"></a><span class="in">```{r}</span></span>
+<span id="cb35-75"><a href="#cb35-75" aria-label="71"></a><span class="co"># This should be the folder where you stored this qmd!</span></span>
+<span id="cb35-76"><a href="#cb35-76" aria-label="72"></a><span class="fu">getwd</span>()</span>
+<span id="cb35-77"><a href="#cb35-77" aria-label="73"></a><span class="in">```</span></span>
+<span id="cb35-78"><a href="#cb35-78" aria-label="74"></a></span>
+<span id="cb35-79"><a href="#cb35-79" aria-label="75"></a>Next, check what the working directory is for the *console* by typing `getwd()` in the *console*.</span>
+<span id="cb35-80"><a href="#cb35-80" aria-label="76"></a>This is probably different, meaning that the relative file paths that will work in your qmd won't work in the console!</span>
+<span id="cb35-81"><a href="#cb35-81" aria-label="77"></a>You can either exclusively work inside your qmd, or change the working directory in your console, by navigating to the following in the upper toolbar: **Session → Set Working Directory → To Source File Location**.</span>
+<span id="cb35-82"><a href="#cb35-82" aria-label="78"></a></span>
+<span id="cb35-83"><a href="#cb35-83" aria-label="79"></a><span class="fu">### ✏️ Use Relative Path</span></span>
+<span id="cb35-84"><a href="#cb35-84" aria-label="80"></a></span>
+<span id="cb35-85"><a href="#cb35-85" aria-label="81"></a>As a good practice, we created a <span class="in">`data`</span> folder and saved our data file (<span class="in">`imdb_5000_messy.csv`</span>) into it.</span>
+<span id="cb35-86"><a href="#cb35-86" aria-label="82"></a></span>
+<span id="cb35-87"><a href="#cb35-87" aria-label="83"></a>Since our .qmd analysis and .csv data live in the same project, we don't have to write out *absolute file paths* that go all the way to the root directory.</span>
+<span id="cb35-88"><a href="#cb35-88" aria-label="84"></a>We can use *relative file paths* that start from where our code file exists to where the data file exists.</span>
+<span id="cb35-89"><a href="#cb35-89" aria-label="85"></a>On both Mac and Windows, this is:</span>
+<span id="cb35-90"><a href="#cb35-90" aria-label="86"></a></span>
+<span id="cb35-91"><a href="#cb35-91" aria-label="87"></a><span class="ss">-   </span><span class="in">`../data/imdb_5000_messy.csv`</span></span>
+<span id="cb35-92"><a href="#cb35-92" aria-label="88"></a></span>
+<span id="cb35-93"><a href="#cb35-93" aria-label="89"></a>**NOTE**: <span class="in">`..`</span> means go up one level in the file hierarchy, ie, go to the parent folder/directory.</span>
+<span id="cb35-94"><a href="#cb35-94" aria-label="90"></a></span>
+<span id="cb35-95"><a href="#cb35-95" aria-label="91"></a>Putting this together, use <span class="in">`read_csv()`</span> with the appropriate relative file path to import your data into RStudio.</span>
+<span id="cb35-96"><a href="#cb35-96" aria-label="92"></a>Save this as <span class="in">`imdb_temp`</span> (<span class="in">`temp`</span> for "temporary").</span>
+<span id="cb35-97"><a href="#cb35-97" aria-label="93"></a>Convince yourself that this worked, i.e. you get the same dataset as <span class="in">`imdb_messy`</span>.</span>
+<span id="cb35-98"><a href="#cb35-98" aria-label="94"></a></span>
+<span id="cb35-101"><a href="#cb35-101" aria-label="95"></a><span class="in">```{r}</span></span>
+<span id="cb35-102"><a href="#cb35-102" aria-label="96"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>)</span>
+<span id="cb35-103"><a href="#cb35-103" aria-label="97"></a><span class="in">```</span></span>
+<span id="cb35-104"><a href="#cb35-104" aria-label="98"></a></span>
+<span id="cb35-105"><a href="#cb35-105" aria-label="99"></a>::: {.callout-tip title="File Paths"}</span>
+<span id="cb35-106"><a href="#cb35-106" aria-label="100"></a>Absolute file paths should be used when referring to files hosted on the web, eg, <span class="in">`https://mac-stat.github.io/data/kiva_partners2.csv`</span>.</span>
+<span id="cb35-107"><a href="#cb35-107" aria-label="101"></a>In all other instances, relative file paths should be used.</span>
+<span id="cb35-108"><a href="#cb35-108" aria-label="102"></a>:::</span>
+<span id="cb35-109"><a href="#cb35-109" aria-label="103"></a></span>
+<span id="cb35-110"><a href="#cb35-110" aria-label="104"></a><span class="fu">### ✏️ Import Subset (Optional)</span></span>
+<span id="cb35-111"><a href="#cb35-111" aria-label="105"></a></span>
+<span id="cb35-112"><a href="#cb35-112" aria-label="106"></a>Sometimes, we don't want to import the *entire* dataset.</span>
+<span id="cb35-113"><a href="#cb35-113" aria-label="107"></a>For example, we might want to...</span>
+<span id="cb35-114"><a href="#cb35-114" aria-label="108"></a></span>
+<span id="cb35-115"><a href="#cb35-115" aria-label="109"></a><span class="ss">-   </span>skip some rows, eg, if they're just "filler"</span>
+<span id="cb35-116"><a href="#cb35-116" aria-label="110"></a><span class="ss">-   </span>only import the *first* "n" rows, eg, if the dataset is really large</span>
+<span id="cb35-117"><a href="#cb35-117" aria-label="111"></a><span class="ss">-   </span>only import a *random* subset of "n" rows, eg, if the dataset is really large</span>
+<span id="cb35-118"><a href="#cb35-118" aria-label="112"></a></span>
+<span id="cb35-119"><a href="#cb35-119" aria-label="113"></a>The "data import cheat sheet" at the top of this qmd, or Google, are handy resources here.</span>
+<span id="cb35-120"><a href="#cb35-120" aria-label="114"></a>As one example...</span>
+<span id="cb35-121"><a href="#cb35-121" aria-label="115"></a></span>
+<span id="cb35-124"><a href="#cb35-124" aria-label="116"></a><span class="in">```{r}</span></span>
+<span id="cb35-125"><a href="#cb35-125" aria-label="117"></a><span class="co"># Try importing only the first 5 rows</span></span>
+<span id="cb35-126"><a href="#cb35-126" aria-label="118"></a><span class="fu">read_csv</span>(<span class="st">"../data/imdb_5000_messy.csv"</span>, <span class="at">n_max =</span> <span class="dv">5</span>)</span>
+<span id="cb35-127"><a href="#cb35-127" aria-label="119"></a><span class="in">```</span></span>
+<span id="cb35-128"><a href="#cb35-128" aria-label="120"></a></span>
+<span id="cb35-129"><a href="#cb35-129" aria-label="121"></a>::: {.callout-tip title="Commenting/Uncommenting Code"}</span>
+<span id="cb35-130"><a href="#cb35-130" aria-label="122"></a>To comment/uncomment several lines of code at once, highlight them then click <span class="dt">&lt;</span><span class="kw">kbd</span><span class="dt">&gt;</span>ctrl/cmd+shift+c<span class="dt">&lt;/</span><span class="kw">kbd</span><span class="dt">&gt;</span>.</span>
+<span id="cb35-131"><a href="#cb35-131" aria-label="123"></a>:::</span>
+<span id="cb35-132"><a href="#cb35-132" aria-label="124"></a></span>
+<span id="cb35-133"><a href="#cb35-133" aria-label="125"></a><span class="fu">## Check &amp; Clean</span></span>
+<span id="cb35-134"><a href="#cb35-134" aria-label="126"></a></span>
+<span id="cb35-135"><a href="#cb35-135" aria-label="127"></a><span class="fu">### ✏️ View Data</span></span>
+<span id="cb35-136"><a href="#cb35-136" aria-label="128"></a></span>
+<span id="cb35-137"><a href="#cb35-137" aria-label="129"></a>After importing new data into RStudio, you MUST do some quick checks of the data.</span>
+<span id="cb35-138"><a href="#cb35-138" aria-label="130"></a>Here are two first steps that are especially useful.</span>
+<span id="cb35-139"><a href="#cb35-139" aria-label="131"></a></span>
+<span id="cb35-140"><a href="#cb35-140" aria-label="132"></a>Open <span class="in">`imdb_messy`</span> in the spreadsheet-like viewer by typing <span class="in">`View(imdb_messy)`</span> in the console.</span>
+<span id="cb35-141"><a href="#cb35-141" aria-label="133"></a>Sort this "spreadsheet" by different variables by clicking on the arrows next to the variable names.</span>
+<span id="cb35-142"><a href="#cb35-142" aria-label="134"></a>Do you notice anything unexpected?</span>
+<span id="cb35-143"><a href="#cb35-143" aria-label="135"></a></span>
+<span id="cb35-144"><a href="#cb35-144" aria-label="136"></a><span class="fu">### ✏️ Summarize Variables</span></span>
+<span id="cb35-145"><a href="#cb35-145" aria-label="137"></a></span>
+<span id="cb35-146"><a href="#cb35-146" aria-label="138"></a>Do a quick <span class="in">`summary()`</span> of each variable in the dataset.</span>
+<span id="cb35-147"><a href="#cb35-147" aria-label="139"></a>*One* way to do this is below:</span>
+<span id="cb35-148"><a href="#cb35-148" aria-label="140"></a></span>
+<span id="cb35-151"><a href="#cb35-151" aria-label="141"></a><span class="in">```{r}</span></span>
+<span id="cb35-152"><a href="#cb35-152" aria-label="142"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb35-153"><a href="#cb35-153" aria-label="143"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="sc">|&gt;</span>  <span class="co"># convert characters to factors in order to summarize</span></span>
+<span id="cb35-154"><a href="#cb35-154" aria-label="144"></a>  <span class="fu">summary</span>()</span>
+<span id="cb35-155"><a href="#cb35-155" aria-label="145"></a></span>
+<span id="cb35-156"><a href="#cb35-156" aria-label="146"></a><span class="co"># many NAs and there are many color variables</span></span>
+<span id="cb35-157"><a href="#cb35-157" aria-label="147"></a><span class="in">```</span></span>
+<span id="cb35-158"><a href="#cb35-158" aria-label="148"></a></span>
+<span id="cb35-159"><a href="#cb35-159" aria-label="149"></a>Follow-up:</span>
+<span id="cb35-160"><a href="#cb35-160" aria-label="150"></a></span>
+<span id="cb35-161"><a href="#cb35-161" aria-label="151"></a><span class="ss">-   </span>What type of info is provided on quantitative variables?</span>
+<span id="cb35-162"><a href="#cb35-162" aria-label="152"></a><span class="ss">-   </span>What type of info is provided on categorical variables?</span>
+<span id="cb35-163"><a href="#cb35-163" aria-label="153"></a><span class="ss">-   </span>What stands out to you in these summaries? Is there anything you'd need to clean before using this data?</span>
+<span id="cb35-164"><a href="#cb35-164" aria-label="154"></a></span>
+<span id="cb35-165"><a href="#cb35-165" aria-label="155"></a><span class="fu">### ✏️ Inspect `color`</span></span>
+<span id="cb35-166"><a href="#cb35-166" aria-label="156"></a></span>
+<span id="cb35-167"><a href="#cb35-167" aria-label="157"></a>If you didn't already in ✏️ Summarize Variables, check out the <span class="in">`color`</span> variable in the <span class="in">`imdb_messy`</span> dataset.</span>
+<span id="cb35-168"><a href="#cb35-168" aria-label="158"></a></span>
+<span id="cb35-169"><a href="#cb35-169" aria-label="159"></a><span class="ss">-   </span>What's goofy about this / what do we need to fix?</span>
+<span id="cb35-170"><a href="#cb35-170" aria-label="160"></a><span class="ss">-   </span>More specifically, what different categories does the <span class="in">`color`</span> variable take, and how many movies fall into each of these categories?</span>
+<span id="cb35-171"><a href="#cb35-171" aria-label="161"></a></span>
+<span id="cb35-174"><a href="#cb35-174" aria-label="162"></a><span class="in">```{r}</span></span>
+<span id="cb35-175"><a href="#cb35-175" aria-label="163"></a>imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb35-176"><a href="#cb35-176" aria-label="164"></a>  <span class="fu">count</span>(color)</span>
+<span id="cb35-177"><a href="#cb35-177" aria-label="165"></a><span class="in">```</span></span>
+<span id="cb35-178"><a href="#cb35-178" aria-label="166"></a></span>
+<span id="cb35-179"><a href="#cb35-179" aria-label="167"></a><span class="fu">### ✏️ Explain Code-Based Cleaning</span></span>
+<span id="cb35-180"><a href="#cb35-180" aria-label="168"></a></span>
+<span id="cb35-181"><a href="#cb35-181" aria-label="169"></a>When working with categorical variables like <span class="in">`color`</span>, the categories must be "clean", i.e. consistent and in the correct format.</span>
+<span id="cb35-182"><a href="#cb35-182" aria-label="170"></a>Let's make that happen.</span>
+<span id="cb35-183"><a href="#cb35-183" aria-label="171"></a></span>
+<span id="cb35-184"><a href="#cb35-184" aria-label="172"></a>We *could* open the .csv file in, say, Excel or Google sheets, clean up the <span class="in">`color`</span> variable, save a clean copy, and then reimport that into RStudio.</span>
+<span id="cb35-185"><a href="#cb35-185" aria-label="173"></a>BUT that would be the wrong thing to do.</span>
+<span id="cb35-186"><a href="#cb35-186" aria-label="174"></a>Why is it important to use R code, which we then save inside this qmd, to clean our data?</span>
+<span id="cb35-187"><a href="#cb35-187" aria-label="175"></a></span>
+<span id="cb35-188"><a href="#cb35-188" aria-label="176"></a><span class="at">&gt; That wouldn’t be **reproducible**.</span></span>
+<span id="cb35-189"><a href="#cb35-189" aria-label="177"></a><span class="at">&gt; It’s important to log all steps in our data cleaning, so that we and others know and could reproduce those steps.</span></span>
+<span id="cb35-190"><a href="#cb35-190" aria-label="178"></a></span>
+<span id="cb35-191"><a href="#cb35-191" aria-label="179"></a><span class="fu">### ✏️ Recode with Factors</span></span>
+<span id="cb35-192"><a href="#cb35-192" aria-label="180"></a></span>
+<span id="cb35-193"><a href="#cb35-193" aria-label="181"></a>Let's use R code to change the <span class="in">`color`</span> variable so that it appropriately combines the various categories into only 2: <span class="in">`Color`</span> and <span class="in">`Black_White`</span>.</span>
+<span id="cb35-194"><a href="#cb35-194" aria-label="182"></a>We've learned a couple sets of string-related tools that could be handy here.</span>
+<span id="cb35-195"><a href="#cb35-195" aria-label="183"></a>First, starting with the <span class="in">`imdb_messy`</span> data, change the <span class="in">`color`</span> variable using one of the functions we learned in the **Factors** lesson.</span>
+<span id="cb35-196"><a href="#cb35-196" aria-label="184"></a></span>
+<span id="cb35-197"><a href="#cb35-197" aria-label="185"></a><span class="in">`fct_relevel()`</span>, <span class="in">`fct_recode()`</span>, <span class="in">`fct_reorder()`</span></span>
+<span id="cb35-198"><a href="#cb35-198" aria-label="186"></a></span>
+<span id="cb35-199"><a href="#cb35-199" aria-label="187"></a>Store your results in <span class="in">`imdb_temp`</span> (don't overwrite <span class="in">`imdb_messy`</span>).</span>
+<span id="cb35-200"><a href="#cb35-200" aria-label="188"></a>To check your work, print out a <span class="in">`count()`</span> table of the <span class="in">`color`</span> variable in <span class="in">`imdb_temp`</span>.</span>
+<span id="cb35-201"><a href="#cb35-201" aria-label="189"></a></span>
+<span id="cb35-204"><a href="#cb35-204" aria-label="190"></a><span class="in">```{r}</span></span>
+<span id="cb35-205"><a href="#cb35-205" aria-label="191"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb35-206"><a href="#cb35-206" aria-label="192"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
+<span id="cb35-207"><a href="#cb35-207" aria-label="193"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
+<span id="cb35-208"><a href="#cb35-208" aria-label="194"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
+<span id="cb35-209"><a href="#cb35-209" aria-label="195"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>,</span>
+<span id="cb35-210"><a href="#cb35-210" aria-label="196"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>))</span>
+<span id="cb35-211"><a href="#cb35-211" aria-label="197"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb35-212"><a href="#cb35-212" aria-label="198"></a>  <span class="fu">count</span>(color)</span>
+<span id="cb35-213"><a href="#cb35-213" aria-label="199"></a><span class="in">```</span></span>
+<span id="cb35-214"><a href="#cb35-214" aria-label="200"></a></span>
+<span id="cb35-215"><a href="#cb35-215" aria-label="201"></a><span class="fu">### ✏️ Recode with Strings</span></span>
+<span id="cb35-216"><a href="#cb35-216" aria-label="202"></a></span>
+<span id="cb35-217"><a href="#cb35-217" aria-label="203"></a>Repeat ✏️ Recode with Factors using one of our string functions from the **Strings** lesson:</span>
+<span id="cb35-218"><a href="#cb35-218" aria-label="204"></a></span>
+<span id="cb35-219"><a href="#cb35-219" aria-label="205"></a><span class="in">`str_replace()`</span>, <span class="in">`str_replace_all()`</span>, <span class="in">`str_to_lower()`</span>, <span class="in">`str_sub()`</span>, <span class="in">`str_length()`</span>, <span class="in">`str_detect()`</span></span>
+<span id="cb35-220"><a href="#cb35-220" aria-label="206"></a></span>
+<span id="cb35-223"><a href="#cb35-223" aria-label="207"></a><span class="in">```{r}</span></span>
+<span id="cb35-224"><a href="#cb35-224" aria-label="208"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb35-225"><a href="#cb35-225" aria-label="209"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"COLOR"</span>, <span class="st">"Color"</span>),</span>
+<span id="cb35-226"><a href="#cb35-226" aria-label="210"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"color"</span>, <span class="st">"Color"</span>),</span>
+<span id="cb35-227"><a href="#cb35-227" aria-label="211"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"B&amp;W"</span>, <span class="st">"Black_White"</span>),</span>
+<span id="cb35-228"><a href="#cb35-228" aria-label="212"></a>         <span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"Black and White"</span>, <span class="st">"Black_White"</span>))</span>
+<span id="cb35-229"><a href="#cb35-229" aria-label="213"></a></span>
+<span id="cb35-230"><a href="#cb35-230" aria-label="214"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb35-231"><a href="#cb35-231" aria-label="215"></a>  <span class="fu">count</span>(color)</span>
+<span id="cb35-232"><a href="#cb35-232" aria-label="216"></a><span class="in">```</span></span>
+<span id="cb35-233"><a href="#cb35-233" aria-label="217"></a></span>
+<span id="cb35-234"><a href="#cb35-234" aria-label="218"></a><span class="fu">## Missing Data</span></span>
+<span id="cb35-235"><a href="#cb35-235" aria-label="219"></a></span>
+<span id="cb35-236"><a href="#cb35-236" aria-label="220"></a><span class="fu">### ✏️ Count Missing Values</span></span>
+<span id="cb35-237"><a href="#cb35-237" aria-label="221"></a></span>
+<span id="cb35-238"><a href="#cb35-238" aria-label="222"></a>Throughout these exercises, you've probably noticed that there's a bunch of missing data.</span>
+<span id="cb35-239"><a href="#cb35-239" aria-label="223"></a>This is encoded as <span class="in">`NA`</span> (not available) in R.</span>
+<span id="cb35-240"><a href="#cb35-240" aria-label="224"></a>There are a few questions to address about missing data:</span>
+<span id="cb35-241"><a href="#cb35-241" aria-label="225"></a></span>
+<span id="cb35-242"><a href="#cb35-242" aria-label="226"></a><span class="ss">-   </span>*How many* values are missing data? What's the volume of the missingness?</span>
+<span id="cb35-243"><a href="#cb35-243" aria-label="227"></a><span class="ss">-   </span>*Why* are some values missing?</span>
+<span id="cb35-244"><a href="#cb35-244" aria-label="228"></a><span class="ss">-   </span>*What* should we do about the missing values?</span>
+<span id="cb35-245"><a href="#cb35-245" aria-label="229"></a></span>
+<span id="cb35-246"><a href="#cb35-246" aria-label="230"></a>Let's consider the first 2 questions in this exercise.</span>
+<span id="cb35-247"><a href="#cb35-247" aria-label="231"></a></span>
+<span id="cb35-248"><a href="#cb35-248" aria-label="232"></a>As a first step, let's simply understand the *volume* of NAs.</span>
+<span id="cb35-249"><a href="#cb35-249" aria-label="233"></a>Specifically:</span>
+<span id="cb35-250"><a href="#cb35-250" aria-label="234"></a></span>
+<span id="cb35-253"><a href="#cb35-253" aria-label="235"></a><span class="in">```{r}</span></span>
+<span id="cb35-254"><a href="#cb35-254" aria-label="236"></a><span class="co"># Count the total number of rows in imdb_messy</span></span>
+<span id="cb35-255"><a href="#cb35-255" aria-label="237"></a><span class="fu">dim</span>(imdb_messy)</span>
+<span id="cb35-256"><a href="#cb35-256" aria-label="238"></a></span>
+<span id="cb35-257"><a href="#cb35-257" aria-label="239"></a><span class="co"># Then count the number of NAs in each column</span></span>
+<span id="cb35-258"><a href="#cb35-258" aria-label="240"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(imdb_messy))</span>
+<span id="cb35-259"><a href="#cb35-259" aria-label="241"></a></span>
+<span id="cb35-260"><a href="#cb35-260" aria-label="242"></a><span class="co"># Then count the number of NAs in a specific column</span></span>
+<span id="cb35-261"><a href="#cb35-261" aria-label="243"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb35-262"><a href="#cb35-262" aria-label="244"></a> <span class="fu">count</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span>
+<span id="cb35-263"><a href="#cb35-263" aria-label="245"></a><span class="in">```</span></span>
+<span id="cb35-264"><a href="#cb35-264" aria-label="246"></a></span>
+<span id="cb35-265"><a href="#cb35-265" aria-label="247"></a><span class="fu">### ✏️ Explain Missingness</span></span>
+<span id="cb35-266"><a href="#cb35-266" aria-label="248"></a></span>
+<span id="cb35-267"><a href="#cb35-267" aria-label="249"></a>As a second step, let's think about *why* some values are missing.</span>
+<span id="cb35-268"><a href="#cb35-268" aria-label="250"></a>Study the individual observations with NAs carefully.</span>
+<span id="cb35-269"><a href="#cb35-269" aria-label="251"></a>Why do you think they are missing?</span>
+<span id="cb35-270"><a href="#cb35-270" aria-label="252"></a>Are certain films more likely to have more NAs than others?</span>
+<span id="cb35-271"><a href="#cb35-271" aria-label="253"></a></span>
+<span id="cb35-272"><a href="#cb35-272" aria-label="254"></a><span class="at">&gt; Some of these values might be missing because some of these things aren't known.</span></span>
+<span id="cb35-273"><a href="#cb35-273" aria-label="255"></a><span class="at">&gt; Maybe some of the directors don't have an imdb profile because they only made one movie or something.</span></span>
+<span id="cb35-274"><a href="#cb35-274" aria-label="256"></a><span class="at">&gt; Or the actors don't have facebook so they don't have any likes</span></span>
+<span id="cb35-275"><a href="#cb35-275" aria-label="257"></a></span>
+<span id="cb35-276"><a href="#cb35-276" aria-label="258"></a><span class="fu">### ✏️ Find Missing Likes</span></span>
+<span id="cb35-277"><a href="#cb35-277" aria-label="259"></a></span>
+<span id="cb35-278"><a href="#cb35-278" aria-label="260"></a>Consider a more specific example.</span>
+<span id="cb35-279"><a href="#cb35-279" aria-label="261"></a>Obtain a dataset of movies that are missing data on <span class="in">`actor_1_facebook_likes`</span>.</span>
+<span id="cb35-280"><a href="#cb35-280" aria-label="262"></a>Then explain why you think there are NAs.</span>
+<span id="cb35-281"><a href="#cb35-281" aria-label="263"></a>HINT: <span class="in">`is.na(___)`</span></span>
+<span id="cb35-282"><a href="#cb35-282" aria-label="264"></a></span>
+<span id="cb35-285"><a href="#cb35-285" aria-label="265"></a><span class="in">```{r}</span></span>
+<span id="cb35-286"><a href="#cb35-286" aria-label="266"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb35-287"><a href="#cb35-287" aria-label="267"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(actor_1_facebook_likes))</span>
+<span id="cb35-288"><a href="#cb35-288" aria-label="268"></a><span class="in">```</span></span>
+<span id="cb35-289"><a href="#cb35-289" aria-label="269"></a></span>
+<span id="cb35-290"><a href="#cb35-290" aria-label="270"></a><span class="fu">### ✏️ Average Duration</span></span>
+<span id="cb35-291"><a href="#cb35-291" aria-label="271"></a></span>
+<span id="cb35-292"><a href="#cb35-292" aria-label="272"></a>Next, let's think about what to *do* about the missing values.</span>
+<span id="cb35-293"><a href="#cb35-293" aria-label="273"></a>There is no perfect or universal approach here.</span>
+<span id="cb35-294"><a href="#cb35-294" aria-label="274"></a>Rather, we must think carefully about...</span>
+<span id="cb35-295"><a href="#cb35-295" aria-label="275"></a></span>
+<span id="cb35-296"><a href="#cb35-296" aria-label="276"></a><span class="ss">-   </span>Why the values are missing?</span>
+<span id="cb35-297"><a href="#cb35-297" aria-label="277"></a><span class="ss">-   </span>What we want to do with our data?</span>
+<span id="cb35-298"><a href="#cb35-298" aria-label="278"></a><span class="ss">-   </span>What is the impact of removing or replacing missing data on our work / conclusions?</span>
+<span id="cb35-299"><a href="#cb35-299" aria-label="279"></a></span>
+<span id="cb35-300"><a href="#cb35-300" aria-label="280"></a>Calculate the average duration of a film.</span>
+<span id="cb35-301"><a href="#cb35-301" aria-label="281"></a>THINK: How can we deal with the NA's?</span>
+<span id="cb35-302"><a href="#cb35-302" aria-label="282"></a></span>
+<span id="cb35-305"><a href="#cb35-305" aria-label="283"></a><span class="in">```{r}</span></span>
+<span id="cb35-306"><a href="#cb35-306" aria-label="284"></a>imdb_messy <span class="sc">|&gt;</span> </span>
+<span id="cb35-307"><a href="#cb35-307" aria-label="285"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(duration, <span class="at">na.rm =</span> T))</span>
+<span id="cb35-308"><a href="#cb35-308" aria-label="286"></a><span class="in">```</span></span>
+<span id="cb35-309"><a href="#cb35-309" aria-label="287"></a></span>
+<span id="cb35-310"><a href="#cb35-310" aria-label="288"></a>Follow-up:</span>
+<span id="cb35-311"><a href="#cb35-311" aria-label="289"></a></span>
+<span id="cb35-312"><a href="#cb35-312" aria-label="290"></a>How are the NAs dealt with here?</span>
+<span id="cb35-313"><a href="#cb35-313" aria-label="291"></a>Did we have to create and save a new dataset in order to do this analysis?</span>
+<span id="cb35-314"><a href="#cb35-314" aria-label="292"></a></span>
+<span id="cb35-315"><a href="#cb35-315" aria-label="293"></a><span class="fu">### ✏️ Try `drop_na()`</span></span>
+<span id="cb35-316"><a href="#cb35-316" aria-label="294"></a></span>
+<span id="cb35-317"><a href="#cb35-317" aria-label="295"></a>Try out the <span class="in">`drop_na()`</span> function:</span>
+<span id="cb35-318"><a href="#cb35-318" aria-label="296"></a></span>
+<span id="cb35-321"><a href="#cb35-321" aria-label="297"></a><span class="in">```{r}</span></span>
+<span id="cb35-322"><a href="#cb35-322" aria-label="298"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(imdb_messy)</span>
+<span id="cb35-323"><a href="#cb35-323" aria-label="299"></a><span class="fu">nrow</span>(imdb_temp)</span>
+<span id="cb35-324"><a href="#cb35-324" aria-label="300"></a><span class="co"># dropped over 1000 movies</span></span>
+<span id="cb35-325"><a href="#cb35-325" aria-label="301"></a><span class="in">```</span></span>
+<span id="cb35-326"><a href="#cb35-326" aria-label="302"></a></span>
+<span id="cb35-327"><a href="#cb35-327" aria-label="303"></a>Follow-up questions:</span>
+<span id="cb35-328"><a href="#cb35-328" aria-label="304"></a></span>
+<span id="cb35-329"><a href="#cb35-329" aria-label="305"></a><span class="ss">-   </span>What did <span class="in">`drop_na()`</span> do? How many data points are left?</span>
+<span id="cb35-330"><a href="#cb35-330" aria-label="306"></a></span>
+<span id="cb35-331"><a href="#cb35-331" aria-label="307"></a><span class="ss">-   </span>In what situations might this function be a good idea?</span>
+<span id="cb35-332"><a href="#cb35-332" aria-label="308"></a></span>
+<span id="cb35-333"><a href="#cb35-333" aria-label="309"></a><span class="at">    &gt; analysis on many variables</span></span>
+<span id="cb35-334"><a href="#cb35-334" aria-label="310"></a></span>
+<span id="cb35-335"><a href="#cb35-335" aria-label="311"></a><span class="ss">-   </span>In what situations might this function be a bad idea?</span>
+<span id="cb35-336"><a href="#cb35-336" aria-label="312"></a></span>
+<span id="cb35-337"><a href="#cb35-337" aria-label="313"></a><span class="at">    &gt; analysis on 1-2 variables</span></span>
+<span id="cb35-338"><a href="#cb35-338" aria-label="314"></a></span>
+<span id="cb35-339"><a href="#cb35-339" aria-label="315"></a><span class="fu">### ✏️ Keep Complete Cases</span></span>
+<span id="cb35-340"><a href="#cb35-340" aria-label="316"></a></span>
+<span id="cb35-341"><a href="#cb35-341" aria-label="317"></a><span class="in">`drop_na()`</span> removes data points that have *any* NA values, even if we don't care about the variable(s) for which data is missing.</span>
+<span id="cb35-342"><a href="#cb35-342" aria-label="318"></a>This can result in losing a lot of data points that *do* have data on the variables we actually care about!</span>
+<span id="cb35-343"><a href="#cb35-343" aria-label="319"></a>For example, suppose we only want to explore the relationship between film <span class="in">`duration`</span> and whether it's in <span class="in">`color`</span>.</span>
+<span id="cb35-344"><a href="#cb35-344" aria-label="320"></a>Check out a plot:</span>
+<span id="cb35-345"><a href="#cb35-345" aria-label="321"></a></span>
+<span id="cb35-348"><a href="#cb35-348" aria-label="322"></a><span class="in">```{r}</span></span>
+<span id="cb35-349"><a href="#cb35-349" aria-label="323"></a><span class="fu">ggplot</span>(imdb_messy, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb35-350"><a href="#cb35-350" aria-label="324"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb35-351"><a href="#cb35-351" aria-label="325"></a><span class="in">```</span></span>
+<span id="cb35-352"><a href="#cb35-352" aria-label="326"></a></span>
+<span id="cb35-353"><a href="#cb35-353" aria-label="327"></a>Follow-up:</span>
+<span id="cb35-354"><a href="#cb35-354" aria-label="328"></a></span>
+<span id="cb35-355"><a href="#cb35-355" aria-label="329"></a><span class="ss">-   </span>Create a new dataset with *only* and *all* movies that have complete info on <span class="in">`duration`</span> and <span class="in">`color`</span>. HINT: You could use <span class="in">`!is.na(___)`</span> or <span class="in">`drop_na()`</span> (differently than above)</span>
+<span id="cb35-356"><a href="#cb35-356" aria-label="330"></a><span class="ss">-   </span>Use this new dataset to create a new and improved plot.</span>
+<span id="cb35-357"><a href="#cb35-357" aria-label="331"></a><span class="ss">-   </span>How many movies remain in your new dataset? Hence why this is better than using the dataset from ✏️ Try <span class="in">`drop_na()`</span>?</span>
+<span id="cb35-358"><a href="#cb35-358" aria-label="332"></a></span>
+<span id="cb35-361"><a href="#cb35-361" aria-label="333"></a><span class="in">```{r}</span></span>
+<span id="cb35-362"><a href="#cb35-362" aria-label="334"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb35-363"><a href="#cb35-363" aria-label="335"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(duration), <span class="sc">!</span><span class="fu">is.na</span>(color))</span>
+<span id="cb35-364"><a href="#cb35-364" aria-label="336"></a><span class="fu">dim</span>(imdb_temp)</span>
+<span id="cb35-365"><a href="#cb35-365" aria-label="337"></a></span>
+<span id="cb35-366"><a href="#cb35-366" aria-label="338"></a><span class="fu">ggplot</span>(imdb_temp, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb35-367"><a href="#cb35-367" aria-label="339"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb35-368"><a href="#cb35-368" aria-label="340"></a><span class="in">```</span></span>
+<span id="cb35-369"><a href="#cb35-369" aria-label="341"></a></span>
+<span id="cb35-370"><a href="#cb35-370" aria-label="342"></a><span class="fu">### ✏️ Replace NAs</span></span>
+<span id="cb35-371"><a href="#cb35-371" aria-label="343"></a></span>
+<span id="cb35-372"><a href="#cb35-372" aria-label="344"></a>In some cases, missing data is more *non*-data than *unknown* data.</span>
+<span id="cb35-373"><a href="#cb35-373" aria-label="345"></a>For example, the films with NAs for <span class="in">`actor_1_facebook_likes`</span> actually have *0* Facebook likes--they don't even have actors!</span>
+<span id="cb35-374"><a href="#cb35-374" aria-label="346"></a>In these cases, we can *replace* the NAs with a 0.</span>
+<span id="cb35-375"><a href="#cb35-375" aria-label="347"></a>Use the <span class="in">`replace_na()`</span> function to create a new dataset (<span class="in">`imdb_temp`</span>) that replaces the NAs in <span class="in">`actor_1_facebook_likes`</span> with 0.</span>
+<span id="cb35-376"><a href="#cb35-376" aria-label="348"></a>You'll have to check out the help file for this function.</span>
+<span id="cb35-377"><a href="#cb35-377" aria-label="349"></a></span>
+<span id="cb35-380"><a href="#cb35-380" aria-label="350"></a><span class="in">```{r}</span></span>
+<span id="cb35-381"><a href="#cb35-381" aria-label="351"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb35-382"><a href="#cb35-382" aria-label="352"></a>  <span class="fu">mutate</span>(<span class="at">actor_1_facebook_likes =</span></span>
+<span id="cb35-383"><a href="#cb35-383" aria-label="353"></a>         <span class="fu">replace_na</span>(actor_1_facebook_likes, <span class="dv">0</span>))</span>
+<span id="cb35-384"><a href="#cb35-384" aria-label="354"></a></span>
+<span id="cb35-385"><a href="#cb35-385" aria-label="355"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb35-386"><a href="#cb35-386" aria-label="356"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span>
+<span id="cb35-387"><a href="#cb35-387" aria-label="357"></a></span>
+<span id="cb35-388"><a href="#cb35-388" aria-label="358"></a><span class="in">```</span></span>
+<span id="cb35-389"><a href="#cb35-389" aria-label="359"></a></span>
+<span id="cb35-390"><a href="#cb35-390" aria-label="360"></a><span class="fu">## Project Data</span></span>
+<span id="cb35-391"><a href="#cb35-391" aria-label="361"></a></span>
+<span id="cb35-392"><a href="#cb35-392" aria-label="362"></a><span class="fu">### ✏️ Explore New Data for Projects</span></span>
+<span id="cb35-393"><a href="#cb35-393" aria-label="363"></a></span>
+<span id="cb35-394"><a href="#cb35-394" aria-label="364"></a>Let's practice the above ideas while also planting some seeds for the course project.</span>
+<span id="cb35-395"><a href="#cb35-395" aria-label="365"></a>Each group will pick and analyze their own dataset.</span>
+<span id="cb35-396"><a href="#cb35-396" aria-label="366"></a>The people you're sitting with today aren't necessarily your project groups!</span>
+<span id="cb35-397"><a href="#cb35-397" aria-label="367"></a>BUT do some brainstorming together:</span>
+<span id="cb35-398"><a href="#cb35-398" aria-label="368"></a></span>
+<span id="cb35-399"><a href="#cb35-399" aria-label="369"></a><span class="ss">-   </span>Share with each other: What are some personal hobbies or passions or things you've been thinking about or things you'd like to learn more about?</span>
+<span id="cb35-400"><a href="#cb35-400" aria-label="370"></a>    Don't think too hard about this!</span>
+<span id="cb35-401"><a href="#cb35-401" aria-label="371"></a>    Just share what's at the top of mind today.</span>
+<span id="cb35-402"><a href="#cb35-402" aria-label="372"></a></span>
+<span id="cb35-403"><a href="#cb35-403" aria-label="373"></a><span class="ss">-   </span>Each individual: Find a dataset online that's related to one of the topics you shared in the above prompt.</span>
+<span id="cb35-404"><a href="#cb35-404" aria-label="374"></a></span>
+<span id="cb35-405"><a href="#cb35-405" aria-label="375"></a><span class="ss">-   </span>Discuss what data you found with your group!</span>
+<span id="cb35-406"><a href="#cb35-406" aria-label="376"></a></span>
+<span id="cb35-407"><a href="#cb35-407" aria-label="377"></a><span class="ss">-   </span>Load the data into RStudio, perform some basic checks, and perform some preliminary cleaning, as necessary.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -2,14 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Reshape – COMP/STAT212 Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -540,10 +545,10 @@ cookieconsent.run({
 <section id="identify-units" class="level3"><h3 class="anchored" data-anchor-id="identify-units">✏️ Identify Units</h3>
 <p>Consider data on a sleep study in which subjects received only 3 hours of sleep per night. Each day, their reaction time to a stimulus (in ms) was recorded.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/sleep_wide.csv"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4"></a><span class="fu">head</span>(sleep_wide)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/sleep_wide.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="fu">head</span>(sleep_wide)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  Subject  day_0  day_1  day_2  day_3  day_4  day_5  day_6  day_7  day_8  day_9
 1     308 249.56 258.70 250.80 321.44 356.85 414.69 382.20 290.15 430.59 466.35
@@ -597,9 +602,9 @@ cookieconsent.run({
 </table>
 <p>Use <code>pivot_longer()</code> to create the long-format dataset above. Show the first 3 lines (<code>head(3)</code>), which should be <em>similar</em> to those above. Follow-up: Thinking forward to plotting reaction time vs day for each subject, what would you like to fix / change about this dataset?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="co"># For cols, try 2 approaches: using - and starts_with</span></span>
-<span id="cb3-2"><a href="#cb3-2"></a>sleep_wide <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject, <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># For cols, try 2 approaches: using - and starts_with</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject, <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 180 × 3
    Subject day   reaction_time
@@ -621,13 +626,13 @@ cookieconsent.run({
 </h3>
 <p>Run this chunk:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
-<span id="cb5-3"><a href="#cb5-3"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
-<span id="cb5-5"><a href="#cb5-5"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6"></a></span>
-<span id="cb5-7"><a href="#cb5-7"></a><span class="fu">head</span>(sleep_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a><span class="fu">head</span>(sleep_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 3
   Subject day   reaction_time
@@ -657,8 +662,8 @@ cookieconsent.run({
 </ul></section><section id="plot-reaction-time" class="level3"><h3 class="anchored" data-anchor-id="plot-reaction-time">✏️ Plot Reaction Time</h3>
 <p>Using <code>sleep_long</code>, construct a line plot of reaction time vs day for each subject. This will look goofy no matter what you do. Why? HINT: look back at <code>head(sleep_long)</code>. What class or type of variables are <code>Subject</code> and <code>day</code>? What do we <em>want</em> them to be?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -669,16 +674,16 @@ cookieconsent.run({
 </section><section id="plot-subjects-together" class="level3"><h3 class="anchored" data-anchor-id="plot-subjects-together">✏️ Plot Subjects Together</h3>
 <p>Let’s finalize <code>sleep_long</code> by <em>mutating</em> the <code>Subject</code> variable to be a <code>factor</code> (categorical) and the <code>day</code> variable to be <code>numeric</code> (quantitative). Take note of the <code>mutate()</code> code! You’ll use this type of code a lot.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
-<span id="cb8-3"><a href="#cb8-3"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
-<span id="cb8-4"><a href="#cb8-4"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
-<span id="cb8-5"><a href="#cb8-5"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-6"><a href="#cb8-6"></a>  <span class="fu">mutate</span>(<span class="at">Subject =</span> <span class="fu">as.factor</span>(Subject), <span class="at">day =</span> <span class="fu">as.numeric</span>(day))</span>
-<span id="cb8-7"><a href="#cb8-7"></a></span>
-<span id="cb8-8"><a href="#cb8-8"></a><span class="co"># Check it out</span></span>
-<span id="cb8-9"><a href="#cb8-9"></a><span class="co"># Same data, different class</span></span>
-<span id="cb8-10"><a href="#cb8-10"></a><span class="fu">head</span>(sleep_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">Subject =</span> <span class="fu">as.factor</span>(Subject), <span class="at">day =</span> <span class="fu">as.numeric</span>(day))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="co"># Check it out</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a><span class="co"># Same data, different class</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a><span class="fu">head</span>(sleep_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 3
   Subject   day reaction_time
@@ -693,8 +698,8 @@ cookieconsent.run({
 </div>
 <p><em>Now</em> make a line plot of reaction time by day for each subject. Put these all on the same frame.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
@@ -705,9 +710,9 @@ cookieconsent.run({
 </section><section id="plot-subjects-separately" class="level3"><h3 class="anchored" data-anchor-id="plot-subjects-separately">✏️ Plot Subjects Separately</h3>
 <p>Make a line plot of reaction time by day for each subject. Put these all on separate frames (one per subject).</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time))<span class="sc">+</span></span>
-<span id="cb11-2"><a href="#cb11-2"></a>  <span class="fu">geom_line</span>()<span class="sc">+</span></span>
-<span id="cb11-3"><a href="#cb11-3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Subject)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time))<span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>  <span class="fu">geom_line</span>()<span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Subject)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
@@ -732,9 +737,9 @@ cookieconsent.run({
 <p>they are just the number without the “day_”</p>
 </blockquote>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a>sleep_long <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a href="#cb12-2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time) <span class="sc">|&gt;</span></span>
-<span id="cb12-3"><a href="#cb12-3"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 11
   Subject   `0`   `1`   `2`   `3`   `4`   `5`   `6`   `7`   `8`   `9`
@@ -750,9 +755,9 @@ cookieconsent.run({
 </section><section id="name-wide-columns" class="level3"><h3 class="anchored" data-anchor-id="name-wide-columns">✏️ Name Wide Columns</h3>
 <p>Using your intuition, adjust your code from ✏️ Pivot Wider to name the reaction time columns “day_0”, “day_1”, etc.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>sleep_long <span class="sc">|&gt;</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time, <span class="at">names_prefix =</span> <span class="st">"day_"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a href="#cb14-3"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time, <span class="at">names_prefix =</span> <span class="st">"day_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 11
   Subject day_0 day_1 day_2 day_3 day_4 day_5 day_6 day_7 day_8 day_9
@@ -769,12 +774,12 @@ cookieconsent.run({
 <section id="plot-week-2-vs-week-1" class="level3"><h3 class="anchored" data-anchor-id="plot-week-2-vs-week-1">✏️ Plot Week 2 vs Week 1</h3>
 <p>Load data on songs that hit the <code>billboard</code> charts around the year 2000. Included for each song is the <code>artist</code> name, <code>track</code> name, the date it hit the charts (<code>date.entered</code>), and <code>wk</code>-related variables that indicate rankings in each subsequent week on the charts:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="co"># Load data</span></span>
-<span id="cb16-2"><a href="#cb16-2"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb16-3"><a href="#cb16-3"></a><span class="fu">data</span>(<span class="st">"billboard"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4"></a></span>
-<span id="cb16-5"><a href="#cb16-5"></a><span class="co"># Check it out</span></span>
-<span id="cb16-6"><a href="#cb16-6"></a><span class="fu">head</span>(billboard)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="co"># Load data</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-label="3"></a><span class="fu">data</span>(<span class="st">"billboard"</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-label="4"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-label="5"></a><span class="co"># Check it out</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-label="6"></a><span class="fu">head</span>(billboard)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 79
   artist      track date.entered   wk1   wk2   wk3   wk4   wk5   wk6   wk7   wk8
@@ -797,9 +802,9 @@ cookieconsent.run({
 <p>In using this data, you’ll need to determine if and when the data needs to be reshaped for the task at hand.</p>
 <p>Construct and summarize a plot of how a song’s Billboard ranking its 2nd week on the chart (y-axis) is related to its ranking the 1st week on the charts (x-axis). Add a reference line <code>geom_abline(intercept = 0, slope = 1)</code>. Since a ranking of 1 is the top of the chart, songs <em>above</em> this line <em>dropped</em> in the rankings from the 1st to 2nd week, and songs <em>below</em> it <em>improved</em>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="fu">ggplot</span>(billboard, <span class="fu">aes</span>(wk1, wk2))<span class="sc">+</span></span>
-<span id="cb18-2"><a href="#cb18-2"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span> </span>
-<span id="cb18-3"><a href="#cb18-3"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a><span class="fu">ggplot</span>(billboard, <span class="fu">aes</span>(wk1, wk2))<span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
@@ -810,9 +815,9 @@ cookieconsent.run({
 </section><section id="find-dropping-songs" class="level3"><h3 class="anchored" data-anchor-id="find-dropping-songs">✏️ Find Dropping Songs</h3>
 <p>Use your wrangling tools to identify <em>which</em> songs are those above the line in ✏️ Plot Week 2 vs Week 1, i.e.&nbsp;with rankings that got worse (a bigger number) from week 1 to week 2.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>billboard <span class="sc">|&gt;</span> </span>
-<span id="cb19-2"><a href="#cb19-2"></a>  <span class="fu">mutate</span>(<span class="at">worse =</span> wk2<span class="sc">&lt;</span>wk1) <span class="sc">|&gt;</span> </span>
-<span id="cb19-3"><a href="#cb19-3"></a>  <span class="fu">select</span>(artist, track, worse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a>billboard <span class="sc">|&gt;</span> </span>
+<span id="cb19-2"><a href="#cb19-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">worse =</span> wk2<span class="sc">&lt;</span>wk1) <span class="sc">|&gt;</span> </span>
+<span id="cb19-3"><a href="#cb19-3" aria-label="3"></a>  <span class="fu">select</span>(artist, track, worse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 317 × 3
    artist         track                   worse
@@ -838,13 +843,13 @@ cookieconsent.run({
 <li>keeps all variables <em>except</em> <code>track</code> and <code>date.entered</code>. HINT: How can you avoid writing out all the variable names you want to keep?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a><span class="co"># Define nov_1999</span></span>
-<span id="cb21-2"><a href="#cb21-2"></a>nov_1999 <span class="ot">&lt;-</span> billboard <span class="sc">|&gt;</span> </span>
-<span id="cb21-3"><a href="#cb21-3"></a>  <span class="fu">filter</span>(date.entered <span class="sc">==</span> <span class="st">"1999-11-06"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb21-4"><a href="#cb21-4"></a>  <span class="fu">select</span>(<span class="sc">-</span>track, <span class="sc">-</span>date.entered)</span>
-<span id="cb21-5"><a href="#cb21-5"></a></span>
-<span id="cb21-6"><a href="#cb21-6"></a><span class="co"># Confirm that nov_1999 has 2 rows (songs) and 77 columns</span></span>
-<span id="cb21-7"><a href="#cb21-7"></a><span class="fu">head</span>(nov_1999)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a><span class="co"># Define nov_1999</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a>nov_1999 <span class="ot">&lt;-</span> billboard <span class="sc">|&gt;</span> </span>
+<span id="cb21-3"><a href="#cb21-3" aria-label="3"></a>  <span class="fu">filter</span>(date.entered <span class="sc">==</span> <span class="st">"1999-11-06"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb21-4"><a href="#cb21-4" aria-label="4"></a>  <span class="fu">select</span>(<span class="sc">-</span>track, <span class="sc">-</span>date.entered)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-label="5"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-label="6"></a><span class="co"># Confirm that nov_1999 has 2 rows (songs) and 77 columns</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-label="7"></a><span class="fu">head</span>(nov_1999)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 77
   artist   wk1   wk2   wk3   wk4   wk5   wk6   wk7   wk8   wk9  wk10  wk11  wk12
@@ -859,7 +864,7 @@ cookieconsent.run({
 #   wk41 &lt;dbl&gt;, wk42 &lt;dbl&gt;, wk43 &lt;dbl&gt;, wk44 &lt;dbl&gt;, wk45 &lt;dbl&gt;, wk46 &lt;dbl&gt;,
 #   wk47 &lt;dbl&gt;, wk48 &lt;dbl&gt;, wk49 &lt;dbl&gt;, wk50 &lt;dbl&gt;, wk51 &lt;dbl&gt;, wk52 &lt;dbl&gt;, …</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a><span class="fu">dim</span>(nov_1999)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a><span class="fu">dim</span>(nov_1999)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1]  2 77</code></pre>
 </div>
@@ -867,14 +872,14 @@ cookieconsent.run({
 </section><section id="plot-rankings-over-time" class="level3"><h3 class="anchored" data-anchor-id="plot-rankings-over-time">✏️ Plot Rankings Over Time</h3>
 <p>Create and discuss a visualization of the rankings (y-axis) over time (x-axis) for the 2 songs in <code>nov_1999</code>. There are hints below (if you scroll), but you’re encouraged to play around and use as few hints as possible.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a>nov_1999 <span class="sc">|&gt;</span> </span>
-<span id="cb25-2"><a href="#cb25-2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>artist, </span>
-<span id="cb25-3"><a href="#cb25-3"></a>               <span class="at">names_to =</span> <span class="st">"week"</span>, </span>
-<span id="cb25-4"><a href="#cb25-4"></a>               <span class="at">names_prefix =</span> <span class="st">"wk"</span>,</span>
-<span id="cb25-5"><a href="#cb25-5"></a>               <span class="at">values_to =</span> <span class="st">"rank"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb25-6"><a href="#cb25-6"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">as.numeric</span>(week)) <span class="sc">|&gt;</span> </span>
-<span id="cb25-7"><a href="#cb25-7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">color =</span> artist)) <span class="sc">+</span></span>
-<span id="cb25-8"><a href="#cb25-8"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a>nov_1999 <span class="sc">|&gt;</span> </span>
+<span id="cb25-2"><a href="#cb25-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>artist, </span>
+<span id="cb25-3"><a href="#cb25-3" aria-label="3"></a>               <span class="at">names_to =</span> <span class="st">"week"</span>, </span>
+<span id="cb25-4"><a href="#cb25-4" aria-label="4"></a>               <span class="at">names_prefix =</span> <span class="st">"wk"</span>,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-label="5"></a>               <span class="at">values_to =</span> <span class="st">"rank"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb25-6"><a href="#cb25-6" aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">as.numeric</span>(week)) <span class="sc">|&gt;</span> </span>
+<span id="cb25-7"><a href="#cb25-7" aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">color =</span> artist)) <span class="sc">+</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-label="8"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
@@ -890,18 +895,18 @@ cookieconsent.run({
 <section id="find-top-15-guests" class="level3"><h3 class="anchored" data-anchor-id="find-top-15-guests">✏️ Find Top 15 Guests</h3>
 <p>The data associated with <a href="https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/">this article</a> is available in the <code>fivethirtyeight</code> package, and is loaded into <code>daily</code> below. It includes a list of every guest to ever appear on Jon Stewart’s The Daily Show, a “late-night talk and satirical news” program (per Wikipedia). Check out the dataset and note that when multiple people appeared together, each person receives their own line:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a><span class="fu">library</span>(fivethirtyeight)</span>
-<span id="cb26-2"><a href="#cb26-2"></a><span class="fu">data</span>(<span class="st">"daily_show_guests"</span>)</span>
-<span id="cb26-3"><a href="#cb26-3"></a>daily <span class="ot">&lt;-</span> daily_show_guests</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a><span class="fu">library</span>(fivethirtyeight)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a><span class="fu">data</span>(<span class="st">"daily_show_guests"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-label="3"></a>daily <span class="ot">&lt;-</span> daily_show_guests</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In analyzing this data, you’ll need to determine if and when the data needs to be reshaped.</p>
 <p>Identify the 15 guests that appeared the most. (This isn’t a very diverse guest list!)</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1"></a>daily <span class="sc">|&gt;</span> </span>
-<span id="cb27-2"><a href="#cb27-2"></a>  <span class="fu">count</span>(raw_guest_list) <span class="sc">|&gt;</span> </span>
-<span id="cb27-3"><a href="#cb27-3"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span> </span>
-<span id="cb27-4"><a href="#cb27-4"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a>daily <span class="sc">|&gt;</span> </span>
+<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a>  <span class="fu">count</span>(raw_guest_list) <span class="sc">|&gt;</span> </span>
+<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span> </span>
+<span id="cb27-4"><a href="#cb27-4" aria-label="4"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 15 × 2
    raw_guest_list        n
@@ -932,15 +937,15 @@ cookieconsent.run({
 </ul>
 <p>There are hints below (if you scroll), but you’re encouraged to play around and use as few hints as possible.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a>daily <span class="sc">|&gt;</span> </span>
-<span id="cb29-2"><a href="#cb29-2"></a>  <span class="fu">count</span>(year, raw_guest_list) <span class="sc">|&gt;</span></span>
-<span id="cb29-3"><a href="#cb29-3"></a>  <span class="fu">group_by</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
-<span id="cb29-4"><a href="#cb29-4"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb29-5"><a href="#cb29-5"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year,</span>
-<span id="cb29-6"><a href="#cb29-6"></a>              <span class="at">values_from =</span> n,</span>
-<span id="cb29-7"><a href="#cb29-7"></a>              <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb29-8"><a href="#cb29-8"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
-<span id="cb29-9"><a href="#cb29-9"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-label="1"></a>daily <span class="sc">|&gt;</span> </span>
+<span id="cb29-2"><a href="#cb29-2" aria-label="2"></a>  <span class="fu">count</span>(year, raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-label="3"></a>  <span class="fu">group_by</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-label="5"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year,</span>
+<span id="cb29-6"><a href="#cb29-6" aria-label="6"></a>              <span class="at">values_from =</span> n,</span>
+<span id="cb29-7"><a href="#cb29-7" aria-label="7"></a>              <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb29-8"><a href="#cb29-8" aria-label="8"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
+<span id="cb29-9"><a href="#cb29-9" aria-label="9"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 19
 # Groups:   raw_guest_list [6]
@@ -965,8 +970,8 @@ cookieconsent.run({
 </ul></section><section id="recreate-article-figure" class="level3"><h3 class="anchored" data-anchor-id="recreate-article-figure">✏️ Recreate Article Figure</h3>
 <p>Let’s recreate the first figure from <a href="https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/">the article</a>. This groups all guests into 3 broader occupational categories. However, our current data has 18 categories:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1"></a>daily <span class="sc">|&gt;</span></span>
-<span id="cb31-2"><a href="#cb31-2"></a>  <span class="fu">count</span>(group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-label="1"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-label="2"></a>  <span class="fu">count</span>(group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 18 × 2
    group              n
@@ -993,24 +998,24 @@ cookieconsent.run({
 </div>
 <p>Let’s define a new dataset that includes a new variable, <code>broad_group</code>, that buckets these 18 categories into the 3 bigger ones used in the article. And get rid of any rows missing information on <code>broad_group</code>. You’ll learn the code soon! For now, just run this chunk:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a>plot_data <span class="ot">&lt;-</span> daily <span class="sc">|&gt;</span></span>
-<span id="cb33-2"><a href="#cb33-2"></a>  <span class="fu">mutate</span>(<span class="at">broad_group =</span> <span class="fu">case_when</span>(</span>
-<span id="cb33-3"><a href="#cb33-3"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Acting"</span>, <span class="st">"Athletics"</span>, <span class="st">"Comedy"</span>, <span class="st">"Musician"</span>) <span class="sc">~</span> <span class="st">"Acting, Comedy &amp; Music"</span>,</span>
-<span id="cb33-4"><a href="#cb33-4"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"media"</span>, <span class="st">"Science"</span>, <span class="st">"Academic"</span>, <span class="st">"Consultant"</span>, <span class="st">"Clergy"</span>) <span class="sc">~</span> <span class="st">"Media"</span>,</span>
-<span id="cb33-5"><a href="#cb33-5"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Politician"</span>, <span class="st">"Political Aide"</span>, <span class="st">"Government"</span>, <span class="st">"Military"</span>, <span class="st">"Business"</span>, <span class="st">"Advocacy"</span>) <span class="sc">~</span> <span class="st">"Government and Politics"</span>,</span>
-<span id="cb33-6"><a href="#cb33-6"></a>    <span class="at">.default =</span> <span class="cn">NA</span></span>
-<span id="cb33-7"><a href="#cb33-7"></a>  )) <span class="sc">|&gt;</span></span>
-<span id="cb33-8"><a href="#cb33-8"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(broad_group))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-label="1"></a>plot_data <span class="ot">&lt;-</span> daily <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">broad_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb33-3"><a href="#cb33-3" aria-label="3"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Acting"</span>, <span class="st">"Athletics"</span>, <span class="st">"Comedy"</span>, <span class="st">"Musician"</span>) <span class="sc">~</span> <span class="st">"Acting, Comedy &amp; Music"</span>,</span>
+<span id="cb33-4"><a href="#cb33-4" aria-label="4"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"media"</span>, <span class="st">"Science"</span>, <span class="st">"Academic"</span>, <span class="st">"Consultant"</span>, <span class="st">"Clergy"</span>) <span class="sc">~</span> <span class="st">"Media"</span>,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-label="5"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Politician"</span>, <span class="st">"Political Aide"</span>, <span class="st">"Government"</span>, <span class="st">"Military"</span>, <span class="st">"Business"</span>, <span class="st">"Advocacy"</span>) <span class="sc">~</span> <span class="st">"Government and Politics"</span>,</span>
+<span id="cb33-6"><a href="#cb33-6" aria-label="6"></a>    <span class="at">.default =</span> <span class="cn">NA</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-label="7"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-label="8"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(broad_group))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Now, using the <code>broad_group</code> variable in <code>plot_data</code>, recreate the graphic from the article, with three different lines showing the fraction of guests in each group over time. Note: You’ll have to wrangle the data first.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1"></a>plot_data <span class="sc">|&gt;</span></span>
-<span id="cb34-2"><a href="#cb34-2"></a>  <span class="fu">group_by</span>(year, broad_group) <span class="sc">|&gt;</span></span>
-<span id="cb34-3"><a href="#cb34-3"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb34-4"><a href="#cb34-4"></a>  <span class="fu">mutate</span>(<span class="at">freq =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb34-5"><a href="#cb34-5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> freq, <span class="at">x =</span> year, <span class="at">color =</span> broad_group)) <span class="sc">+</span></span>
-<span id="cb34-6"><a href="#cb34-6"></a>    <span class="fu">geom_line</span>()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-label="1"></a>plot_data <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-label="2"></a>  <span class="fu">group_by</span>(year, broad_group) <span class="sc">|&gt;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">freq =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> freq, <span class="at">x =</span> year, <span class="at">color =</span> broad_group)) <span class="sc">+</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-label="6"></a>    <span class="fu">geom_line</span>()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1130,16 +1135,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1504,355 +1509,355 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1"></a><span class="co">---</span></span>
-<span id="cb35-2"><a href="#cb35-2"></a><span class="an">title:</span><span class="co"> "Reshape"</span></span>
-<span id="cb35-3"><a href="#cb35-3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
-<span id="cb35-4"><a href="#cb35-4"></a><span class="co">---</span></span>
-<span id="cb35-5"><a href="#cb35-5"></a></span>
-<span id="cb35-6"><a href="#cb35-6"></a><span class="fu">## Sleep Study</span></span>
-<span id="cb35-7"><a href="#cb35-7"></a></span>
-<span id="cb35-8"><a href="#cb35-8"></a><span class="fu">### ✏️ Identify Units</span></span>
-<span id="cb35-9"><a href="#cb35-9"></a></span>
-<span id="cb35-10"><a href="#cb35-10"></a>Consider data on a sleep study in which subjects received only 3 hours of sleep per night.</span>
-<span id="cb35-11"><a href="#cb35-11"></a>Each day, their reaction time to a stimulus (in ms) was recorded.<span class="ot">[^10-reshaping-data-1]</span></span>
-<span id="cb35-12"><a href="#cb35-12"></a></span>
-<span id="cb35-13"><a href="#cb35-13"></a><span class="ot">[^10-reshaping-data-1]: </span>Gregory Belenky, Nancy J. Wesensten, David R. Thorne, Maria L. Thomas, Helen C. Sing, Daniel P. Redmond, Michael B. Russo and Thomas J. Balkin (2003) Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study.</span>
-<span id="cb35-14"><a href="#cb35-14"></a>    Journal of Sleep Research 12, 1–12.</span>
-<span id="cb35-15"><a href="#cb35-15"></a></span>
-<span id="cb35-18"><a href="#cb35-18"></a><span class="in">```{r}</span></span>
-<span id="cb35-19"><a href="#cb35-19"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb35-20"><a href="#cb35-20"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/sleep_wide.csv"</span>)</span>
-<span id="cb35-21"><a href="#cb35-21"></a></span>
-<span id="cb35-22"><a href="#cb35-22"></a><span class="fu">head</span>(sleep_wide)</span>
-<span id="cb35-23"><a href="#cb35-23"></a><span class="in">```</span></span>
-<span id="cb35-24"><a href="#cb35-24"></a></span>
-<span id="cb35-25"><a href="#cb35-25"></a>What are the units of observation in <span class="in">`sleep_wide`</span>?</span>
-<span id="cb35-26"><a href="#cb35-26"></a></span>
-<span id="cb35-27"><a href="#cb35-27"></a><span class="at">&gt; A subject in the study</span></span>
-<span id="cb35-28"><a href="#cb35-28"></a></span>
-<span id="cb35-29"><a href="#cb35-29"></a><span class="fu">### ✏️ Sketch Long Data</span></span>
-<span id="cb35-30"><a href="#cb35-30"></a></span>
-<span id="cb35-31"><a href="#cb35-31"></a>Suppose I ask you to plot each subject's reaction time (y-axis) vs the number of days of sleep restriction (x-axis).</span>
-<span id="cb35-32"><a href="#cb35-32"></a>"Sketch" out in words what the first few rows of the data need to look like in order to do this.</span>
-<span id="cb35-33"><a href="#cb35-33"></a>It might help to think about what you'd need to complete the plotting frame:</span>
-<span id="cb35-34"><a href="#cb35-34"></a></span>
-<span id="cb35-35"><a href="#cb35-35"></a><span class="in">`ggplot(sleep_wide, aes(y = time, x = day, color = subject))`</span></span>
-<span id="cb35-36"><a href="#cb35-36"></a></span>
-<span id="cb35-37"><a href="#cb35-37"></a><span class="fu">### ✏️ Choose Reshape Tool</span></span>
-<span id="cb35-38"><a href="#cb35-38"></a></span>
-<span id="cb35-39"><a href="#cb35-39"></a>How can you obtain the dataset you sketched in ✏️ Sketch Long Data?</span>
-<span id="cb35-40"><a href="#cb35-40"></a></span>
-<span id="cb35-41"><a href="#cb35-41"></a><span class="ss">-   </span>just using <span class="in">`sleep_wide`</span></span>
-<span id="cb35-42"><a href="#cb35-42"></a><span class="ss">-   </span><span class="in">`pivot_longer()`</span> <span class="sc">\&lt;</span>---</span>
-<span id="cb35-43"><a href="#cb35-43"></a><span class="ss">-   </span><span class="in">`pivot_wider()`</span></span>
-<span id="cb35-44"><a href="#cb35-44"></a></span>
-<span id="cb35-45"><a href="#cb35-45"></a><span class="fu">### ✏️ Pivot Longer</span></span>
-<span id="cb35-46"><a href="#cb35-46"></a></span>
-<span id="cb35-47"><a href="#cb35-47"></a>To plot reaction time by day for each subject, we need to reshape the data into a **long** format where each row represents a subject/day combination.</span>
-<span id="cb35-48"><a href="#cb35-48"></a>Specifically, we want a dataset with 3 columns and a first few rows that look something like this:</span>
-<span id="cb35-49"><a href="#cb35-49"></a></span>
-<span id="cb35-50"><a href="#cb35-50"></a><span class="pp">|</span> Subject <span class="pp">|</span> day <span class="pp">|</span> reaction_time <span class="pp">|</span></span>
-<span id="cb35-51"><a href="#cb35-51"></a><span class="pp">|--------:|----:|--------------:|</span></span>
-<span id="cb35-52"><a href="#cb35-52"></a><span class="pp">|</span>     308 <span class="pp">|</span>   0 <span class="pp">|</span>        249.56 <span class="pp">|</span></span>
-<span id="cb35-53"><a href="#cb35-53"></a><span class="pp">|</span>     308 <span class="pp">|</span>   1 <span class="pp">|</span>        258.70 <span class="pp">|</span></span>
-<span id="cb35-54"><a href="#cb35-54"></a><span class="pp">|</span>     308 <span class="pp">|</span>   2 <span class="pp">|</span>        250.80 <span class="pp">|</span></span>
-<span id="cb35-55"><a href="#cb35-55"></a></span>
-<span id="cb35-56"><a href="#cb35-56"></a>Use <span class="in">`pivot_longer()`</span> to create the long-format dataset above.</span>
-<span id="cb35-57"><a href="#cb35-57"></a>Show the first 3 lines (<span class="in">`head(3)`</span>), which should be *similar* to those above.</span>
-<span id="cb35-58"><a href="#cb35-58"></a>Follow-up: Thinking forward to plotting reaction time vs day for each subject, what would you like to fix / change about this dataset?</span>
-<span id="cb35-59"><a href="#cb35-59"></a></span>
-<span id="cb35-62"><a href="#cb35-62"></a><span class="in">```{r}</span></span>
-<span id="cb35-63"><a href="#cb35-63"></a><span class="co"># For cols, try 2 approaches: using - and starts_with</span></span>
-<span id="cb35-64"><a href="#cb35-64"></a>sleep_wide <span class="sc">|&gt;</span></span>
-<span id="cb35-65"><a href="#cb35-65"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject, <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
-<span id="cb35-66"><a href="#cb35-66"></a><span class="in">```</span></span>
-<span id="cb35-67"><a href="#cb35-67"></a></span>
-<span id="cb35-68"><a href="#cb35-68"></a><span class="fu">### ✏️ Use `names_prefix`</span></span>
-<span id="cb35-69"><a href="#cb35-69"></a></span>
-<span id="cb35-70"><a href="#cb35-70"></a>Run this chunk:</span>
-<span id="cb35-71"><a href="#cb35-71"></a></span>
-<span id="cb35-74"><a href="#cb35-74"></a><span class="in">```{r}</span></span>
-<span id="cb35-75"><a href="#cb35-75"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
-<span id="cb35-76"><a href="#cb35-76"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
-<span id="cb35-77"><a href="#cb35-77"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
-<span id="cb35-78"><a href="#cb35-78"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
-<span id="cb35-79"><a href="#cb35-79"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
-<span id="cb35-80"><a href="#cb35-80"></a></span>
-<span id="cb35-81"><a href="#cb35-81"></a><span class="fu">head</span>(sleep_long)</span>
-<span id="cb35-82"><a href="#cb35-82"></a><span class="in">```</span></span>
-<span id="cb35-83"><a href="#cb35-83"></a></span>
-<span id="cb35-84"><a href="#cb35-84"></a>Follow-up:</span>
-<span id="cb35-85"><a href="#cb35-85"></a></span>
-<span id="cb35-86"><a href="#cb35-86"></a><span class="ss">-   </span>Besides putting each argument on a different line for readability and storing the results, what changed in the code?</span>
-<span id="cb35-87"><a href="#cb35-87"></a></span>
-<span id="cb35-88"><a href="#cb35-88"></a><span class="at">    &gt; name_prefix</span></span>
-<span id="cb35-89"><a href="#cb35-89"></a></span>
-<span id="cb35-90"><a href="#cb35-90"></a><span class="ss">-   </span>How did this impact how the values are recorded in the <span class="in">`day`</span> column?</span>
-<span id="cb35-91"><a href="#cb35-91"></a></span>
-<span id="cb35-92"><a href="#cb35-92"></a><span class="at">    &gt; took off the "day</span><span class="sc">\_</span><span class="at">" part and just left the number</span></span>
-<span id="cb35-93"><a href="#cb35-93"></a></span>
-<span id="cb35-94"><a href="#cb35-94"></a><span class="fu">### ✏️ Plot Reaction Time</span></span>
-<span id="cb35-95"><a href="#cb35-95"></a></span>
-<span id="cb35-96"><a href="#cb35-96"></a>Using <span class="in">`sleep_long`</span>, construct a line plot of reaction time vs day for each subject.</span>
-<span id="cb35-97"><a href="#cb35-97"></a>This will look goofy no matter what you do.</span>
-<span id="cb35-98"><a href="#cb35-98"></a>Why?</span>
-<span id="cb35-99"><a href="#cb35-99"></a>HINT: look back at <span class="in">`head(sleep_long)`</span>.</span>
-<span id="cb35-100"><a href="#cb35-100"></a>What class or type of variables are <span class="in">`Subject`</span> and <span class="in">`day`</span>?</span>
-<span id="cb35-101"><a href="#cb35-101"></a>What do we *want* them to be?</span>
-<span id="cb35-102"><a href="#cb35-102"></a></span>
-<span id="cb35-105"><a href="#cb35-105"></a><span class="in">```{r}</span></span>
-<span id="cb35-106"><a href="#cb35-106"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
-<span id="cb35-107"><a href="#cb35-107"></a>  <span class="fu">geom_line</span>()</span>
-<span id="cb35-108"><a href="#cb35-108"></a><span class="in">```</span></span>
-<span id="cb35-109"><a href="#cb35-109"></a></span>
-<span id="cb35-110"><a href="#cb35-110"></a><span class="fu">### ✏️ Plot Subjects Together</span></span>
-<span id="cb35-111"><a href="#cb35-111"></a></span>
-<span id="cb35-112"><a href="#cb35-112"></a>Let's finalize <span class="in">`sleep_long`</span> by *mutating* the <span class="in">`Subject`</span> variable to be a <span class="in">`factor`</span> (categorical) and the <span class="in">`day`</span> variable to be <span class="in">`numeric`</span> (quantitative).</span>
-<span id="cb35-113"><a href="#cb35-113"></a>Take note of the <span class="in">`mutate()`</span> code!</span>
-<span id="cb35-114"><a href="#cb35-114"></a>You'll use this type of code a lot.</span>
-<span id="cb35-115"><a href="#cb35-115"></a></span>
-<span id="cb35-118"><a href="#cb35-118"></a><span class="in">```{r}</span></span>
-<span id="cb35-119"><a href="#cb35-119"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
-<span id="cb35-120"><a href="#cb35-120"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
-<span id="cb35-121"><a href="#cb35-121"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
-<span id="cb35-122"><a href="#cb35-122"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
-<span id="cb35-123"><a href="#cb35-123"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb35-124"><a href="#cb35-124"></a>  <span class="fu">mutate</span>(<span class="at">Subject =</span> <span class="fu">as.factor</span>(Subject), <span class="at">day =</span> <span class="fu">as.numeric</span>(day))</span>
-<span id="cb35-125"><a href="#cb35-125"></a></span>
-<span id="cb35-126"><a href="#cb35-126"></a><span class="co"># Check it out</span></span>
-<span id="cb35-127"><a href="#cb35-127"></a><span class="co"># Same data, different class</span></span>
-<span id="cb35-128"><a href="#cb35-128"></a><span class="fu">head</span>(sleep_long)</span>
-<span id="cb35-129"><a href="#cb35-129"></a><span class="in">```</span></span>
-<span id="cb35-130"><a href="#cb35-130"></a></span>
-<span id="cb35-131"><a href="#cb35-131"></a>*Now* make a line plot of reaction time by day for each subject.</span>
-<span id="cb35-132"><a href="#cb35-132"></a>Put these all on the same frame.</span>
-<span id="cb35-133"><a href="#cb35-133"></a></span>
-<span id="cb35-136"><a href="#cb35-136"></a><span class="in">```{r}</span></span>
-<span id="cb35-137"><a href="#cb35-137"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
-<span id="cb35-138"><a href="#cb35-138"></a>  <span class="fu">geom_line</span>()</span>
-<span id="cb35-139"><a href="#cb35-139"></a><span class="in">```</span></span>
-<span id="cb35-140"><a href="#cb35-140"></a></span>
-<span id="cb35-141"><a href="#cb35-141"></a><span class="fu">### ✏️ Plot Subjects Separately</span></span>
-<span id="cb35-142"><a href="#cb35-142"></a></span>
-<span id="cb35-143"><a href="#cb35-143"></a>Make a line plot of reaction time by day for each subject.</span>
-<span id="cb35-144"><a href="#cb35-144"></a>Put these all on separate frames (one per subject).</span>
-<span id="cb35-145"><a href="#cb35-145"></a></span>
-<span id="cb35-148"><a href="#cb35-148"></a><span class="in">```{r}</span></span>
-<span id="cb35-149"><a href="#cb35-149"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time))<span class="sc">+</span></span>
-<span id="cb35-150"><a href="#cb35-150"></a>  <span class="fu">geom_line</span>()<span class="sc">+</span></span>
-<span id="cb35-151"><a href="#cb35-151"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Subject)</span>
-<span id="cb35-152"><a href="#cb35-152"></a><span class="in">```</span></span>
-<span id="cb35-153"><a href="#cb35-153"></a></span>
-<span id="cb35-154"><a href="#cb35-154"></a><span class="fu">### ✏️ Summarize Sleep Plots</span></span>
-<span id="cb35-155"><a href="#cb35-155"></a></span>
-<span id="cb35-156"><a href="#cb35-156"></a>Summarize what you learned from the plots.</span>
-<span id="cb35-157"><a href="#cb35-157"></a>For example:</span>
-<span id="cb35-158"><a href="#cb35-158"></a></span>
-<span id="cb35-159"><a href="#cb35-159"></a><span class="ss">-   </span>What's the general relationship between reaction time and sleep?</span>
-<span id="cb35-160"><a href="#cb35-160"></a></span>
-<span id="cb35-161"><a href="#cb35-161"></a><span class="ss">-   </span>Is this the same for everybody? What differs?</span>
-<span id="cb35-162"><a href="#cb35-162"></a></span>
-<span id="cb35-163"><a href="#cb35-163"></a><span class="at">    &gt; In general, for most subjects, as the days go longer without sleep, the reaction time increases.</span></span>
-<span id="cb35-164"><a href="#cb35-164"></a><span class="at">    &gt; However, for a few subjects such as 332, reaction time decreased.</span></span>
-<span id="cb35-165"><a href="#cb35-165"></a><span class="at">    &gt; Then there are some subjects that didn't have any variation in their reaction time.</span></span>
-<span id="cb35-166"><a href="#cb35-166"></a></span>
-<span id="cb35-167"><a href="#cb35-167"></a><span class="fu">### ✏️ Pivot Wider</span></span>
-<span id="cb35-168"><a href="#cb35-168"></a></span>
-<span id="cb35-169"><a href="#cb35-169"></a>Make the data *wide* again, with each day becoming its own column.</span>
-<span id="cb35-170"><a href="#cb35-170"></a></span>
-<span id="cb35-171"><a href="#cb35-171"></a>Adjust the code below.</span>
-<span id="cb35-172"><a href="#cb35-172"></a>What don't you like about the column labels?</span>
-<span id="cb35-173"><a href="#cb35-173"></a></span>
-<span id="cb35-174"><a href="#cb35-174"></a><span class="at">&gt; they are just the number without the "day</span><span class="sc">\_</span><span class="at">"</span></span>
-<span id="cb35-175"><a href="#cb35-175"></a></span>
-<span id="cb35-178"><a href="#cb35-178"></a><span class="in">```{r}</span></span>
-<span id="cb35-179"><a href="#cb35-179"></a>sleep_long <span class="sc">|&gt;</span></span>
-<span id="cb35-180"><a href="#cb35-180"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time) <span class="sc">|&gt;</span></span>
-<span id="cb35-181"><a href="#cb35-181"></a>  <span class="fu">head</span>()</span>
-<span id="cb35-182"><a href="#cb35-182"></a><span class="in">```</span></span>
-<span id="cb35-183"><a href="#cb35-183"></a></span>
-<span id="cb35-184"><a href="#cb35-184"></a><span class="fu">### ✏️ Name Wide Columns</span></span>
-<span id="cb35-185"><a href="#cb35-185"></a></span>
-<span id="cb35-186"><a href="#cb35-186"></a>Using your intuition, adjust your code from ✏️ Pivot Wider to name the reaction time columns "day_0", "day_1", etc.</span>
-<span id="cb35-187"><a href="#cb35-187"></a></span>
-<span id="cb35-190"><a href="#cb35-190"></a><span class="in">```{r}</span></span>
-<span id="cb35-191"><a href="#cb35-191"></a>sleep_long <span class="sc">|&gt;</span></span>
-<span id="cb35-192"><a href="#cb35-192"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time, <span class="at">names_prefix =</span> <span class="st">"day_"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb35-193"><a href="#cb35-193"></a>  <span class="fu">head</span>()</span>
-<span id="cb35-194"><a href="#cb35-194"></a><span class="in">```</span></span>
-<span id="cb35-195"><a href="#cb35-195"></a></span>
-<span id="cb35-196"><a href="#cb35-196"></a><span class="fu">## Billboard Charts</span></span>
-<span id="cb35-197"><a href="#cb35-197"></a></span>
-<span id="cb35-198"><a href="#cb35-198"></a><span class="fu">### ✏️ Plot Week 2 vs Week 1</span></span>
-<span id="cb35-199"><a href="#cb35-199"></a></span>
-<span id="cb35-200"><a href="#cb35-200"></a>Load data on songs that hit the <span class="in">`billboard`</span> charts around the year 2000.</span>
-<span id="cb35-201"><a href="#cb35-201"></a>Included for each song is the <span class="in">`artist`</span> name, <span class="in">`track`</span> name, the date it hit the charts (<span class="in">`date.entered`</span>), and <span class="in">`wk`</span>-related variables that indicate rankings in each subsequent week on the charts:</span>
-<span id="cb35-202"><a href="#cb35-202"></a></span>
-<span id="cb35-205"><a href="#cb35-205"></a><span class="in">```{r}</span></span>
-<span id="cb35-206"><a href="#cb35-206"></a><span class="co"># Load data</span></span>
-<span id="cb35-207"><a href="#cb35-207"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb35-208"><a href="#cb35-208"></a><span class="fu">data</span>(<span class="st">"billboard"</span>)</span>
-<span id="cb35-209"><a href="#cb35-209"></a></span>
-<span id="cb35-210"><a href="#cb35-210"></a><span class="co"># Check it out</span></span>
-<span id="cb35-211"><a href="#cb35-211"></a><span class="fu">head</span>(billboard)</span>
-<span id="cb35-212"><a href="#cb35-212"></a><span class="in">```</span></span>
-<span id="cb35-213"><a href="#cb35-213"></a></span>
-<span id="cb35-214"><a href="#cb35-214"></a>In using this data, you'll need to determine if and when the data needs to be reshaped for the task at hand.</span>
-<span id="cb35-215"><a href="#cb35-215"></a></span>
-<span id="cb35-216"><a href="#cb35-216"></a>Construct and summarize a plot of how a song's Billboard ranking its 2nd week on the chart (y-axis) is related to its ranking the 1st week on the charts (x-axis).</span>
-<span id="cb35-217"><a href="#cb35-217"></a>Add a reference line <span class="in">`geom_abline(intercept = 0, slope = 1)`</span>.</span>
-<span id="cb35-218"><a href="#cb35-218"></a>Since a ranking of 1 is the top of the chart, songs *above* this line *dropped* in the rankings from the 1st to 2nd week, and songs *below* it *improved*.</span>
-<span id="cb35-219"><a href="#cb35-219"></a></span>
-<span id="cb35-222"><a href="#cb35-222"></a><span class="in">```{r}</span></span>
-<span id="cb35-223"><a href="#cb35-223"></a><span class="fu">ggplot</span>(billboard, <span class="fu">aes</span>(wk1, wk2))<span class="sc">+</span></span>
-<span id="cb35-224"><a href="#cb35-224"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span> </span>
-<span id="cb35-225"><a href="#cb35-225"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>)</span>
-<span id="cb35-226"><a href="#cb35-226"></a><span class="in">```</span></span>
-<span id="cb35-227"><a href="#cb35-227"></a></span>
-<span id="cb35-228"><a href="#cb35-228"></a><span class="fu">### ✏️ Find Dropping Songs</span></span>
-<span id="cb35-229"><a href="#cb35-229"></a></span>
-<span id="cb35-230"><a href="#cb35-230"></a>Use your wrangling tools to identify *which* songs are those above the line in ✏️ Plot Week 2 vs Week 1, i.e. with rankings that got worse (a bigger number) from week 1 to week 2.</span>
-<span id="cb35-231"><a href="#cb35-231"></a></span>
-<span id="cb35-234"><a href="#cb35-234"></a><span class="in">```{r}</span></span>
-<span id="cb35-235"><a href="#cb35-235"></a>billboard <span class="sc">|&gt;</span> </span>
-<span id="cb35-236"><a href="#cb35-236"></a>  <span class="fu">mutate</span>(<span class="at">worse =</span> wk2<span class="sc">&lt;</span>wk1) <span class="sc">|&gt;</span> </span>
-<span id="cb35-237"><a href="#cb35-237"></a>  <span class="fu">select</span>(artist, track, worse)</span>
-<span id="cb35-238"><a href="#cb35-238"></a><span class="in">```</span></span>
-<span id="cb35-239"><a href="#cb35-239"></a></span>
-<span id="cb35-240"><a href="#cb35-240"></a><span class="fu">### ✏️ Build `nov_1999`</span></span>
-<span id="cb35-241"><a href="#cb35-241"></a></span>
-<span id="cb35-242"><a href="#cb35-242"></a>Define a new dataset, <span class="in">`nov_1999`</span>, which:</span>
-<span id="cb35-243"><a href="#cb35-243"></a></span>
-<span id="cb35-244"><a href="#cb35-244"></a><span class="ss">-   </span>only includes data on songs that entered the Billboard charts on November 6, 1999</span>
-<span id="cb35-245"><a href="#cb35-245"></a><span class="ss">-   </span>keeps all variables *except* <span class="in">`track`</span> and <span class="in">`date.entered`</span>. HINT: How can you avoid writing out all the variable names you want to keep?</span>
-<span id="cb35-246"><a href="#cb35-246"></a></span>
-<span id="cb35-249"><a href="#cb35-249"></a><span class="in">```{r}</span></span>
-<span id="cb35-250"><a href="#cb35-250"></a><span class="co"># Define nov_1999</span></span>
-<span id="cb35-251"><a href="#cb35-251"></a>nov_1999 <span class="ot">&lt;-</span> billboard <span class="sc">|&gt;</span> </span>
-<span id="cb35-252"><a href="#cb35-252"></a>  <span class="fu">filter</span>(date.entered <span class="sc">==</span> <span class="st">"1999-11-06"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb35-253"><a href="#cb35-253"></a>  <span class="fu">select</span>(<span class="sc">-</span>track, <span class="sc">-</span>date.entered)</span>
-<span id="cb35-254"><a href="#cb35-254"></a></span>
-<span id="cb35-255"><a href="#cb35-255"></a><span class="co"># Confirm that nov_1999 has 2 rows (songs) and 77 columns</span></span>
-<span id="cb35-256"><a href="#cb35-256"></a><span class="fu">head</span>(nov_1999)</span>
-<span id="cb35-257"><a href="#cb35-257"></a><span class="fu">dim</span>(nov_1999)</span>
-<span id="cb35-258"><a href="#cb35-258"></a></span>
-<span id="cb35-259"><a href="#cb35-259"></a><span class="in">```</span></span>
-<span id="cb35-260"><a href="#cb35-260"></a></span>
-<span id="cb35-261"><a href="#cb35-261"></a><span class="fu">### ✏️ Plot Rankings Over Time</span></span>
-<span id="cb35-262"><a href="#cb35-262"></a></span>
-<span id="cb35-263"><a href="#cb35-263"></a>Create and discuss a visualization of the rankings (y-axis) over time (x-axis) for the 2 songs in <span class="in">`nov_1999`</span>.</span>
-<span id="cb35-264"><a href="#cb35-264"></a>There are hints below (if you scroll), but you're encouraged to play around and use as few hints as possible.</span>
-<span id="cb35-265"><a href="#cb35-265"></a></span>
-<span id="cb35-268"><a href="#cb35-268"></a><span class="in">```{r}</span></span>
-<span id="cb35-269"><a href="#cb35-269"></a>nov_1999 <span class="sc">|&gt;</span> </span>
-<span id="cb35-270"><a href="#cb35-270"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>artist, </span>
-<span id="cb35-271"><a href="#cb35-271"></a>               <span class="at">names_to =</span> <span class="st">"week"</span>, </span>
-<span id="cb35-272"><a href="#cb35-272"></a>               <span class="at">names_prefix =</span> <span class="st">"wk"</span>,</span>
-<span id="cb35-273"><a href="#cb35-273"></a>               <span class="at">values_to =</span> <span class="st">"rank"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb35-274"><a href="#cb35-274"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">as.numeric</span>(week)) <span class="sc">|&gt;</span> </span>
-<span id="cb35-275"><a href="#cb35-275"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">color =</span> artist)) <span class="sc">+</span></span>
-<span id="cb35-276"><a href="#cb35-276"></a>  <span class="fu">geom_line</span>()</span>
-<span id="cb35-277"><a href="#cb35-277"></a><span class="in">```</span></span>
-<span id="cb35-278"><a href="#cb35-278"></a></span>
-<span id="cb35-279"><a href="#cb35-279"></a>Hints:</span>
-<span id="cb35-280"><a href="#cb35-280"></a></span>
-<span id="cb35-281"><a href="#cb35-281"></a><span class="ss">-   </span>Should you first pivot wider or longer?</span>
-<span id="cb35-282"><a href="#cb35-282"></a><span class="ss">-   </span>Once you pivot, the week number is turned into a character variable. How can you change it to a number?</span>
-<span id="cb35-283"><a href="#cb35-283"></a></span>
-<span id="cb35-284"><a href="#cb35-284"></a><span class="fu">## Daily Show</span></span>
-<span id="cb35-285"><a href="#cb35-285"></a></span>
-<span id="cb35-286"><a href="#cb35-286"></a><span class="fu">### ✏️ Find Top 15 Guests</span></span>
-<span id="cb35-287"><a href="#cb35-287"></a></span>
-<span id="cb35-288"><a href="#cb35-288"></a>The data associated with <span class="co">[</span><span class="ot">this article</span><span class="co">](https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/)</span> is available in the <span class="in">`fivethirtyeight`</span> package, and is loaded into <span class="in">`daily`</span> below.</span>
-<span id="cb35-289"><a href="#cb35-289"></a>It includes a list of every guest to ever appear on Jon Stewart's The Daily Show, a "late-night talk and satirical news" program (per Wikipedia).</span>
-<span id="cb35-290"><a href="#cb35-290"></a>Check out the dataset and note that when multiple people appeared together, each person receives their own line:</span>
-<span id="cb35-291"><a href="#cb35-291"></a></span>
-<span id="cb35-294"><a href="#cb35-294"></a><span class="in">```{r}</span></span>
-<span id="cb35-295"><a href="#cb35-295"></a><span class="fu">library</span>(fivethirtyeight)</span>
-<span id="cb35-296"><a href="#cb35-296"></a><span class="fu">data</span>(<span class="st">"daily_show_guests"</span>)</span>
-<span id="cb35-297"><a href="#cb35-297"></a>daily <span class="ot">&lt;-</span> daily_show_guests</span>
-<span id="cb35-298"><a href="#cb35-298"></a><span class="in">```</span></span>
-<span id="cb35-299"><a href="#cb35-299"></a></span>
-<span id="cb35-300"><a href="#cb35-300"></a>In analyzing this data, you'll need to determine if and when the data needs to be reshaped.</span>
-<span id="cb35-301"><a href="#cb35-301"></a></span>
-<span id="cb35-302"><a href="#cb35-302"></a>Identify the 15 guests that appeared the most.</span>
-<span id="cb35-303"><a href="#cb35-303"></a>(This isn't a very diverse guest list!)</span>
-<span id="cb35-304"><a href="#cb35-304"></a></span>
-<span id="cb35-307"><a href="#cb35-307"></a><span class="in">```{r}</span></span>
-<span id="cb35-308"><a href="#cb35-308"></a>daily <span class="sc">|&gt;</span> </span>
-<span id="cb35-309"><a href="#cb35-309"></a>  <span class="fu">count</span>(raw_guest_list) <span class="sc">|&gt;</span> </span>
-<span id="cb35-310"><a href="#cb35-310"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span> </span>
-<span id="cb35-311"><a href="#cb35-311"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span>
-<span id="cb35-312"><a href="#cb35-312"></a><span class="in">```</span></span>
-<span id="cb35-313"><a href="#cb35-313"></a></span>
-<span id="cb35-314"><a href="#cb35-314"></a><span class="fu">### ✏️ Build Appearances Table</span></span>
-<span id="cb35-315"><a href="#cb35-315"></a></span>
-<span id="cb35-316"><a href="#cb35-316"></a>CHALLENGE: Create the following data set containing 19 columns:</span>
-<span id="cb35-317"><a href="#cb35-317"></a></span>
-<span id="cb35-318"><a href="#cb35-318"></a><span class="ss">-   </span>The first column should have the 15 guests with the highest number of total appearances on the show, listed in descending order of number of appearances.</span>
-<span id="cb35-319"><a href="#cb35-319"></a><span class="ss">-   </span>17 columns should show the number of appearances of the corresponding guest in each year from 1999 to 2015 (one per column).</span>
-<span id="cb35-320"><a href="#cb35-320"></a><span class="ss">-   </span>Another column should show the total number of appearances for the corresponding guest over the entire duration of the show.</span>
-<span id="cb35-321"><a href="#cb35-321"></a></span>
-<span id="cb35-322"><a href="#cb35-322"></a>There are hints below (if you scroll), but you're encouraged to play around and use as few hints as possible.</span>
-<span id="cb35-323"><a href="#cb35-323"></a></span>
-<span id="cb35-326"><a href="#cb35-326"></a><span class="in">```{r}</span></span>
-<span id="cb35-327"><a href="#cb35-327"></a>daily <span class="sc">|&gt;</span> </span>
-<span id="cb35-328"><a href="#cb35-328"></a>  <span class="fu">count</span>(year, raw_guest_list) <span class="sc">|&gt;</span></span>
-<span id="cb35-329"><a href="#cb35-329"></a>  <span class="fu">group_by</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
-<span id="cb35-330"><a href="#cb35-330"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb35-331"><a href="#cb35-331"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year,</span>
-<span id="cb35-332"><a href="#cb35-332"></a>              <span class="at">values_from =</span> n,</span>
-<span id="cb35-333"><a href="#cb35-333"></a>              <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb35-334"><a href="#cb35-334"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
-<span id="cb35-335"><a href="#cb35-335"></a>  <span class="fu">head</span>()</span>
-<span id="cb35-336"><a href="#cb35-336"></a><span class="in">```</span></span>
-<span id="cb35-337"><a href="#cb35-337"></a></span>
-<span id="cb35-338"><a href="#cb35-338"></a>HINTS: There are lots of ways to do this.</span>
-<span id="cb35-339"><a href="#cb35-339"></a>You don't necessarily need all of these hints.</span>
-<span id="cb35-340"><a href="#cb35-340"></a></span>
-<span id="cb35-341"><a href="#cb35-341"></a><span class="ss">-   </span>First obtain the number of times a guest appears each year.</span>
-<span id="cb35-342"><a href="#cb35-342"></a><span class="ss">-   </span>Add a new column which includes the total number of times a guest appears across all years.</span>
-<span id="cb35-343"><a href="#cb35-343"></a><span class="ss">-   </span>Pivot (longer or wider?). When you do, use <span class="in">`values_fill = 0`</span> to replace NA values with 0.</span>
-<span id="cb35-344"><a href="#cb35-344"></a><span class="ss">-   </span>Arrange, then keep the top 15.</span>
-<span id="cb35-345"><a href="#cb35-345"></a></span>
-<span id="cb35-346"><a href="#cb35-346"></a><span class="fu">### ✏️ Recreate Article Figure</span></span>
-<span id="cb35-347"><a href="#cb35-347"></a></span>
-<span id="cb35-348"><a href="#cb35-348"></a>Let's recreate the first figure from <span class="co">[</span><span class="ot">the article</span><span class="co">](https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/)</span>.</span>
-<span id="cb35-349"><a href="#cb35-349"></a>This groups all guests into 3 broader occupational categories.</span>
-<span id="cb35-350"><a href="#cb35-350"></a>However, our current data has 18 categories:</span>
-<span id="cb35-351"><a href="#cb35-351"></a></span>
-<span id="cb35-354"><a href="#cb35-354"></a><span class="in">```{r}</span></span>
-<span id="cb35-355"><a href="#cb35-355"></a>daily <span class="sc">|&gt;</span></span>
-<span id="cb35-356"><a href="#cb35-356"></a>  <span class="fu">count</span>(group)</span>
-<span id="cb35-357"><a href="#cb35-357"></a><span class="in">```</span></span>
-<span id="cb35-358"><a href="#cb35-358"></a></span>
-<span id="cb35-359"><a href="#cb35-359"></a>Let's define a new dataset that includes a new variable, <span class="in">`broad_group`</span>, that buckets these 18 categories into the 3 bigger ones used in the article.</span>
-<span id="cb35-360"><a href="#cb35-360"></a>And get rid of any rows missing information on <span class="in">`broad_group`</span>.</span>
-<span id="cb35-361"><a href="#cb35-361"></a>You'll learn the code soon!</span>
-<span id="cb35-362"><a href="#cb35-362"></a>For now, just run this chunk:</span>
-<span id="cb35-363"><a href="#cb35-363"></a></span>
-<span id="cb35-366"><a href="#cb35-366"></a><span class="in">```{r}</span></span>
-<span id="cb35-367"><a href="#cb35-367"></a>plot_data <span class="ot">&lt;-</span> daily <span class="sc">|&gt;</span></span>
-<span id="cb35-368"><a href="#cb35-368"></a>  <span class="fu">mutate</span>(<span class="at">broad_group =</span> <span class="fu">case_when</span>(</span>
-<span id="cb35-369"><a href="#cb35-369"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Acting"</span>, <span class="st">"Athletics"</span>, <span class="st">"Comedy"</span>, <span class="st">"Musician"</span>) <span class="sc">~</span> <span class="st">"Acting, Comedy &amp; Music"</span>,</span>
-<span id="cb35-370"><a href="#cb35-370"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"media"</span>, <span class="st">"Science"</span>, <span class="st">"Academic"</span>, <span class="st">"Consultant"</span>, <span class="st">"Clergy"</span>) <span class="sc">~</span> <span class="st">"Media"</span>,</span>
-<span id="cb35-371"><a href="#cb35-371"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Politician"</span>, <span class="st">"Political Aide"</span>, <span class="st">"Government"</span>, <span class="st">"Military"</span>, <span class="st">"Business"</span>, <span class="st">"Advocacy"</span>) <span class="sc">~</span> <span class="st">"Government and Politics"</span>,</span>
-<span id="cb35-372"><a href="#cb35-372"></a>    <span class="at">.default =</span> <span class="cn">NA</span></span>
-<span id="cb35-373"><a href="#cb35-373"></a>  )) <span class="sc">|&gt;</span></span>
-<span id="cb35-374"><a href="#cb35-374"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(broad_group))</span>
-<span id="cb35-375"><a href="#cb35-375"></a><span class="in">```</span></span>
-<span id="cb35-376"><a href="#cb35-376"></a></span>
-<span id="cb35-377"><a href="#cb35-377"></a>Now, using the <span class="in">`broad_group`</span> variable in <span class="in">`plot_data`</span>, recreate the graphic from the article, with three different lines showing the fraction of guests in each group over time.</span>
-<span id="cb35-378"><a href="#cb35-378"></a>Note: You'll have to wrangle the data first.</span>
-<span id="cb35-379"><a href="#cb35-379"></a></span>
-<span id="cb35-382"><a href="#cb35-382"></a><span class="in">```{r}</span></span>
-<span id="cb35-383"><a href="#cb35-383"></a>plot_data <span class="sc">|&gt;</span></span>
-<span id="cb35-384"><a href="#cb35-384"></a>  <span class="fu">group_by</span>(year, broad_group) <span class="sc">|&gt;</span></span>
-<span id="cb35-385"><a href="#cb35-385"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb35-386"><a href="#cb35-386"></a>  <span class="fu">mutate</span>(<span class="at">freq =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb35-387"><a href="#cb35-387"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> freq, <span class="at">x =</span> year, <span class="at">color =</span> broad_group)) <span class="sc">+</span></span>
-<span id="cb35-388"><a href="#cb35-388"></a>    <span class="fu">geom_line</span>()  </span>
-<span id="cb35-389"><a href="#cb35-389"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Reshape"</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-label="3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-label="4"></a><span class="co">---</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-label="5"></a></span>
+<span id="cb35-6"><a href="#cb35-6" aria-label="6"></a><span class="fu">## Sleep Study</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-label="7"></a></span>
+<span id="cb35-8"><a href="#cb35-8" aria-label="8"></a><span class="fu">### ✏️ Identify Units</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-label="9"></a></span>
+<span id="cb35-10"><a href="#cb35-10" aria-label="10"></a>Consider data on a sleep study in which subjects received only 3 hours of sleep per night.</span>
+<span id="cb35-11"><a href="#cb35-11" aria-label="11"></a>Each day, their reaction time to a stimulus (in ms) was recorded.<span class="ot">[^10-reshaping-data-1]</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-label="12"></a></span>
+<span id="cb35-13"><a href="#cb35-13" aria-label="13"></a><span class="ot">[^10-reshaping-data-1]: </span>Gregory Belenky, Nancy J. Wesensten, David R. Thorne, Maria L. Thomas, Helen C. Sing, Daniel P. Redmond, Michael B. Russo and Thomas J. Balkin (2003) Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study.</span>
+<span id="cb35-14"><a href="#cb35-14" aria-label="14"></a>    Journal of Sleep Research 12, 1–12.</span>
+<span id="cb35-15"><a href="#cb35-15" aria-label="15"></a></span>
+<span id="cb35-18"><a href="#cb35-18" aria-label="16"></a><span class="in">```{r}</span></span>
+<span id="cb35-19"><a href="#cb35-19" aria-label="17"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb35-20"><a href="#cb35-20" aria-label="18"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/sleep_wide.csv"</span>)</span>
+<span id="cb35-21"><a href="#cb35-21" aria-label="19"></a></span>
+<span id="cb35-22"><a href="#cb35-22" aria-label="20"></a><span class="fu">head</span>(sleep_wide)</span>
+<span id="cb35-23"><a href="#cb35-23" aria-label="21"></a><span class="in">```</span></span>
+<span id="cb35-24"><a href="#cb35-24" aria-label="22"></a></span>
+<span id="cb35-25"><a href="#cb35-25" aria-label="23"></a>What are the units of observation in <span class="in">`sleep_wide`</span>?</span>
+<span id="cb35-26"><a href="#cb35-26" aria-label="24"></a></span>
+<span id="cb35-27"><a href="#cb35-27" aria-label="25"></a><span class="at">&gt; A subject in the study</span></span>
+<span id="cb35-28"><a href="#cb35-28" aria-label="26"></a></span>
+<span id="cb35-29"><a href="#cb35-29" aria-label="27"></a><span class="fu">### ✏️ Sketch Long Data</span></span>
+<span id="cb35-30"><a href="#cb35-30" aria-label="28"></a></span>
+<span id="cb35-31"><a href="#cb35-31" aria-label="29"></a>Suppose I ask you to plot each subject's reaction time (y-axis) vs the number of days of sleep restriction (x-axis).</span>
+<span id="cb35-32"><a href="#cb35-32" aria-label="30"></a>"Sketch" out in words what the first few rows of the data need to look like in order to do this.</span>
+<span id="cb35-33"><a href="#cb35-33" aria-label="31"></a>It might help to think about what you'd need to complete the plotting frame:</span>
+<span id="cb35-34"><a href="#cb35-34" aria-label="32"></a></span>
+<span id="cb35-35"><a href="#cb35-35" aria-label="33"></a><span class="in">`ggplot(sleep_wide, aes(y = time, x = day, color = subject))`</span></span>
+<span id="cb35-36"><a href="#cb35-36" aria-label="34"></a></span>
+<span id="cb35-37"><a href="#cb35-37" aria-label="35"></a><span class="fu">### ✏️ Choose Reshape Tool</span></span>
+<span id="cb35-38"><a href="#cb35-38" aria-label="36"></a></span>
+<span id="cb35-39"><a href="#cb35-39" aria-label="37"></a>How can you obtain the dataset you sketched in ✏️ Sketch Long Data?</span>
+<span id="cb35-40"><a href="#cb35-40" aria-label="38"></a></span>
+<span id="cb35-41"><a href="#cb35-41" aria-label="39"></a><span class="ss">-   </span>just using <span class="in">`sleep_wide`</span></span>
+<span id="cb35-42"><a href="#cb35-42" aria-label="40"></a><span class="ss">-   </span><span class="in">`pivot_longer()`</span> <span class="sc">\&lt;</span>---</span>
+<span id="cb35-43"><a href="#cb35-43" aria-label="41"></a><span class="ss">-   </span><span class="in">`pivot_wider()`</span></span>
+<span id="cb35-44"><a href="#cb35-44" aria-label="42"></a></span>
+<span id="cb35-45"><a href="#cb35-45" aria-label="43"></a><span class="fu">### ✏️ Pivot Longer</span></span>
+<span id="cb35-46"><a href="#cb35-46" aria-label="44"></a></span>
+<span id="cb35-47"><a href="#cb35-47" aria-label="45"></a>To plot reaction time by day for each subject, we need to reshape the data into a **long** format where each row represents a subject/day combination.</span>
+<span id="cb35-48"><a href="#cb35-48" aria-label="46"></a>Specifically, we want a dataset with 3 columns and a first few rows that look something like this:</span>
+<span id="cb35-49"><a href="#cb35-49" aria-label="47"></a></span>
+<span id="cb35-50"><a href="#cb35-50" aria-label="48"></a><span class="pp">|</span> Subject <span class="pp">|</span> day <span class="pp">|</span> reaction_time <span class="pp">|</span></span>
+<span id="cb35-51"><a href="#cb35-51" aria-label="49"></a><span class="pp">|--------:|----:|--------------:|</span></span>
+<span id="cb35-52"><a href="#cb35-52" aria-label="50"></a><span class="pp">|</span>     308 <span class="pp">|</span>   0 <span class="pp">|</span>        249.56 <span class="pp">|</span></span>
+<span id="cb35-53"><a href="#cb35-53" aria-label="51"></a><span class="pp">|</span>     308 <span class="pp">|</span>   1 <span class="pp">|</span>        258.70 <span class="pp">|</span></span>
+<span id="cb35-54"><a href="#cb35-54" aria-label="52"></a><span class="pp">|</span>     308 <span class="pp">|</span>   2 <span class="pp">|</span>        250.80 <span class="pp">|</span></span>
+<span id="cb35-55"><a href="#cb35-55" aria-label="53"></a></span>
+<span id="cb35-56"><a href="#cb35-56" aria-label="54"></a>Use <span class="in">`pivot_longer()`</span> to create the long-format dataset above.</span>
+<span id="cb35-57"><a href="#cb35-57" aria-label="55"></a>Show the first 3 lines (<span class="in">`head(3)`</span>), which should be *similar* to those above.</span>
+<span id="cb35-58"><a href="#cb35-58" aria-label="56"></a>Follow-up: Thinking forward to plotting reaction time vs day for each subject, what would you like to fix / change about this dataset?</span>
+<span id="cb35-59"><a href="#cb35-59" aria-label="57"></a></span>
+<span id="cb35-62"><a href="#cb35-62" aria-label="58"></a><span class="in">```{r}</span></span>
+<span id="cb35-63"><a href="#cb35-63" aria-label="59"></a><span class="co"># For cols, try 2 approaches: using - and starts_with</span></span>
+<span id="cb35-64"><a href="#cb35-64" aria-label="60"></a>sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb35-65"><a href="#cb35-65" aria-label="61"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject, <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
+<span id="cb35-66"><a href="#cb35-66" aria-label="62"></a><span class="in">```</span></span>
+<span id="cb35-67"><a href="#cb35-67" aria-label="63"></a></span>
+<span id="cb35-68"><a href="#cb35-68" aria-label="64"></a><span class="fu">### ✏️ Use `names_prefix`</span></span>
+<span id="cb35-69"><a href="#cb35-69" aria-label="65"></a></span>
+<span id="cb35-70"><a href="#cb35-70" aria-label="66"></a>Run this chunk:</span>
+<span id="cb35-71"><a href="#cb35-71" aria-label="67"></a></span>
+<span id="cb35-74"><a href="#cb35-74" aria-label="68"></a><span class="in">```{r}</span></span>
+<span id="cb35-75"><a href="#cb35-75" aria-label="69"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb35-76"><a href="#cb35-76" aria-label="70"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb35-77"><a href="#cb35-77" aria-label="71"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb35-78"><a href="#cb35-78" aria-label="72"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb35-79"><a href="#cb35-79" aria-label="73"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
+<span id="cb35-80"><a href="#cb35-80" aria-label="74"></a></span>
+<span id="cb35-81"><a href="#cb35-81" aria-label="75"></a><span class="fu">head</span>(sleep_long)</span>
+<span id="cb35-82"><a href="#cb35-82" aria-label="76"></a><span class="in">```</span></span>
+<span id="cb35-83"><a href="#cb35-83" aria-label="77"></a></span>
+<span id="cb35-84"><a href="#cb35-84" aria-label="78"></a>Follow-up:</span>
+<span id="cb35-85"><a href="#cb35-85" aria-label="79"></a></span>
+<span id="cb35-86"><a href="#cb35-86" aria-label="80"></a><span class="ss">-   </span>Besides putting each argument on a different line for readability and storing the results, what changed in the code?</span>
+<span id="cb35-87"><a href="#cb35-87" aria-label="81"></a></span>
+<span id="cb35-88"><a href="#cb35-88" aria-label="82"></a><span class="at">    &gt; name_prefix</span></span>
+<span id="cb35-89"><a href="#cb35-89" aria-label="83"></a></span>
+<span id="cb35-90"><a href="#cb35-90" aria-label="84"></a><span class="ss">-   </span>How did this impact how the values are recorded in the <span class="in">`day`</span> column?</span>
+<span id="cb35-91"><a href="#cb35-91" aria-label="85"></a></span>
+<span id="cb35-92"><a href="#cb35-92" aria-label="86"></a><span class="at">    &gt; took off the "day</span><span class="sc">\_</span><span class="at">" part and just left the number</span></span>
+<span id="cb35-93"><a href="#cb35-93" aria-label="87"></a></span>
+<span id="cb35-94"><a href="#cb35-94" aria-label="88"></a><span class="fu">### ✏️ Plot Reaction Time</span></span>
+<span id="cb35-95"><a href="#cb35-95" aria-label="89"></a></span>
+<span id="cb35-96"><a href="#cb35-96" aria-label="90"></a>Using <span class="in">`sleep_long`</span>, construct a line plot of reaction time vs day for each subject.</span>
+<span id="cb35-97"><a href="#cb35-97" aria-label="91"></a>This will look goofy no matter what you do.</span>
+<span id="cb35-98"><a href="#cb35-98" aria-label="92"></a>Why?</span>
+<span id="cb35-99"><a href="#cb35-99" aria-label="93"></a>HINT: look back at <span class="in">`head(sleep_long)`</span>.</span>
+<span id="cb35-100"><a href="#cb35-100" aria-label="94"></a>What class or type of variables are <span class="in">`Subject`</span> and <span class="in">`day`</span>?</span>
+<span id="cb35-101"><a href="#cb35-101" aria-label="95"></a>What do we *want* them to be?</span>
+<span id="cb35-102"><a href="#cb35-102" aria-label="96"></a></span>
+<span id="cb35-105"><a href="#cb35-105" aria-label="97"></a><span class="in">```{r}</span></span>
+<span id="cb35-106"><a href="#cb35-106" aria-label="98"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
+<span id="cb35-107"><a href="#cb35-107" aria-label="99"></a>  <span class="fu">geom_line</span>()</span>
+<span id="cb35-108"><a href="#cb35-108" aria-label="100"></a><span class="in">```</span></span>
+<span id="cb35-109"><a href="#cb35-109" aria-label="101"></a></span>
+<span id="cb35-110"><a href="#cb35-110" aria-label="102"></a><span class="fu">### ✏️ Plot Subjects Together</span></span>
+<span id="cb35-111"><a href="#cb35-111" aria-label="103"></a></span>
+<span id="cb35-112"><a href="#cb35-112" aria-label="104"></a>Let's finalize <span class="in">`sleep_long`</span> by *mutating* the <span class="in">`Subject`</span> variable to be a <span class="in">`factor`</span> (categorical) and the <span class="in">`day`</span> variable to be <span class="in">`numeric`</span> (quantitative).</span>
+<span id="cb35-113"><a href="#cb35-113" aria-label="105"></a>Take note of the <span class="in">`mutate()`</span> code!</span>
+<span id="cb35-114"><a href="#cb35-114" aria-label="106"></a>You'll use this type of code a lot.</span>
+<span id="cb35-115"><a href="#cb35-115" aria-label="107"></a></span>
+<span id="cb35-118"><a href="#cb35-118" aria-label="108"></a><span class="in">```{r}</span></span>
+<span id="cb35-119"><a href="#cb35-119" aria-label="109"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb35-120"><a href="#cb35-120" aria-label="110"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb35-121"><a href="#cb35-121" aria-label="111"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb35-122"><a href="#cb35-122" aria-label="112"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb35-123"><a href="#cb35-123" aria-label="113"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-124"><a href="#cb35-124" aria-label="114"></a>  <span class="fu">mutate</span>(<span class="at">Subject =</span> <span class="fu">as.factor</span>(Subject), <span class="at">day =</span> <span class="fu">as.numeric</span>(day))</span>
+<span id="cb35-125"><a href="#cb35-125" aria-label="115"></a></span>
+<span id="cb35-126"><a href="#cb35-126" aria-label="116"></a><span class="co"># Check it out</span></span>
+<span id="cb35-127"><a href="#cb35-127" aria-label="117"></a><span class="co"># Same data, different class</span></span>
+<span id="cb35-128"><a href="#cb35-128" aria-label="118"></a><span class="fu">head</span>(sleep_long)</span>
+<span id="cb35-129"><a href="#cb35-129" aria-label="119"></a><span class="in">```</span></span>
+<span id="cb35-130"><a href="#cb35-130" aria-label="120"></a></span>
+<span id="cb35-131"><a href="#cb35-131" aria-label="121"></a>*Now* make a line plot of reaction time by day for each subject.</span>
+<span id="cb35-132"><a href="#cb35-132" aria-label="122"></a>Put these all on the same frame.</span>
+<span id="cb35-133"><a href="#cb35-133" aria-label="123"></a></span>
+<span id="cb35-136"><a href="#cb35-136" aria-label="124"></a><span class="in">```{r}</span></span>
+<span id="cb35-137"><a href="#cb35-137" aria-label="125"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time, <span class="at">color =</span> Subject))<span class="sc">+</span></span>
+<span id="cb35-138"><a href="#cb35-138" aria-label="126"></a>  <span class="fu">geom_line</span>()</span>
+<span id="cb35-139"><a href="#cb35-139" aria-label="127"></a><span class="in">```</span></span>
+<span id="cb35-140"><a href="#cb35-140" aria-label="128"></a></span>
+<span id="cb35-141"><a href="#cb35-141" aria-label="129"></a><span class="fu">### ✏️ Plot Subjects Separately</span></span>
+<span id="cb35-142"><a href="#cb35-142" aria-label="130"></a></span>
+<span id="cb35-143"><a href="#cb35-143" aria-label="131"></a>Make a line plot of reaction time by day for each subject.</span>
+<span id="cb35-144"><a href="#cb35-144" aria-label="132"></a>Put these all on separate frames (one per subject).</span>
+<span id="cb35-145"><a href="#cb35-145" aria-label="133"></a></span>
+<span id="cb35-148"><a href="#cb35-148" aria-label="134"></a><span class="in">```{r}</span></span>
+<span id="cb35-149"><a href="#cb35-149" aria-label="135"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> reaction_time))<span class="sc">+</span></span>
+<span id="cb35-150"><a href="#cb35-150" aria-label="136"></a>  <span class="fu">geom_line</span>()<span class="sc">+</span></span>
+<span id="cb35-151"><a href="#cb35-151" aria-label="137"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Subject)</span>
+<span id="cb35-152"><a href="#cb35-152" aria-label="138"></a><span class="in">```</span></span>
+<span id="cb35-153"><a href="#cb35-153" aria-label="139"></a></span>
+<span id="cb35-154"><a href="#cb35-154" aria-label="140"></a><span class="fu">### ✏️ Summarize Sleep Plots</span></span>
+<span id="cb35-155"><a href="#cb35-155" aria-label="141"></a></span>
+<span id="cb35-156"><a href="#cb35-156" aria-label="142"></a>Summarize what you learned from the plots.</span>
+<span id="cb35-157"><a href="#cb35-157" aria-label="143"></a>For example:</span>
+<span id="cb35-158"><a href="#cb35-158" aria-label="144"></a></span>
+<span id="cb35-159"><a href="#cb35-159" aria-label="145"></a><span class="ss">-   </span>What's the general relationship between reaction time and sleep?</span>
+<span id="cb35-160"><a href="#cb35-160" aria-label="146"></a></span>
+<span id="cb35-161"><a href="#cb35-161" aria-label="147"></a><span class="ss">-   </span>Is this the same for everybody? What differs?</span>
+<span id="cb35-162"><a href="#cb35-162" aria-label="148"></a></span>
+<span id="cb35-163"><a href="#cb35-163" aria-label="149"></a><span class="at">    &gt; In general, for most subjects, as the days go longer without sleep, the reaction time increases.</span></span>
+<span id="cb35-164"><a href="#cb35-164" aria-label="150"></a><span class="at">    &gt; However, for a few subjects such as 332, reaction time decreased.</span></span>
+<span id="cb35-165"><a href="#cb35-165" aria-label="151"></a><span class="at">    &gt; Then there are some subjects that didn't have any variation in their reaction time.</span></span>
+<span id="cb35-166"><a href="#cb35-166" aria-label="152"></a></span>
+<span id="cb35-167"><a href="#cb35-167" aria-label="153"></a><span class="fu">### ✏️ Pivot Wider</span></span>
+<span id="cb35-168"><a href="#cb35-168" aria-label="154"></a></span>
+<span id="cb35-169"><a href="#cb35-169" aria-label="155"></a>Make the data *wide* again, with each day becoming its own column.</span>
+<span id="cb35-170"><a href="#cb35-170" aria-label="156"></a></span>
+<span id="cb35-171"><a href="#cb35-171" aria-label="157"></a>Adjust the code below.</span>
+<span id="cb35-172"><a href="#cb35-172" aria-label="158"></a>What don't you like about the column labels?</span>
+<span id="cb35-173"><a href="#cb35-173" aria-label="159"></a></span>
+<span id="cb35-174"><a href="#cb35-174" aria-label="160"></a><span class="at">&gt; they are just the number without the "day</span><span class="sc">\_</span><span class="at">"</span></span>
+<span id="cb35-175"><a href="#cb35-175" aria-label="161"></a></span>
+<span id="cb35-178"><a href="#cb35-178" aria-label="162"></a><span class="in">```{r}</span></span>
+<span id="cb35-179"><a href="#cb35-179" aria-label="163"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb35-180"><a href="#cb35-180" aria-label="164"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time) <span class="sc">|&gt;</span></span>
+<span id="cb35-181"><a href="#cb35-181" aria-label="165"></a>  <span class="fu">head</span>()</span>
+<span id="cb35-182"><a href="#cb35-182" aria-label="166"></a><span class="in">```</span></span>
+<span id="cb35-183"><a href="#cb35-183" aria-label="167"></a></span>
+<span id="cb35-184"><a href="#cb35-184" aria-label="168"></a><span class="fu">### ✏️ Name Wide Columns</span></span>
+<span id="cb35-185"><a href="#cb35-185" aria-label="169"></a></span>
+<span id="cb35-186"><a href="#cb35-186" aria-label="170"></a>Using your intuition, adjust your code from ✏️ Pivot Wider to name the reaction time columns "day_0", "day_1", etc.</span>
+<span id="cb35-187"><a href="#cb35-187" aria-label="171"></a></span>
+<span id="cb35-190"><a href="#cb35-190" aria-label="172"></a><span class="in">```{r}</span></span>
+<span id="cb35-191"><a href="#cb35-191" aria-label="173"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb35-192"><a href="#cb35-192" aria-label="174"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time, <span class="at">names_prefix =</span> <span class="st">"day_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-193"><a href="#cb35-193" aria-label="175"></a>  <span class="fu">head</span>()</span>
+<span id="cb35-194"><a href="#cb35-194" aria-label="176"></a><span class="in">```</span></span>
+<span id="cb35-195"><a href="#cb35-195" aria-label="177"></a></span>
+<span id="cb35-196"><a href="#cb35-196" aria-label="178"></a><span class="fu">## Billboard Charts</span></span>
+<span id="cb35-197"><a href="#cb35-197" aria-label="179"></a></span>
+<span id="cb35-198"><a href="#cb35-198" aria-label="180"></a><span class="fu">### ✏️ Plot Week 2 vs Week 1</span></span>
+<span id="cb35-199"><a href="#cb35-199" aria-label="181"></a></span>
+<span id="cb35-200"><a href="#cb35-200" aria-label="182"></a>Load data on songs that hit the <span class="in">`billboard`</span> charts around the year 2000.</span>
+<span id="cb35-201"><a href="#cb35-201" aria-label="183"></a>Included for each song is the <span class="in">`artist`</span> name, <span class="in">`track`</span> name, the date it hit the charts (<span class="in">`date.entered`</span>), and <span class="in">`wk`</span>-related variables that indicate rankings in each subsequent week on the charts:</span>
+<span id="cb35-202"><a href="#cb35-202" aria-label="184"></a></span>
+<span id="cb35-205"><a href="#cb35-205" aria-label="185"></a><span class="in">```{r}</span></span>
+<span id="cb35-206"><a href="#cb35-206" aria-label="186"></a><span class="co"># Load data</span></span>
+<span id="cb35-207"><a href="#cb35-207" aria-label="187"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb35-208"><a href="#cb35-208" aria-label="188"></a><span class="fu">data</span>(<span class="st">"billboard"</span>)</span>
+<span id="cb35-209"><a href="#cb35-209" aria-label="189"></a></span>
+<span id="cb35-210"><a href="#cb35-210" aria-label="190"></a><span class="co"># Check it out</span></span>
+<span id="cb35-211"><a href="#cb35-211" aria-label="191"></a><span class="fu">head</span>(billboard)</span>
+<span id="cb35-212"><a href="#cb35-212" aria-label="192"></a><span class="in">```</span></span>
+<span id="cb35-213"><a href="#cb35-213" aria-label="193"></a></span>
+<span id="cb35-214"><a href="#cb35-214" aria-label="194"></a>In using this data, you'll need to determine if and when the data needs to be reshaped for the task at hand.</span>
+<span id="cb35-215"><a href="#cb35-215" aria-label="195"></a></span>
+<span id="cb35-216"><a href="#cb35-216" aria-label="196"></a>Construct and summarize a plot of how a song's Billboard ranking its 2nd week on the chart (y-axis) is related to its ranking the 1st week on the charts (x-axis).</span>
+<span id="cb35-217"><a href="#cb35-217" aria-label="197"></a>Add a reference line <span class="in">`geom_abline(intercept = 0, slope = 1)`</span>.</span>
+<span id="cb35-218"><a href="#cb35-218" aria-label="198"></a>Since a ranking of 1 is the top of the chart, songs *above* this line *dropped* in the rankings from the 1st to 2nd week, and songs *below* it *improved*.</span>
+<span id="cb35-219"><a href="#cb35-219" aria-label="199"></a></span>
+<span id="cb35-222"><a href="#cb35-222" aria-label="200"></a><span class="in">```{r}</span></span>
+<span id="cb35-223"><a href="#cb35-223" aria-label="201"></a><span class="fu">ggplot</span>(billboard, <span class="fu">aes</span>(wk1, wk2))<span class="sc">+</span></span>
+<span id="cb35-224"><a href="#cb35-224" aria-label="202"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span> </span>
+<span id="cb35-225"><a href="#cb35-225" aria-label="203"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>)</span>
+<span id="cb35-226"><a href="#cb35-226" aria-label="204"></a><span class="in">```</span></span>
+<span id="cb35-227"><a href="#cb35-227" aria-label="205"></a></span>
+<span id="cb35-228"><a href="#cb35-228" aria-label="206"></a><span class="fu">### ✏️ Find Dropping Songs</span></span>
+<span id="cb35-229"><a href="#cb35-229" aria-label="207"></a></span>
+<span id="cb35-230"><a href="#cb35-230" aria-label="208"></a>Use your wrangling tools to identify *which* songs are those above the line in ✏️ Plot Week 2 vs Week 1, i.e. with rankings that got worse (a bigger number) from week 1 to week 2.</span>
+<span id="cb35-231"><a href="#cb35-231" aria-label="209"></a></span>
+<span id="cb35-234"><a href="#cb35-234" aria-label="210"></a><span class="in">```{r}</span></span>
+<span id="cb35-235"><a href="#cb35-235" aria-label="211"></a>billboard <span class="sc">|&gt;</span> </span>
+<span id="cb35-236"><a href="#cb35-236" aria-label="212"></a>  <span class="fu">mutate</span>(<span class="at">worse =</span> wk2<span class="sc">&lt;</span>wk1) <span class="sc">|&gt;</span> </span>
+<span id="cb35-237"><a href="#cb35-237" aria-label="213"></a>  <span class="fu">select</span>(artist, track, worse)</span>
+<span id="cb35-238"><a href="#cb35-238" aria-label="214"></a><span class="in">```</span></span>
+<span id="cb35-239"><a href="#cb35-239" aria-label="215"></a></span>
+<span id="cb35-240"><a href="#cb35-240" aria-label="216"></a><span class="fu">### ✏️ Build `nov_1999`</span></span>
+<span id="cb35-241"><a href="#cb35-241" aria-label="217"></a></span>
+<span id="cb35-242"><a href="#cb35-242" aria-label="218"></a>Define a new dataset, <span class="in">`nov_1999`</span>, which:</span>
+<span id="cb35-243"><a href="#cb35-243" aria-label="219"></a></span>
+<span id="cb35-244"><a href="#cb35-244" aria-label="220"></a><span class="ss">-   </span>only includes data on songs that entered the Billboard charts on November 6, 1999</span>
+<span id="cb35-245"><a href="#cb35-245" aria-label="221"></a><span class="ss">-   </span>keeps all variables *except* <span class="in">`track`</span> and <span class="in">`date.entered`</span>. HINT: How can you avoid writing out all the variable names you want to keep?</span>
+<span id="cb35-246"><a href="#cb35-246" aria-label="222"></a></span>
+<span id="cb35-249"><a href="#cb35-249" aria-label="223"></a><span class="in">```{r}</span></span>
+<span id="cb35-250"><a href="#cb35-250" aria-label="224"></a><span class="co"># Define nov_1999</span></span>
+<span id="cb35-251"><a href="#cb35-251" aria-label="225"></a>nov_1999 <span class="ot">&lt;-</span> billboard <span class="sc">|&gt;</span> </span>
+<span id="cb35-252"><a href="#cb35-252" aria-label="226"></a>  <span class="fu">filter</span>(date.entered <span class="sc">==</span> <span class="st">"1999-11-06"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb35-253"><a href="#cb35-253" aria-label="227"></a>  <span class="fu">select</span>(<span class="sc">-</span>track, <span class="sc">-</span>date.entered)</span>
+<span id="cb35-254"><a href="#cb35-254" aria-label="228"></a></span>
+<span id="cb35-255"><a href="#cb35-255" aria-label="229"></a><span class="co"># Confirm that nov_1999 has 2 rows (songs) and 77 columns</span></span>
+<span id="cb35-256"><a href="#cb35-256" aria-label="230"></a><span class="fu">head</span>(nov_1999)</span>
+<span id="cb35-257"><a href="#cb35-257" aria-label="231"></a><span class="fu">dim</span>(nov_1999)</span>
+<span id="cb35-258"><a href="#cb35-258" aria-label="232"></a></span>
+<span id="cb35-259"><a href="#cb35-259" aria-label="233"></a><span class="in">```</span></span>
+<span id="cb35-260"><a href="#cb35-260" aria-label="234"></a></span>
+<span id="cb35-261"><a href="#cb35-261" aria-label="235"></a><span class="fu">### ✏️ Plot Rankings Over Time</span></span>
+<span id="cb35-262"><a href="#cb35-262" aria-label="236"></a></span>
+<span id="cb35-263"><a href="#cb35-263" aria-label="237"></a>Create and discuss a visualization of the rankings (y-axis) over time (x-axis) for the 2 songs in <span class="in">`nov_1999`</span>.</span>
+<span id="cb35-264"><a href="#cb35-264" aria-label="238"></a>There are hints below (if you scroll), but you're encouraged to play around and use as few hints as possible.</span>
+<span id="cb35-265"><a href="#cb35-265" aria-label="239"></a></span>
+<span id="cb35-268"><a href="#cb35-268" aria-label="240"></a><span class="in">```{r}</span></span>
+<span id="cb35-269"><a href="#cb35-269" aria-label="241"></a>nov_1999 <span class="sc">|&gt;</span> </span>
+<span id="cb35-270"><a href="#cb35-270" aria-label="242"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>artist, </span>
+<span id="cb35-271"><a href="#cb35-271" aria-label="243"></a>               <span class="at">names_to =</span> <span class="st">"week"</span>, </span>
+<span id="cb35-272"><a href="#cb35-272" aria-label="244"></a>               <span class="at">names_prefix =</span> <span class="st">"wk"</span>,</span>
+<span id="cb35-273"><a href="#cb35-273" aria-label="245"></a>               <span class="at">values_to =</span> <span class="st">"rank"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb35-274"><a href="#cb35-274" aria-label="246"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">as.numeric</span>(week)) <span class="sc">|&gt;</span> </span>
+<span id="cb35-275"><a href="#cb35-275" aria-label="247"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">color =</span> artist)) <span class="sc">+</span></span>
+<span id="cb35-276"><a href="#cb35-276" aria-label="248"></a>  <span class="fu">geom_line</span>()</span>
+<span id="cb35-277"><a href="#cb35-277" aria-label="249"></a><span class="in">```</span></span>
+<span id="cb35-278"><a href="#cb35-278" aria-label="250"></a></span>
+<span id="cb35-279"><a href="#cb35-279" aria-label="251"></a>Hints:</span>
+<span id="cb35-280"><a href="#cb35-280" aria-label="252"></a></span>
+<span id="cb35-281"><a href="#cb35-281" aria-label="253"></a><span class="ss">-   </span>Should you first pivot wider or longer?</span>
+<span id="cb35-282"><a href="#cb35-282" aria-label="254"></a><span class="ss">-   </span>Once you pivot, the week number is turned into a character variable. How can you change it to a number?</span>
+<span id="cb35-283"><a href="#cb35-283" aria-label="255"></a></span>
+<span id="cb35-284"><a href="#cb35-284" aria-label="256"></a><span class="fu">## Daily Show</span></span>
+<span id="cb35-285"><a href="#cb35-285" aria-label="257"></a></span>
+<span id="cb35-286"><a href="#cb35-286" aria-label="258"></a><span class="fu">### ✏️ Find Top 15 Guests</span></span>
+<span id="cb35-287"><a href="#cb35-287" aria-label="259"></a></span>
+<span id="cb35-288"><a href="#cb35-288" aria-label="260"></a>The data associated with <span class="co">[</span><span class="ot">this article</span><span class="co">](https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/)</span> is available in the <span class="in">`fivethirtyeight`</span> package, and is loaded into <span class="in">`daily`</span> below.</span>
+<span id="cb35-289"><a href="#cb35-289" aria-label="261"></a>It includes a list of every guest to ever appear on Jon Stewart's The Daily Show, a "late-night talk and satirical news" program (per Wikipedia).</span>
+<span id="cb35-290"><a href="#cb35-290" aria-label="262"></a>Check out the dataset and note that when multiple people appeared together, each person receives their own line:</span>
+<span id="cb35-291"><a href="#cb35-291" aria-label="263"></a></span>
+<span id="cb35-294"><a href="#cb35-294" aria-label="264"></a><span class="in">```{r}</span></span>
+<span id="cb35-295"><a href="#cb35-295" aria-label="265"></a><span class="fu">library</span>(fivethirtyeight)</span>
+<span id="cb35-296"><a href="#cb35-296" aria-label="266"></a><span class="fu">data</span>(<span class="st">"daily_show_guests"</span>)</span>
+<span id="cb35-297"><a href="#cb35-297" aria-label="267"></a>daily <span class="ot">&lt;-</span> daily_show_guests</span>
+<span id="cb35-298"><a href="#cb35-298" aria-label="268"></a><span class="in">```</span></span>
+<span id="cb35-299"><a href="#cb35-299" aria-label="269"></a></span>
+<span id="cb35-300"><a href="#cb35-300" aria-label="270"></a>In analyzing this data, you'll need to determine if and when the data needs to be reshaped.</span>
+<span id="cb35-301"><a href="#cb35-301" aria-label="271"></a></span>
+<span id="cb35-302"><a href="#cb35-302" aria-label="272"></a>Identify the 15 guests that appeared the most.</span>
+<span id="cb35-303"><a href="#cb35-303" aria-label="273"></a>(This isn't a very diverse guest list!)</span>
+<span id="cb35-304"><a href="#cb35-304" aria-label="274"></a></span>
+<span id="cb35-307"><a href="#cb35-307" aria-label="275"></a><span class="in">```{r}</span></span>
+<span id="cb35-308"><a href="#cb35-308" aria-label="276"></a>daily <span class="sc">|&gt;</span> </span>
+<span id="cb35-309"><a href="#cb35-309" aria-label="277"></a>  <span class="fu">count</span>(raw_guest_list) <span class="sc">|&gt;</span> </span>
+<span id="cb35-310"><a href="#cb35-310" aria-label="278"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span> </span>
+<span id="cb35-311"><a href="#cb35-311" aria-label="279"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span>
+<span id="cb35-312"><a href="#cb35-312" aria-label="280"></a><span class="in">```</span></span>
+<span id="cb35-313"><a href="#cb35-313" aria-label="281"></a></span>
+<span id="cb35-314"><a href="#cb35-314" aria-label="282"></a><span class="fu">### ✏️ Build Appearances Table</span></span>
+<span id="cb35-315"><a href="#cb35-315" aria-label="283"></a></span>
+<span id="cb35-316"><a href="#cb35-316" aria-label="284"></a>CHALLENGE: Create the following data set containing 19 columns:</span>
+<span id="cb35-317"><a href="#cb35-317" aria-label="285"></a></span>
+<span id="cb35-318"><a href="#cb35-318" aria-label="286"></a><span class="ss">-   </span>The first column should have the 15 guests with the highest number of total appearances on the show, listed in descending order of number of appearances.</span>
+<span id="cb35-319"><a href="#cb35-319" aria-label="287"></a><span class="ss">-   </span>17 columns should show the number of appearances of the corresponding guest in each year from 1999 to 2015 (one per column).</span>
+<span id="cb35-320"><a href="#cb35-320" aria-label="288"></a><span class="ss">-   </span>Another column should show the total number of appearances for the corresponding guest over the entire duration of the show.</span>
+<span id="cb35-321"><a href="#cb35-321" aria-label="289"></a></span>
+<span id="cb35-322"><a href="#cb35-322" aria-label="290"></a>There are hints below (if you scroll), but you're encouraged to play around and use as few hints as possible.</span>
+<span id="cb35-323"><a href="#cb35-323" aria-label="291"></a></span>
+<span id="cb35-326"><a href="#cb35-326" aria-label="292"></a><span class="in">```{r}</span></span>
+<span id="cb35-327"><a href="#cb35-327" aria-label="293"></a>daily <span class="sc">|&gt;</span> </span>
+<span id="cb35-328"><a href="#cb35-328" aria-label="294"></a>  <span class="fu">count</span>(year, raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb35-329"><a href="#cb35-329" aria-label="295"></a>  <span class="fu">group_by</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb35-330"><a href="#cb35-330" aria-label="296"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb35-331"><a href="#cb35-331" aria-label="297"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year,</span>
+<span id="cb35-332"><a href="#cb35-332" aria-label="298"></a>              <span class="at">values_from =</span> n,</span>
+<span id="cb35-333"><a href="#cb35-333" aria-label="299"></a>              <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb35-334"><a href="#cb35-334" aria-label="300"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
+<span id="cb35-335"><a href="#cb35-335" aria-label="301"></a>  <span class="fu">head</span>()</span>
+<span id="cb35-336"><a href="#cb35-336" aria-label="302"></a><span class="in">```</span></span>
+<span id="cb35-337"><a href="#cb35-337" aria-label="303"></a></span>
+<span id="cb35-338"><a href="#cb35-338" aria-label="304"></a>HINTS: There are lots of ways to do this.</span>
+<span id="cb35-339"><a href="#cb35-339" aria-label="305"></a>You don't necessarily need all of these hints.</span>
+<span id="cb35-340"><a href="#cb35-340" aria-label="306"></a></span>
+<span id="cb35-341"><a href="#cb35-341" aria-label="307"></a><span class="ss">-   </span>First obtain the number of times a guest appears each year.</span>
+<span id="cb35-342"><a href="#cb35-342" aria-label="308"></a><span class="ss">-   </span>Add a new column which includes the total number of times a guest appears across all years.</span>
+<span id="cb35-343"><a href="#cb35-343" aria-label="309"></a><span class="ss">-   </span>Pivot (longer or wider?). When you do, use <span class="in">`values_fill = 0`</span> to replace NA values with 0.</span>
+<span id="cb35-344"><a href="#cb35-344" aria-label="310"></a><span class="ss">-   </span>Arrange, then keep the top 15.</span>
+<span id="cb35-345"><a href="#cb35-345" aria-label="311"></a></span>
+<span id="cb35-346"><a href="#cb35-346" aria-label="312"></a><span class="fu">### ✏️ Recreate Article Figure</span></span>
+<span id="cb35-347"><a href="#cb35-347" aria-label="313"></a></span>
+<span id="cb35-348"><a href="#cb35-348" aria-label="314"></a>Let's recreate the first figure from <span class="co">[</span><span class="ot">the article</span><span class="co">](https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/)</span>.</span>
+<span id="cb35-349"><a href="#cb35-349" aria-label="315"></a>This groups all guests into 3 broader occupational categories.</span>
+<span id="cb35-350"><a href="#cb35-350" aria-label="316"></a>However, our current data has 18 categories:</span>
+<span id="cb35-351"><a href="#cb35-351" aria-label="317"></a></span>
+<span id="cb35-354"><a href="#cb35-354" aria-label="318"></a><span class="in">```{r}</span></span>
+<span id="cb35-355"><a href="#cb35-355" aria-label="319"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb35-356"><a href="#cb35-356" aria-label="320"></a>  <span class="fu">count</span>(group)</span>
+<span id="cb35-357"><a href="#cb35-357" aria-label="321"></a><span class="in">```</span></span>
+<span id="cb35-358"><a href="#cb35-358" aria-label="322"></a></span>
+<span id="cb35-359"><a href="#cb35-359" aria-label="323"></a>Let's define a new dataset that includes a new variable, <span class="in">`broad_group`</span>, that buckets these 18 categories into the 3 bigger ones used in the article.</span>
+<span id="cb35-360"><a href="#cb35-360" aria-label="324"></a>And get rid of any rows missing information on <span class="in">`broad_group`</span>.</span>
+<span id="cb35-361"><a href="#cb35-361" aria-label="325"></a>You'll learn the code soon!</span>
+<span id="cb35-362"><a href="#cb35-362" aria-label="326"></a>For now, just run this chunk:</span>
+<span id="cb35-363"><a href="#cb35-363" aria-label="327"></a></span>
+<span id="cb35-366"><a href="#cb35-366" aria-label="328"></a><span class="in">```{r}</span></span>
+<span id="cb35-367"><a href="#cb35-367" aria-label="329"></a>plot_data <span class="ot">&lt;-</span> daily <span class="sc">|&gt;</span></span>
+<span id="cb35-368"><a href="#cb35-368" aria-label="330"></a>  <span class="fu">mutate</span>(<span class="at">broad_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb35-369"><a href="#cb35-369" aria-label="331"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Acting"</span>, <span class="st">"Athletics"</span>, <span class="st">"Comedy"</span>, <span class="st">"Musician"</span>) <span class="sc">~</span> <span class="st">"Acting, Comedy &amp; Music"</span>,</span>
+<span id="cb35-370"><a href="#cb35-370" aria-label="332"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"media"</span>, <span class="st">"Science"</span>, <span class="st">"Academic"</span>, <span class="st">"Consultant"</span>, <span class="st">"Clergy"</span>) <span class="sc">~</span> <span class="st">"Media"</span>,</span>
+<span id="cb35-371"><a href="#cb35-371" aria-label="333"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Politician"</span>, <span class="st">"Political Aide"</span>, <span class="st">"Government"</span>, <span class="st">"Military"</span>, <span class="st">"Business"</span>, <span class="st">"Advocacy"</span>) <span class="sc">~</span> <span class="st">"Government and Politics"</span>,</span>
+<span id="cb35-372"><a href="#cb35-372" aria-label="334"></a>    <span class="at">.default =</span> <span class="cn">NA</span></span>
+<span id="cb35-373"><a href="#cb35-373" aria-label="335"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb35-374"><a href="#cb35-374" aria-label="336"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(broad_group))</span>
+<span id="cb35-375"><a href="#cb35-375" aria-label="337"></a><span class="in">```</span></span>
+<span id="cb35-376"><a href="#cb35-376" aria-label="338"></a></span>
+<span id="cb35-377"><a href="#cb35-377" aria-label="339"></a>Now, using the <span class="in">`broad_group`</span> variable in <span class="in">`plot_data`</span>, recreate the graphic from the article, with three different lines showing the fraction of guests in each group over time.</span>
+<span id="cb35-378"><a href="#cb35-378" aria-label="340"></a>Note: You'll have to wrangle the data first.</span>
+<span id="cb35-379"><a href="#cb35-379" aria-label="341"></a></span>
+<span id="cb35-382"><a href="#cb35-382" aria-label="342"></a><span class="in">```{r}</span></span>
+<span id="cb35-383"><a href="#cb35-383" aria-label="343"></a>plot_data <span class="sc">|&gt;</span></span>
+<span id="cb35-384"><a href="#cb35-384" aria-label="344"></a>  <span class="fu">group_by</span>(year, broad_group) <span class="sc">|&gt;</span></span>
+<span id="cb35-385"><a href="#cb35-385" aria-label="345"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb35-386"><a href="#cb35-386" aria-label="346"></a>  <span class="fu">mutate</span>(<span class="at">freq =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb35-387"><a href="#cb35-387" aria-label="347"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> freq, <span class="at">x =</span> year, <span class="at">color =</span> broad_group)) <span class="sc">+</span></span>
+<span id="cb35-388"><a href="#cb35-388" aria-label="348"></a>    <span class="fu">geom_line</span>()  </span>
+<span id="cb35-389"><a href="#cb35-389" aria-label="349"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

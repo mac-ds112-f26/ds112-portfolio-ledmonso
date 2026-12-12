@@ -2,14 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Join – COMP/STAT212 Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -548,27 +553,27 @@ cookieconsent.run({
 <section id="spot-key-mismatch" class="level3"><h3 class="anchored" data-anchor-id="spot-key-mismatch">✏️ Spot Key Mismatch</h3>
 <p>Define two new datasets, with different students and courses:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2"></a>students_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb1-3"><a href="#cb1-3"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>),</span>
-<span id="cb1-4"><a href="#cb1-4"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5"></a>)</span>
-<span id="cb1-6"><a href="#cb1-6"></a></span>
-<span id="cb1-7"><a href="#cb1-7"></a><span class="co"># Check it out</span></span>
-<span id="cb1-8"><a href="#cb1-8"></a>students_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>students_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="co"># Check it out</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>students_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  student    class
 1       D COMP 101
 2       E BIOL 101
 3       F POLI 101</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a>enrollments_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb3-2"><a href="#cb3-2"></a>  <span class="at">course =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"COMP 101"</span>),</span>
-<span id="cb3-3"><a href="#cb3-3"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">19</span>)</span>
-<span id="cb3-4"><a href="#cb3-4"></a>)</span>
-<span id="cb3-5"><a href="#cb3-5"></a></span>
-<span id="cb3-6"><a href="#cb3-6"></a><span class="co"># Check it out</span></span>
-<span id="cb3-7"><a href="#cb3-7"></a>enrollments_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>enrollments_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  <span class="at">course =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"COMP 101"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">19</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="co"># Check it out</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>enrollments_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>    course enrollment
 1  ART 101         18
@@ -578,37 +583,37 @@ cookieconsent.run({
 </div>
 <p>To connect the course enrollments to the students’ courses, try to do a <code>left_join()</code>. You get an error! Identify the problem by reviewing the error message and the datasets we’re trying to join.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a><span class="co"># students_2 |&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="co">#   left_join(enrollments_2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># students_2 |&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="co">#   left_join(enrollments_2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="specify-join-keys" class="level3"><h3 class="anchored" data-anchor-id="specify-join-keys">✏️ Specify Join Keys</h3>
 <p>The problem is that course name, the <strong>key</strong> or variable that links these two datasets, is labeled differently: <code>class</code> in the <code>students_2</code> data and <code>course</code> in the <code>enrollments_2</code> data. Thus we have to specify these keys in our code:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a><span class="co"># students_2 |&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2"></a><span class="co">#   left_join(enrollments_2, join_by(class == course))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># students_2 |&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">#   left_join(enrollments_2, join_by(class == course))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="co"># The order of the keys is important:</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a><span class="co"># join_by("left data key" == "right data key")</span></span>
-<span id="cb7-3"><a href="#cb7-3"></a><span class="co"># The order is mixed up here, thus we get an error:</span></span>
-<span id="cb7-4"><a href="#cb7-4"></a><span class="co"># students_2 |&gt;</span></span>
-<span id="cb7-5"><a href="#cb7-5"></a><span class="co">#   left_join(enrollments_2, join_by(course == class))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co"># The order of the keys is important:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="co"># join_by("left data key" == "right data key")</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="co"># The order is mixed up here, thus we get an error:</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="co"># students_2 |&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="co">#   left_join(enrollments_2, join_by(course == class))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="spot-shared-columns" class="level3"><h3 class="anchored" data-anchor-id="spot-shared-columns">✏️ Spot Shared Columns</h3>
 <p>Define another set of fake data which adds grade information:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a><span class="co"># Add student grades in each course</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a>students_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb8-3"><a href="#cb8-3"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"Y"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>, <span class="st">"Z"</span>),</span>
-<span id="cb8-4"><a href="#cb8-4"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>, <span class="st">"COMP 101"</span>),</span>
-<span id="cb8-5"><a href="#cb8-5"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"S"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>)</span>
-<span id="cb8-6"><a href="#cb8-6"></a>)</span>
-<span id="cb8-7"><a href="#cb8-7"></a></span>
-<span id="cb8-8"><a href="#cb8-8"></a><span class="co"># Check it out</span></span>
-<span id="cb8-9"><a href="#cb8-9"></a>students_3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># Add student grades in each course</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>students_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"Y"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>, <span class="st">"Z"</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>, <span class="st">"COMP 101"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"S"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="co"># Check it out</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>students_3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  student    class grade
 1       Y COMP 101     B
@@ -616,15 +621,15 @@ cookieconsent.run({
 3       Z POLI 101     C
 4       Z COMP 101     A</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># Add average grades in each course</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a>enrollments_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb10-3"><a href="#cb10-3"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>,<span class="st">"COMP 101"</span>),</span>
-<span id="cb10-4"><a href="#cb10-4"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>),</span>
-<span id="cb10-5"><a href="#cb10-5"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">18</span>, <span class="dv">19</span>)</span>
-<span id="cb10-6"><a href="#cb10-6"></a>)</span>
-<span id="cb10-7"><a href="#cb10-7"></a></span>
-<span id="cb10-8"><a href="#cb10-8"></a><span class="co"># Check it out</span></span>
-<span id="cb10-9"><a href="#cb10-9"></a>enrollments_3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># Add average grades in each course</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>enrollments_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>,<span class="st">"COMP 101"</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">18</span>, <span class="dv">19</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a><span class="co"># Check it out</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>enrollments_3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>     class grade enrollment
 1  ART 101     B         20
@@ -634,8 +639,8 @@ cookieconsent.run({
 </div>
 <p>Try doing a <code>left_join()</code> to link the students’ classes to their enrollment info. Did this work? Try and figure out the culprit by examining the output.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a>students_3 <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a href="#cb12-2"></a>  <span class="fu">left_join</span>(enrollments_3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>students_3 <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>  <span class="fu">left_join</span>(enrollments_3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  student    class grade enrollment
 1       Y COMP 101     B         NA
@@ -648,8 +653,8 @@ cookieconsent.run({
 </h3>
 <p>The issue here is that our datasets have <em>2</em> column names in common: <code>class</code> and <code>grade</code>. BUT <code>grade</code> is measuring 2 different things here: individual student grades in <code>students_3</code> and average student grades in <code>enrollments_3</code>. Thus it doesn’t make sense to try to join the datasets with respect to this variable. We can again solve this by specifying that we want to join the datasets using the <code>class</code> variable as a <em>key</em>. What are <code>grade.x</code> and <code>grade.y</code>?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>students_3 <span class="sc">|&gt;</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a>  <span class="fu">left_join</span>(enrollments_3, <span class="fu">join_by</span>(class <span class="sc">==</span> class))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a>students_3 <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>  <span class="fu">left_join</span>(enrollments_3, <span class="fu">join_by</span>(class <span class="sc">==</span> class))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  student    class grade.x grade.y enrollment
 1       Y COMP 101       B      A-         19
@@ -661,13 +666,13 @@ cookieconsent.run({
 </section></section><section id="choosing-joins" class="level2"><h2 class="anchored" data-anchor-id="choosing-joins">Choosing Joins</h2>
 <p>Before applying these ideas to bigger datasets, let’s practice identifying which join is appropriate in different scenarios. Define the following fake data on <code>voters</code> (people who <em>have</em> voted) and <code>contact</code> info for voting age adults (people who <em>could</em> vote):</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="co"># People who have voted</span></span>
-<span id="cb16-2"><a href="#cb16-2"></a>voters <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb16-3"><a href="#cb16-3"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"G"</span>),</span>
-<span id="cb16-4"><a href="#cb16-4"></a>  <span class="at">times_voted =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">17</span>, <span class="dv">6</span>, <span class="dv">20</span>)</span>
-<span id="cb16-5"><a href="#cb16-5"></a>)</span>
-<span id="cb16-6"><a href="#cb16-6"></a></span>
-<span id="cb16-7"><a href="#cb16-7"></a>voters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="co"># People who have voted</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a>voters <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-label="3"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"G"</span>),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-label="4"></a>  <span class="at">times_voted =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">17</span>, <span class="dv">6</span>, <span class="dv">20</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-label="5"></a>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-label="6"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-label="7"></a>voters</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  id times_voted
 1  A           2
@@ -676,14 +681,14 @@ cookieconsent.run({
 4  F           6
 5  G          20</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="co"># Contact info for voting age adults</span></span>
-<span id="cb18-2"><a href="#cb18-2"></a>contact <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb18-3"><a href="#cb18-3"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
-<span id="cb18-4"><a href="#cb18-4"></a>  <span class="at">address =</span> <span class="fu">c</span>(<span class="st">"summit"</span>, <span class="st">"grand"</span>, <span class="st">"snelling"</span>, <span class="st">"fairview"</span>),</span>
-<span id="cb18-5"><a href="#cb18-5"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">89</span>, <span class="dv">43</span>, <span class="dv">38</span>)</span>
-<span id="cb18-6"><a href="#cb18-6"></a>)</span>
-<span id="cb18-7"><a href="#cb18-7"></a></span>
-<span id="cb18-8"><a href="#cb18-8"></a>contact</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a><span class="co"># Contact info for voting age adults</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a>contact <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-label="4"></a>  <span class="at">address =</span> <span class="fu">c</span>(<span class="st">"summit"</span>, <span class="st">"grand"</span>, <span class="st">"snelling"</span>, <span class="st">"fairview"</span>),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-label="5"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">89</span>, <span class="dv">43</span>, <span class="dv">38</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-label="6"></a>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-label="7"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-label="8"></a>contact</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  name  address age
 1    A   summit  24
@@ -700,8 +705,8 @@ cookieconsent.run({
 <section id="find-non-voters" class="level3"><h3 class="anchored" data-anchor-id="find-non-voters">✏️ Find Non-Voters</h3>
 <p>We want contact info for people who HAVEN’T voted.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb20-2"><a href="#cb20-2"></a>  <span class="fu">anti_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>  <span class="fu">anti_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  name  address age
 1    B    grand  89
@@ -711,8 +716,8 @@ cookieconsent.run({
 </section><section id="find-voter-contacts" class="level3"><h3 class="anchored" data-anchor-id="find-voter-contacts">✏️ Find Voter Contacts</h3>
 <p>We want contact info for people who HAVE voted.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb22-2"><a href="#cb22-2"></a>  <span class="fu">semi_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a>  <span class="fu">semi_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  name  address age
 1    A   summit  24
@@ -722,8 +727,8 @@ cookieconsent.run({
 </section><section id="combine-all-data" class="level3"><h3 class="anchored" data-anchor-id="combine-all-data">✏️ Combine All Data</h3>
 <p>We want any data available on each person.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb24-2"><a href="#cb24-2"></a>  <span class="fu">full_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a>  <span class="fu">full_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  name  address age times_voted
 1    A   summit  24           2
@@ -738,8 +743,8 @@ cookieconsent.run({
 </section><section id="add-contacts-to-roster" class="level3"><h3 class="anchored" data-anchor-id="add-contacts-to-roster">✏️ Add Contacts to Roster</h3>
 <p>When possible, we want to add contact info to the voting roster.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb26-2"><a href="#cb26-2"></a>  <span class="fu">left_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>  <span class="fu">left_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  name  address age times_voted
 1    A   summit  24           2
@@ -760,10 +765,10 @@ cookieconsent.run({
 <code>sessionID</code> = an identifier of the class section</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1"></a><span class="co"># Get rid of some duplicate rows!</span></span>
-<span id="cb28-2"><a href="#cb28-2"></a>grades <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/grades.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb28-3"><a href="#cb28-3"></a>  <span class="fu">distinct</span>(sid, sessionID, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb28-4"><a href="#cb28-4"></a><span class="fu">head</span>(grades)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a><span class="co"># Get rid of some duplicate rows!</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-label="2"></a>grades <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/grades.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-label="3"></a>  <span class="fu">distinct</span>(sid, sessionID, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-label="4"></a><span class="fu">head</span>(grades)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>     sid grade   sessionID
 1 S31185    D+ session1784
@@ -790,8 +795,8 @@ cookieconsent.run({
 <code>iid</code> = instructor ID</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1"></a>courses <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/courses.csv"</span>)</span>
-<span id="cb30-2"><a href="#cb30-2"></a><span class="fu">head</span>(courses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a>courses <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/courses.csv"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-label="2"></a><span class="fu">head</span>(courses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>    sessionID dept level    sem enroll     iid
 1 session1784    M   100 FA1991     22 inst265
@@ -804,13 +809,13 @@ cookieconsent.run({
 </div>
 <p>Use R code to take a quick glance at the data.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1"></a><span class="co"># How many observations (rows) and variables (columns) are there in the grades data?</span></span>
-<span id="cb32-2"><a href="#cb32-2"></a><span class="fu">dim</span>(grades)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-label="1"></a><span class="co"># How many observations (rows) and variables (columns) are there in the grades data?</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-label="2"></a><span class="fu">dim</span>(grades)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 5844    3</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1"></a><span class="co"># How many observations (rows) and variables (columns) are there in the courses data?</span></span>
-<span id="cb34-2"><a href="#cb34-2"></a><span class="fu">dim</span>(courses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-label="1"></a><span class="co"># How many observations (rows) and variables (columns) are there in the courses data?</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-label="2"></a><span class="fu">dim</span>(courses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 1718    6</code></pre>
 </div>
@@ -819,9 +824,9 @@ cookieconsent.run({
 <p>How big are the classes?</p>
 <p>Before digging in, note that some courses are listed twice in the <code>courses</code> data:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1"></a>courses <span class="sc">|&gt;</span></span>
-<span id="cb36-2"><a href="#cb36-2"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
-<span id="cb36-3"><a href="#cb36-3"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-label="1"></a>courses <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-label="2"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-label="3"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>     sessionID n
 1  session2047 2
@@ -851,8 +856,8 @@ cookieconsent.run({
 </div>
 <p>If we pick out just 1 of these, we learn that some courses are cross-listed in multiple departments:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1"></a>courses <span class="sc">|&gt;</span></span>
-<span id="cb38-2"><a href="#cb38-2"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session2047"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-label="1"></a>courses <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-label="2"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session2047"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>    sessionID dept level    sem enroll     iid
 1 session2047    g   100 FA2001     12 inst436
@@ -861,12 +866,12 @@ cookieconsent.run({
 </div>
 <p>For our class size exploration, obtain the <em>total</em> enrollments in each <code>sessionID</code>, combining any cross-listed sections. Save this as <code>courses_combined</code>. NOTE: There’s no joining to do here!</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1"></a>courses_combined <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
-<span id="cb40-2"><a href="#cb40-2"></a>  <span class="fu">group_by</span>(sessionID) <span class="sc">|&gt;</span></span>
-<span id="cb40-3"><a href="#cb40-3"></a>  <span class="fu">summarize</span>(<span class="at">enroll =</span> <span class="fu">sum</span>(enroll))</span>
-<span id="cb40-4"><a href="#cb40-4"></a></span>
-<span id="cb40-5"><a href="#cb40-5"></a><span class="co"># Check that this has 1695 rows and 2 columns</span></span>
-<span id="cb40-6"><a href="#cb40-6"></a><span class="fu">dim</span>(courses_combined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-label="1"></a>courses_combined <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-label="2"></a>  <span class="fu">group_by</span>(sessionID) <span class="sc">|&gt;</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">enroll =</span> <span class="fu">sum</span>(enroll))</span>
+<span id="cb40-4"><a href="#cb40-4" aria-label="4"></a></span>
+<span id="cb40-5"><a href="#cb40-5" aria-label="5"></a><span class="co"># Check that this has 1695 rows and 2 columns</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-label="6"></a><span class="fu">dim</span>(courses_combined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 1695    2</code></pre>
 </div>
@@ -879,8 +884,8 @@ cookieconsent.run({
 <li>Do you have to do any joining? If so, which dataset will go on the left, i.e.&nbsp;which dataset includes your primary observations of interest? Which join function will you need?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1"></a>courses_combined <span class="sc">|&gt;</span> </span>
-<span id="cb42-2"><a href="#cb42-2"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(enroll))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-label="1"></a>courses_combined <span class="sc">|&gt;</span> </span>
+<span id="cb42-2"><a href="#cb42-2" aria-label="2"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(enroll))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   `median(enroll)`
@@ -896,11 +901,11 @@ cookieconsent.run({
 <li>Do you have to do any joining? If so, which dataset will go on the left, i.e.&nbsp;which dataset includes your primary observations of interest? Which join function will you need?</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1"></a>student_class_size <span class="ot">&lt;-</span> grades <span class="sc">|&gt;</span> </span>
-<span id="cb44-2"><a href="#cb44-2"></a>  <span class="fu">left_join</span>(courses_combined) <span class="sc">|&gt;</span> </span>
-<span id="cb44-3"><a href="#cb44-3"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span> </span>
-<span id="cb44-4"><a href="#cb44-4"></a>  <span class="fu">summarize</span>(<span class="at">median =</span> <span class="fu">median</span>(enroll))</span>
-<span id="cb44-5"><a href="#cb44-5"></a>student_class_size</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-label="1"></a>student_class_size <span class="ot">&lt;-</span> grades <span class="sc">|&gt;</span> </span>
+<span id="cb44-2"><a href="#cb44-2" aria-label="2"></a>  <span class="fu">left_join</span>(courses_combined) <span class="sc">|&gt;</span> </span>
+<span id="cb44-3"><a href="#cb44-3" aria-label="3"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span> </span>
+<span id="cb44-4"><a href="#cb44-4" aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">median =</span> <span class="fu">median</span>(enroll))</span>
+<span id="cb44-5"><a href="#cb44-5" aria-label="5"></a>student_class_size</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 443 × 2
    sid    median
@@ -921,8 +926,8 @@ cookieconsent.run({
 </section><section id="plot-student-class-sizes" class="level3"><h3 class="anchored" data-anchor-id="plot-student-class-sizes">✏️ Plot Student Class Sizes</h3>
 <p>The median class size varies from student to student. To get a sense for the typical student experience and range in student experiences, construct and discuss a histogram of the median class sizes experienced by the students.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1"></a><span class="fu">ggplot</span>(student_class_size, <span class="fu">aes</span>(<span class="at">x =</span> median)) <span class="sc">+</span></span>
-<span id="cb46-2"><a href="#cb46-2"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-label="1"></a><span class="fu">ggplot</span>(student_class_size, <span class="fu">aes</span>(<span class="at">x =</span> median)) <span class="sc">+</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-label="2"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="11-joining-data_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
@@ -933,8 +938,8 @@ cookieconsent.run({
 </section><section id="show-session1986-students" class="level3"><h3 class="anchored" data-anchor-id="show-session1986-students">✏️ Show <code>session1986</code> Students</h3>
 <p>Show data on the students that enrolled in <code>session1986</code>. THINK FIRST: Which of the 2 datasets do you need to answer this question? One? Both?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1"></a>grades <span class="sc">|&gt;</span> </span>
-<span id="cb47-2"><a href="#cb47-2"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session1986"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a>grades <span class="sc">|&gt;</span> </span>
+<span id="cb47-2"><a href="#cb47-2" aria-label="2"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session1986"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>     sid grade   sessionID
 1 S31401    B+ session1986
@@ -944,14 +949,14 @@ cookieconsent.run({
 </section><section id="find-dept-e-students" class="level3"><h3 class="anchored" data-anchor-id="find-dept-e-students">✏️ Find Dept E Students</h3>
 <p>Below is a dataset with all courses in department E:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1"></a>dept_E <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
-<span id="cb49-2"><a href="#cb49-2"></a>  <span class="fu">filter</span>(dept <span class="sc">==</span> <span class="st">"E"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-label="1"></a>dept_E <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-label="2"></a>  <span class="fu">filter</span>(dept <span class="sc">==</span> <span class="st">"E"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>What students enrolled in classes in department E? (We just want info on the students, not the classes.)</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1"></a>grades <span class="sc">|&gt;</span> </span>
-<span id="cb50-2"><a href="#cb50-2"></a>  <span class="fu">semi_join</span>(dept_E)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-label="1"></a>grades <span class="sc">|&gt;</span> </span>
+<span id="cb50-2"><a href="#cb50-2" aria-label="2"></a>  <span class="fu">semi_join</span>(dept_E)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>      sid grade   sessionID
 1  S31245     A session2326
@@ -976,12 +981,12 @@ cookieconsent.run({
 <li>You’ll need an extra table to convert grades to grade point averages:</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1"></a>gpa_conversion <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb52-2"><a href="#cb52-2"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"A+"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>, <span class="st">"B+"</span>, <span class="st">"B"</span>, <span class="st">"B-"</span>, <span class="st">"C+"</span>, <span class="st">"C"</span>, <span class="st">"C-"</span>, <span class="st">"D+"</span>, <span class="st">"D"</span>, <span class="st">"D-"</span>, <span class="st">"NC"</span>, <span class="st">"AU"</span>, <span class="st">"S"</span>),</span>
-<span id="cb52-3"><a href="#cb52-3"></a>  <span class="at">gp =</span> <span class="fu">c</span>(<span class="fl">4.3</span>, <span class="dv">4</span>, <span class="fl">3.7</span>, <span class="fl">3.3</span>, <span class="dv">3</span>, <span class="fl">2.7</span>, <span class="fl">2.3</span>, <span class="dv">2</span>, <span class="fl">1.7</span>, <span class="fl">1.3</span>, <span class="dv">1</span>, <span class="fl">0.7</span>, <span class="dv">0</span>, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
-<span id="cb52-4"><a href="#cb52-4"></a>)</span>
-<span id="cb52-5"><a href="#cb52-5"></a></span>
-<span id="cb52-6"><a href="#cb52-6"></a>gpa_conversion</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-label="1"></a>gpa_conversion <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb52-2"><a href="#cb52-2" aria-label="2"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"A+"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>, <span class="st">"B+"</span>, <span class="st">"B"</span>, <span class="st">"B-"</span>, <span class="st">"C+"</span>, <span class="st">"C"</span>, <span class="st">"C-"</span>, <span class="st">"D+"</span>, <span class="st">"D"</span>, <span class="st">"D-"</span>, <span class="st">"NC"</span>, <span class="st">"AU"</span>, <span class="st">"S"</span>),</span>
+<span id="cb52-3"><a href="#cb52-3" aria-label="3"></a>  <span class="at">gp =</span> <span class="fu">c</span>(<span class="fl">4.3</span>, <span class="dv">4</span>, <span class="fl">3.7</span>, <span class="fl">3.3</span>, <span class="dv">3</span>, <span class="fl">2.7</span>, <span class="fl">2.3</span>, <span class="dv">2</span>, <span class="fl">1.7</span>, <span class="fl">1.3</span>, <span class="dv">1</span>, <span class="fl">0.7</span>, <span class="dv">0</span>, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb52-4"><a href="#cb52-4" aria-label="4"></a>)</span>
+<span id="cb52-5"><a href="#cb52-5" aria-label="5"></a></span>
+<span id="cb52-6"><a href="#cb52-6" aria-label="6"></a>gpa_conversion</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 15 × 2
    grade    gp
@@ -1005,10 +1010,10 @@ cookieconsent.run({
 </div>
 <p>How many total student enrollments are there in each department? Order from high to low.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1"></a>courses <span class="sc">|&gt;</span> </span>
-<span id="cb54-2"><a href="#cb54-2"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
-<span id="cb54-3"><a href="#cb54-3"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(enroll)) <span class="sc">|&gt;</span></span>
-<span id="cb54-4"><a href="#cb54-4"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-label="1"></a>courses <span class="sc">|&gt;</span> </span>
+<span id="cb54-2"><a href="#cb54-2" aria-label="2"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(enroll)) <span class="sc">|&gt;</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-label="4"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 40 × 2
    dept  total
@@ -1029,10 +1034,10 @@ cookieconsent.run({
 </section><section id="compute-student-gpa" class="level3"><h3 class="anchored" data-anchor-id="compute-student-gpa">✏️ Compute Student GPA</h3>
 <p>What’s the grade-point average (GPA) for each student?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb56-2"><a href="#cb56-2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb56-3"><a href="#cb56-3"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
-<span id="cb56-4"><a href="#cb56-4"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-label="1"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-label="2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-label="3"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 443 × 2
    sid      gpa
@@ -1053,11 +1058,11 @@ cookieconsent.run({
 </section><section id="compute-median-gpa" class="level3"><h3 class="anchored" data-anchor-id="compute-median-gpa">✏️ Compute Median GPA</h3>
 <p>What’s the median GPA across all students?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb58-2"><a href="#cb58-2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb58-3"><a href="#cb58-3"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
-<span id="cb58-4"><a href="#cb58-4"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb58-5"><a href="#cb58-5"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(gpa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-label="1"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-label="2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-label="3"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb58-5"><a href="#cb58-5" aria-label="5"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(gpa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   `median(gpa)`
@@ -1068,10 +1073,10 @@ cookieconsent.run({
 </section><section id="find-grades-below-b" class="level3"><h3 class="anchored" data-anchor-id="find-grades-below-b">✏️ Find Grades Below B+</h3>
 <p>What fraction of grades are below B+?</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb60-2"><a href="#cb60-2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb60-3"><a href="#cb60-3"></a>  <span class="fu">mutate</span>(<span class="at">below_b_plus =</span> (gp <span class="sc">&lt;</span> <span class="fl">3.3</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb60-4"><a href="#cb60-4"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(below_b_plus, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-label="1"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-label="2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">below_b_plus =</span> (gp <span class="sc">&lt;</span> <span class="fl">3.3</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-label="4"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(below_b_plus, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>  mean(below_b_plus, na.rm = TRUE)
 1                        0.2834776</code></pre>
@@ -1080,12 +1085,12 @@ cookieconsent.run({
 </section><section id="compute-instructor-gpa" class="level3"><h3 class="anchored" data-anchor-id="compute-instructor-gpa">✏️ Compute Instructor GPA</h3>
 <p>What’s the grade-point average for each instructor? Order from low to high.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb62-2"><a href="#cb62-2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb62-3"><a href="#cb62-3"></a>  <span class="fu">left_join</span>(courses) <span class="sc">|&gt;</span></span>
-<span id="cb62-4"><a href="#cb62-4"></a>  <span class="fu">group_by</span>(iid) <span class="sc">|&gt;</span></span>
-<span id="cb62-5"><a href="#cb62-5"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb62-6"><a href="#cb62-6"></a>  <span class="fu">arrange</span>(gpa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-label="1"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-label="2"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-label="3"></a>  <span class="fu">left_join</span>(courses) <span class="sc">|&gt;</span></span>
+<span id="cb62-4"><a href="#cb62-4" aria-label="4"></a>  <span class="fu">group_by</span>(iid) <span class="sc">|&gt;</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-label="5"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-label="6"></a>  <span class="fu">arrange</span>(gpa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 364 × 2
    iid       gpa
@@ -1106,17 +1111,17 @@ cookieconsent.run({
 </section><section id="estimate-dept-gpa" class="level3"><h3 class="anchored" data-anchor-id="estimate-dept-gpa">✏️ Estimate Dept GPA</h3>
 <p>CHALLENGE: Estimate the grade-point average for each department, and sort from low to high. NOTE: Don’t include cross-listed courses. Students in cross-listed courses could be enrolled under either department, and we do not know which department to assign the grade to. HINT: You’ll need to do multiple joins.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1"></a>cross_listed <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
-<span id="cb64-2"><a href="#cb64-2"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
-<span id="cb64-3"><a href="#cb64-3"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
-<span id="cb64-4"><a href="#cb64-4"></a></span>
-<span id="cb64-5"><a href="#cb64-5"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb64-6"><a href="#cb64-6"></a>  <span class="fu">anti_join</span>(cross_listed) <span class="sc">|&gt;</span></span>
-<span id="cb64-7"><a href="#cb64-7"></a>  <span class="fu">inner_join</span>(courses) <span class="sc">|&gt;</span></span>
-<span id="cb64-8"><a href="#cb64-8"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb64-9"><a href="#cb64-9"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
-<span id="cb64-10"><a href="#cb64-10"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb64-11"><a href="#cb64-11"></a>  <span class="fu">arrange</span>(gpa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-label="1"></a>cross_listed <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-label="2"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-label="3"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb64-4"><a href="#cb64-4" aria-label="4"></a></span>
+<span id="cb64-5"><a href="#cb64-5" aria-label="5"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb64-6"><a href="#cb64-6" aria-label="6"></a>  <span class="fu">anti_join</span>(cross_listed) <span class="sc">|&gt;</span></span>
+<span id="cb64-7"><a href="#cb64-7" aria-label="7"></a>  <span class="fu">inner_join</span>(courses) <span class="sc">|&gt;</span></span>
+<span id="cb64-8"><a href="#cb64-8" aria-label="8"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb64-9"><a href="#cb64-9" aria-label="9"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
+<span id="cb64-10"><a href="#cb64-10" aria-label="10"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb64-11"><a href="#cb64-11" aria-label="11"></a>  <span class="fu">arrange</span>(gpa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 39 × 2
    dept    gpa
@@ -1243,16 +1248,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1617,426 +1622,426 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb66-1"><a href="#cb66-1"></a><span class="co">---</span></span>
-<span id="cb66-2"><a href="#cb66-2"></a><span class="an">title:</span><span class="co"> "Join"</span></span>
-<span id="cb66-3"><a href="#cb66-3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
-<span id="cb66-4"><a href="#cb66-4"></a><span class="co">---</span></span>
-<span id="cb66-5"><a href="#cb66-5"></a></span>
-<span id="cb66-6"><a href="#cb66-6"></a><span class="fu">## Join Keys</span></span>
-<span id="cb66-7"><a href="#cb66-7"></a></span>
-<span id="cb66-8"><a href="#cb66-8"></a><span class="fu">### ✏️ Spot Key Mismatch</span></span>
-<span id="cb66-9"><a href="#cb66-9"></a></span>
-<span id="cb66-10"><a href="#cb66-10"></a>Define two new datasets, with different students and courses:</span>
-<span id="cb66-11"><a href="#cb66-11"></a></span>
-<span id="cb66-14"><a href="#cb66-14"></a><span class="in">```{r}</span></span>
-<span id="cb66-15"><a href="#cb66-15"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb66-16"><a href="#cb66-16"></a>students_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb66-17"><a href="#cb66-17"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>),</span>
-<span id="cb66-18"><a href="#cb66-18"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>)</span>
-<span id="cb66-19"><a href="#cb66-19"></a>)</span>
-<span id="cb66-20"><a href="#cb66-20"></a></span>
-<span id="cb66-21"><a href="#cb66-21"></a><span class="co"># Check it out</span></span>
-<span id="cb66-22"><a href="#cb66-22"></a>students_2</span>
-<span id="cb66-23"><a href="#cb66-23"></a></span>
-<span id="cb66-24"><a href="#cb66-24"></a>enrollments_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb66-25"><a href="#cb66-25"></a>  <span class="at">course =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"COMP 101"</span>),</span>
-<span id="cb66-26"><a href="#cb66-26"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">19</span>)</span>
-<span id="cb66-27"><a href="#cb66-27"></a>)</span>
-<span id="cb66-28"><a href="#cb66-28"></a></span>
-<span id="cb66-29"><a href="#cb66-29"></a><span class="co"># Check it out</span></span>
-<span id="cb66-30"><a href="#cb66-30"></a>enrollments_2</span>
-<span id="cb66-31"><a href="#cb66-31"></a><span class="in">```</span></span>
-<span id="cb66-32"><a href="#cb66-32"></a></span>
-<span id="cb66-33"><a href="#cb66-33"></a>To connect the course enrollments to the students' courses, try to do a <span class="in">`left_join()`</span>.</span>
-<span id="cb66-34"><a href="#cb66-34"></a>You get an error!</span>
-<span id="cb66-35"><a href="#cb66-35"></a>Identify the problem by reviewing the error message and the datasets we're trying to join.</span>
-<span id="cb66-36"><a href="#cb66-36"></a></span>
-<span id="cb66-39"><a href="#cb66-39"></a><span class="in">```{r}</span></span>
-<span id="cb66-40"><a href="#cb66-40"></a><span class="co">#| eval: false  # keep this false since it will produce an error</span></span>
-<span id="cb66-41"><a href="#cb66-41"></a></span>
-<span id="cb66-42"><a href="#cb66-42"></a><span class="co"># students_2 |&gt;</span></span>
-<span id="cb66-43"><a href="#cb66-43"></a><span class="co">#   left_join(enrollments_2)</span></span>
-<span id="cb66-44"><a href="#cb66-44"></a><span class="in">```</span></span>
-<span id="cb66-45"><a href="#cb66-45"></a></span>
-<span id="cb66-46"><a href="#cb66-46"></a><span class="fu">### ✏️ Specify Join Keys</span></span>
-<span id="cb66-47"><a href="#cb66-47"></a></span>
-<span id="cb66-48"><a href="#cb66-48"></a>The problem is that course name, the **key** or variable that links these two datasets, is labeled differently: <span class="in">`class`</span> in the <span class="in">`students_2`</span> data and <span class="in">`course`</span> in the <span class="in">`enrollments_2`</span> data.</span>
-<span id="cb66-49"><a href="#cb66-49"></a>Thus we have to specify these keys in our code:</span>
-<span id="cb66-50"><a href="#cb66-50"></a></span>
-<span id="cb66-53"><a href="#cb66-53"></a><span class="in">```{r}</span></span>
-<span id="cb66-54"><a href="#cb66-54"></a><span class="co"># students_2 |&gt;</span></span>
-<span id="cb66-55"><a href="#cb66-55"></a><span class="co">#   left_join(enrollments_2, join_by(class == course))</span></span>
-<span id="cb66-56"><a href="#cb66-56"></a><span class="in">```</span></span>
-<span id="cb66-57"><a href="#cb66-57"></a></span>
-<span id="cb66-60"><a href="#cb66-60"></a><span class="in">```{r}</span></span>
-<span id="cb66-61"><a href="#cb66-61"></a><span class="co">#| eval: false  # keep this false since it will produce an error</span></span>
-<span id="cb66-62"><a href="#cb66-62"></a></span>
-<span id="cb66-63"><a href="#cb66-63"></a><span class="co"># The order of the keys is important:</span></span>
-<span id="cb66-64"><a href="#cb66-64"></a><span class="co"># join_by("left data key" == "right data key")</span></span>
-<span id="cb66-65"><a href="#cb66-65"></a><span class="co"># The order is mixed up here, thus we get an error:</span></span>
-<span id="cb66-66"><a href="#cb66-66"></a><span class="co"># students_2 |&gt;</span></span>
-<span id="cb66-67"><a href="#cb66-67"></a><span class="co">#   left_join(enrollments_2, join_by(course == class))</span></span>
-<span id="cb66-68"><a href="#cb66-68"></a><span class="in">```</span></span>
-<span id="cb66-69"><a href="#cb66-69"></a></span>
-<span id="cb66-70"><a href="#cb66-70"></a><span class="fu">### ✏️ Spot Shared Columns</span></span>
-<span id="cb66-71"><a href="#cb66-71"></a></span>
-<span id="cb66-72"><a href="#cb66-72"></a>Define another set of fake data which adds grade information:</span>
-<span id="cb66-73"><a href="#cb66-73"></a></span>
-<span id="cb66-76"><a href="#cb66-76"></a><span class="in">```{r}</span></span>
-<span id="cb66-77"><a href="#cb66-77"></a><span class="co"># Add student grades in each course</span></span>
-<span id="cb66-78"><a href="#cb66-78"></a>students_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb66-79"><a href="#cb66-79"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"Y"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>, <span class="st">"Z"</span>),</span>
-<span id="cb66-80"><a href="#cb66-80"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>, <span class="st">"COMP 101"</span>),</span>
-<span id="cb66-81"><a href="#cb66-81"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"S"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>)</span>
-<span id="cb66-82"><a href="#cb66-82"></a>)</span>
-<span id="cb66-83"><a href="#cb66-83"></a></span>
-<span id="cb66-84"><a href="#cb66-84"></a><span class="co"># Check it out</span></span>
-<span id="cb66-85"><a href="#cb66-85"></a>students_3</span>
-<span id="cb66-86"><a href="#cb66-86"></a></span>
-<span id="cb66-87"><a href="#cb66-87"></a><span class="co"># Add average grades in each course</span></span>
-<span id="cb66-88"><a href="#cb66-88"></a>enrollments_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb66-89"><a href="#cb66-89"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>,<span class="st">"COMP 101"</span>),</span>
-<span id="cb66-90"><a href="#cb66-90"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>),</span>
-<span id="cb66-91"><a href="#cb66-91"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">18</span>, <span class="dv">19</span>)</span>
-<span id="cb66-92"><a href="#cb66-92"></a>)</span>
-<span id="cb66-93"><a href="#cb66-93"></a></span>
-<span id="cb66-94"><a href="#cb66-94"></a><span class="co"># Check it out</span></span>
-<span id="cb66-95"><a href="#cb66-95"></a>enrollments_3</span>
-<span id="cb66-96"><a href="#cb66-96"></a><span class="in">```</span></span>
-<span id="cb66-97"><a href="#cb66-97"></a></span>
-<span id="cb66-98"><a href="#cb66-98"></a>Try doing a <span class="in">`left_join()`</span> to link the students' classes to their enrollment info.</span>
-<span id="cb66-99"><a href="#cb66-99"></a>Did this work?</span>
-<span id="cb66-100"><a href="#cb66-100"></a>Try and figure out the culprit by examining the output.</span>
-<span id="cb66-101"><a href="#cb66-101"></a></span>
-<span id="cb66-104"><a href="#cb66-104"></a><span class="in">```{r}</span></span>
-<span id="cb66-105"><a href="#cb66-105"></a>students_3 <span class="sc">|&gt;</span></span>
-<span id="cb66-106"><a href="#cb66-106"></a>  <span class="fu">left_join</span>(enrollments_3)</span>
-<span id="cb66-107"><a href="#cb66-107"></a><span class="in">```</span></span>
-<span id="cb66-108"><a href="#cb66-108"></a></span>
-<span id="cb66-109"><a href="#cb66-109"></a><span class="fu">### ✏️ Interpret `grade.x` &amp; `grade.y`</span></span>
-<span id="cb66-110"><a href="#cb66-110"></a></span>
-<span id="cb66-111"><a href="#cb66-111"></a>The issue here is that our datasets have *2* column names in common: <span class="in">`class`</span> and <span class="in">`grade`</span>.</span>
-<span id="cb66-112"><a href="#cb66-112"></a>BUT <span class="in">`grade`</span> is measuring 2 different things here: individual student grades in <span class="in">`students_3`</span> and average student grades in <span class="in">`enrollments_3`</span>.</span>
-<span id="cb66-113"><a href="#cb66-113"></a>Thus it doesn't make sense to try to join the datasets with respect to this variable.</span>
-<span id="cb66-114"><a href="#cb66-114"></a>We can again solve this by specifying that we want to join the datasets using the <span class="in">`class`</span> variable as a *key*.</span>
-<span id="cb66-115"><a href="#cb66-115"></a>What are <span class="in">`grade.x`</span> and <span class="in">`grade.y`</span>?</span>
-<span id="cb66-116"><a href="#cb66-116"></a></span>
-<span id="cb66-119"><a href="#cb66-119"></a><span class="in">```{r}</span></span>
-<span id="cb66-120"><a href="#cb66-120"></a>students_3 <span class="sc">|&gt;</span></span>
-<span id="cb66-121"><a href="#cb66-121"></a>  <span class="fu">left_join</span>(enrollments_3, <span class="fu">join_by</span>(class <span class="sc">==</span> class))</span>
-<span id="cb66-122"><a href="#cb66-122"></a><span class="in">```</span></span>
-<span id="cb66-123"><a href="#cb66-123"></a></span>
-<span id="cb66-124"><a href="#cb66-124"></a><span class="fu">## Choosing Joins</span></span>
-<span id="cb66-125"><a href="#cb66-125"></a></span>
-<span id="cb66-126"><a href="#cb66-126"></a>Before applying these ideas to bigger datasets, let's practice identifying which join is appropriate in different scenarios.</span>
-<span id="cb66-127"><a href="#cb66-127"></a>Define the following fake data on <span class="in">`voters`</span> (people who *have* voted) and `contact` info for voting age adults (people who *could* vote):</span>
-<span id="cb66-128"><a href="#cb66-128"></a></span>
-<span id="cb66-131"><a href="#cb66-131"></a><span class="in">```{r}</span></span>
-<span id="cb66-132"><a href="#cb66-132"></a><span class="co"># People who have voted</span></span>
-<span id="cb66-133"><a href="#cb66-133"></a>voters <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb66-134"><a href="#cb66-134"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"G"</span>),</span>
-<span id="cb66-135"><a href="#cb66-135"></a>  <span class="at">times_voted =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">17</span>, <span class="dv">6</span>, <span class="dv">20</span>)</span>
-<span id="cb66-136"><a href="#cb66-136"></a>)</span>
-<span id="cb66-137"><a href="#cb66-137"></a></span>
-<span id="cb66-138"><a href="#cb66-138"></a>voters</span>
-<span id="cb66-139"><a href="#cb66-139"></a></span>
-<span id="cb66-140"><a href="#cb66-140"></a><span class="co"># Contact info for voting age adults</span></span>
-<span id="cb66-141"><a href="#cb66-141"></a>contact <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb66-142"><a href="#cb66-142"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
-<span id="cb66-143"><a href="#cb66-143"></a>  <span class="at">address =</span> <span class="fu">c</span>(<span class="st">"summit"</span>, <span class="st">"grand"</span>, <span class="st">"snelling"</span>, <span class="st">"fairview"</span>),</span>
-<span id="cb66-144"><a href="#cb66-144"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">89</span>, <span class="dv">43</span>, <span class="dv">38</span>)</span>
-<span id="cb66-145"><a href="#cb66-145"></a>)</span>
-<span id="cb66-146"><a href="#cb66-146"></a></span>
-<span id="cb66-147"><a href="#cb66-147"></a>contact</span>
-<span id="cb66-148"><a href="#cb66-148"></a><span class="in">```</span></span>
-<span id="cb66-149"><a href="#cb66-149"></a></span>
-<span id="cb66-150"><a href="#cb66-150"></a>Use the appropriate join for each prompt below.</span>
-<span id="cb66-151"><a href="#cb66-151"></a>In each case, think before you type:</span>
-<span id="cb66-152"><a href="#cb66-152"></a></span>
-<span id="cb66-153"><a href="#cb66-153"></a><span class="ss">-   </span>What dataset goes on the left?</span>
-<span id="cb66-154"><a href="#cb66-154"></a><span class="ss">-   </span>What do you want the resulting dataset to look like? How many rows and columns will it have?</span>
-<span id="cb66-155"><a href="#cb66-155"></a></span>
-<span id="cb66-156"><a href="#cb66-156"></a><span class="fu">### ✏️ Find Non-Voters</span></span>
-<span id="cb66-157"><a href="#cb66-157"></a></span>
-<span id="cb66-158"><a href="#cb66-158"></a>We want contact info for people who HAVEN'T voted.</span>
-<span id="cb66-159"><a href="#cb66-159"></a></span>
-<span id="cb66-162"><a href="#cb66-162"></a><span class="in">```{r}</span></span>
-<span id="cb66-163"><a href="#cb66-163"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb66-164"><a href="#cb66-164"></a>  <span class="fu">anti_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
-<span id="cb66-165"><a href="#cb66-165"></a><span class="in">```</span></span>
-<span id="cb66-166"><a href="#cb66-166"></a></span>
-<span id="cb66-167"><a href="#cb66-167"></a><span class="fu">### ✏️ Find Voter Contacts</span></span>
-<span id="cb66-168"><a href="#cb66-168"></a></span>
-<span id="cb66-169"><a href="#cb66-169"></a>We want contact info for people who HAVE voted.</span>
-<span id="cb66-170"><a href="#cb66-170"></a></span>
-<span id="cb66-173"><a href="#cb66-173"></a><span class="in">```{r}</span></span>
-<span id="cb66-174"><a href="#cb66-174"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb66-175"><a href="#cb66-175"></a>  <span class="fu">semi_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
-<span id="cb66-176"><a href="#cb66-176"></a><span class="in">```</span></span>
-<span id="cb66-177"><a href="#cb66-177"></a></span>
-<span id="cb66-178"><a href="#cb66-178"></a><span class="fu">### ✏️ Combine All Data</span></span>
-<span id="cb66-179"><a href="#cb66-179"></a></span>
-<span id="cb66-180"><a href="#cb66-180"></a>We want any data available on each person.</span>
-<span id="cb66-181"><a href="#cb66-181"></a></span>
-<span id="cb66-184"><a href="#cb66-184"></a><span class="in">```{r}</span></span>
-<span id="cb66-185"><a href="#cb66-185"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb66-186"><a href="#cb66-186"></a>  <span class="fu">full_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
-<span id="cb66-187"><a href="#cb66-187"></a><span class="in">```</span></span>
-<span id="cb66-188"><a href="#cb66-188"></a></span>
-<span id="cb66-189"><a href="#cb66-189"></a><span class="fu">### ✏️ Add Contacts to Roster</span></span>
-<span id="cb66-190"><a href="#cb66-190"></a></span>
-<span id="cb66-191"><a href="#cb66-191"></a>When possible, we want to add contact info to the voting roster.</span>
-<span id="cb66-192"><a href="#cb66-192"></a></span>
-<span id="cb66-195"><a href="#cb66-195"></a><span class="in">```{r}</span></span>
-<span id="cb66-196"><a href="#cb66-196"></a>contact <span class="sc">|&gt;</span> </span>
-<span id="cb66-197"><a href="#cb66-197"></a>  <span class="fu">left_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
-<span id="cb66-198"><a href="#cb66-198"></a><span class="in">```</span></span>
-<span id="cb66-199"><a href="#cb66-199"></a></span>
-<span id="cb66-200"><a href="#cb66-200"></a><span class="fu">## Grades &amp; Courses</span></span>
-<span id="cb66-201"><a href="#cb66-201"></a></span>
-<span id="cb66-202"><a href="#cb66-202"></a><span class="fu">### ✏️ Check Data Dimensions</span></span>
-<span id="cb66-203"><a href="#cb66-203"></a></span>
-<span id="cb66-204"><a href="#cb66-204"></a>Let's apply these ideas to some bigger datasets.</span>
-<span id="cb66-205"><a href="#cb66-205"></a>In <span class="in">`grades`</span>, each row is a student-class pair with information on:</span>
-<span id="cb66-206"><a href="#cb66-206"></a></span>
-<span id="cb66-207"><a href="#cb66-207"></a><span class="ss">-   </span><span class="in">`sid`</span> = student ID</span>
-<span id="cb66-208"><a href="#cb66-208"></a><span class="ss">-   </span><span class="in">`grade`</span> = student's grade</span>
-<span id="cb66-209"><a href="#cb66-209"></a><span class="ss">-   </span><span class="in">`sessionID`</span> = an identifier of the class section</span>
-<span id="cb66-210"><a href="#cb66-210"></a></span>
-<span id="cb66-213"><a href="#cb66-213"></a><span class="in">```{r}</span></span>
-<span id="cb66-214"><a href="#cb66-214"></a><span class="co"># Get rid of some duplicate rows!</span></span>
-<span id="cb66-215"><a href="#cb66-215"></a>grades <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/grades.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb66-216"><a href="#cb66-216"></a>  <span class="fu">distinct</span>(sid, sessionID, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb66-217"><a href="#cb66-217"></a><span class="fu">head</span>(grades)</span>
-<span id="cb66-218"><a href="#cb66-218"></a><span class="in">```</span></span>
-<span id="cb66-219"><a href="#cb66-219"></a></span>
-<span id="cb66-220"><a href="#cb66-220"></a>In <span class="in">`courses`</span>, each row corresponds to a class section with information on:</span>
-<span id="cb66-221"><a href="#cb66-221"></a></span>
-<span id="cb66-222"><a href="#cb66-222"></a><span class="ss">-   </span><span class="in">`sessionID`</span> = an identifier of the class section</span>
-<span id="cb66-223"><a href="#cb66-223"></a><span class="ss">-   </span><span class="in">`dept`</span> = department</span>
-<span id="cb66-224"><a href="#cb66-224"></a><span class="ss">-   </span><span class="in">`level`</span> = course level (eg: 100)</span>
-<span id="cb66-225"><a href="#cb66-225"></a><span class="ss">-   </span><span class="in">`sem`</span> = semester</span>
-<span id="cb66-226"><a href="#cb66-226"></a><span class="ss">-   </span><span class="in">`enroll`</span> = enrollment (number of students)</span>
-<span id="cb66-227"><a href="#cb66-227"></a><span class="ss">-   </span><span class="in">`iid`</span> = instructor ID</span>
-<span id="cb66-228"><a href="#cb66-228"></a></span>
-<span id="cb66-231"><a href="#cb66-231"></a><span class="in">```{r}</span></span>
-<span id="cb66-232"><a href="#cb66-232"></a>courses <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/courses.csv"</span>)</span>
-<span id="cb66-233"><a href="#cb66-233"></a><span class="fu">head</span>(courses)</span>
-<span id="cb66-234"><a href="#cb66-234"></a><span class="in">```</span></span>
-<span id="cb66-235"><a href="#cb66-235"></a></span>
-<span id="cb66-236"><a href="#cb66-236"></a>Use R code to take a quick glance at the data.</span>
-<span id="cb66-237"><a href="#cb66-237"></a></span>
-<span id="cb66-240"><a href="#cb66-240"></a><span class="in">```{r}</span></span>
-<span id="cb66-241"><a href="#cb66-241"></a><span class="co"># How many observations (rows) and variables (columns) are there in the grades data?</span></span>
-<span id="cb66-242"><a href="#cb66-242"></a><span class="fu">dim</span>(grades)</span>
-<span id="cb66-243"><a href="#cb66-243"></a></span>
-<span id="cb66-244"><a href="#cb66-244"></a><span class="co"># How many observations (rows) and variables (columns) are there in the courses data?</span></span>
-<span id="cb66-245"><a href="#cb66-245"></a><span class="fu">dim</span>(courses)</span>
-<span id="cb66-246"><a href="#cb66-246"></a></span>
-<span id="cb66-247"><a href="#cb66-247"></a><span class="in">```</span></span>
-<span id="cb66-248"><a href="#cb66-248"></a></span>
-<span id="cb66-249"><a href="#cb66-249"></a><span class="fu">### ✏️ Combine Cross-Listed Sections</span></span>
-<span id="cb66-250"><a href="#cb66-250"></a></span>
-<span id="cb66-251"><a href="#cb66-251"></a>How big are the classes?</span>
-<span id="cb66-252"><a href="#cb66-252"></a></span>
-<span id="cb66-253"><a href="#cb66-253"></a>Before digging in, note that some courses are listed twice in the <span class="in">`courses`</span> data:</span>
-<span id="cb66-254"><a href="#cb66-254"></a></span>
-<span id="cb66-257"><a href="#cb66-257"></a><span class="in">```{r}</span></span>
-<span id="cb66-258"><a href="#cb66-258"></a>courses <span class="sc">|&gt;</span></span>
-<span id="cb66-259"><a href="#cb66-259"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
-<span id="cb66-260"><a href="#cb66-260"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
-<span id="cb66-261"><a href="#cb66-261"></a><span class="in">```</span></span>
-<span id="cb66-262"><a href="#cb66-262"></a></span>
-<span id="cb66-263"><a href="#cb66-263"></a>If we pick out just 1 of these, we learn that some courses are cross-listed in multiple departments:</span>
-<span id="cb66-264"><a href="#cb66-264"></a></span>
-<span id="cb66-267"><a href="#cb66-267"></a><span class="in">```{r}</span></span>
-<span id="cb66-268"><a href="#cb66-268"></a>courses <span class="sc">|&gt;</span></span>
-<span id="cb66-269"><a href="#cb66-269"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session2047"</span>)</span>
-<span id="cb66-270"><a href="#cb66-270"></a><span class="in">```</span></span>
-<span id="cb66-271"><a href="#cb66-271"></a></span>
-<span id="cb66-272"><a href="#cb66-272"></a>For our class size exploration, obtain the *total* enrollments in each <span class="in">`sessionID`</span>, combining any cross-listed sections.</span>
-<span id="cb66-273"><a href="#cb66-273"></a>Save this as <span class="in">`courses_combined`</span>.</span>
-<span id="cb66-274"><a href="#cb66-274"></a>NOTE: There's no joining to do here!</span>
-<span id="cb66-275"><a href="#cb66-275"></a></span>
-<span id="cb66-278"><a href="#cb66-278"></a><span class="in">```{r}</span></span>
-<span id="cb66-279"><a href="#cb66-279"></a>courses_combined <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
-<span id="cb66-280"><a href="#cb66-280"></a>  <span class="fu">group_by</span>(sessionID) <span class="sc">|&gt;</span></span>
-<span id="cb66-281"><a href="#cb66-281"></a>  <span class="fu">summarize</span>(<span class="at">enroll =</span> <span class="fu">sum</span>(enroll))</span>
-<span id="cb66-282"><a href="#cb66-282"></a></span>
-<span id="cb66-283"><a href="#cb66-283"></a><span class="co"># Check that this has 1695 rows and 2 columns</span></span>
-<span id="cb66-284"><a href="#cb66-284"></a><span class="fu">dim</span>(courses_combined)</span>
-<span id="cb66-285"><a href="#cb66-285"></a><span class="in">```</span></span>
-<span id="cb66-286"><a href="#cb66-286"></a></span>
-<span id="cb66-287"><a href="#cb66-287"></a><span class="fu">### ✏️ Compute Median Class Size</span></span>
-<span id="cb66-288"><a href="#cb66-288"></a></span>
-<span id="cb66-289"><a href="#cb66-289"></a>Let's first examine the question of class size from the *administration*'s viewpoint.</span>
-<span id="cb66-290"><a href="#cb66-290"></a>To this end, calculate the median class size across all class sections.</span>
-<span id="cb66-291"><a href="#cb66-291"></a>(The median is the *middle* or 50th percentile. Unlike the *mean*, it's not skewed by outliers.) THINK FIRST:</span>
-<span id="cb66-292"><a href="#cb66-292"></a></span>
-<span id="cb66-293"><a href="#cb66-293"></a><span class="ss">-   </span>Which of the 2 datasets do you need to answer this question? One? Both?</span>
-<span id="cb66-294"><a href="#cb66-294"></a><span class="ss">-   </span>If you need course information, use <span class="in">`courses_combined`</span> not <span class="in">`courses`</span>.</span>
-<span id="cb66-295"><a href="#cb66-295"></a><span class="ss">-   </span>Do you have to do any joining? If so, which dataset will go on the left, i.e. which dataset includes your primary observations of interest? Which join function will you need?</span>
-<span id="cb66-296"><a href="#cb66-296"></a></span>
-<span id="cb66-299"><a href="#cb66-299"></a><span class="in">```{r}</span></span>
-<span id="cb66-300"><a href="#cb66-300"></a>courses_combined <span class="sc">|&gt;</span> </span>
-<span id="cb66-301"><a href="#cb66-301"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(enroll))</span>
-<span id="cb66-302"><a href="#cb66-302"></a><span class="in">```</span></span>
-<span id="cb66-303"><a href="#cb66-303"></a></span>
-<span id="cb66-304"><a href="#cb66-304"></a><span class="fu">### ✏️ Compute Student Class Size</span></span>
-<span id="cb66-305"><a href="#cb66-305"></a></span>
-<span id="cb66-306"><a href="#cb66-306"></a>But how big are classes from the student perspective?</span>
-<span id="cb66-307"><a href="#cb66-307"></a>To this end, calculate the median class size for each individual student.</span>
-<span id="cb66-308"><a href="#cb66-308"></a>Once you have the correct output, store it as <span class="in">`student_class_size`</span>.</span>
-<span id="cb66-309"><a href="#cb66-309"></a>THINK FIRST:</span>
-<span id="cb66-310"><a href="#cb66-310"></a></span>
-<span id="cb66-311"><a href="#cb66-311"></a><span class="ss">-   </span>Which of the 2 datasets do you need to answer this question? One? Both?</span>
-<span id="cb66-312"><a href="#cb66-312"></a><span class="ss">-   </span>If you need course information, use <span class="in">`courses_combined`</span> not <span class="in">`courses`</span>.</span>
-<span id="cb66-313"><a href="#cb66-313"></a><span class="ss">-   </span>Do you have to do any joining? If so, which dataset will go on the left, i.e. which dataset includes your primary observations of interest? Which join function will you need?</span>
-<span id="cb66-314"><a href="#cb66-314"></a></span>
-<span id="cb66-317"><a href="#cb66-317"></a><span class="in">```{r}</span></span>
-<span id="cb66-318"><a href="#cb66-318"></a>student_class_size <span class="ot">&lt;-</span> grades <span class="sc">|&gt;</span> </span>
-<span id="cb66-319"><a href="#cb66-319"></a>  <span class="fu">left_join</span>(courses_combined) <span class="sc">|&gt;</span> </span>
-<span id="cb66-320"><a href="#cb66-320"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span> </span>
-<span id="cb66-321"><a href="#cb66-321"></a>  <span class="fu">summarize</span>(<span class="at">median =</span> <span class="fu">median</span>(enroll))</span>
-<span id="cb66-322"><a href="#cb66-322"></a>student_class_size</span>
-<span id="cb66-323"><a href="#cb66-323"></a><span class="in">```</span></span>
-<span id="cb66-324"><a href="#cb66-324"></a></span>
-<span id="cb66-325"><a href="#cb66-325"></a><span class="fu">### ✏️ Plot Student Class Sizes</span></span>
-<span id="cb66-326"><a href="#cb66-326"></a></span>
-<span id="cb66-327"><a href="#cb66-327"></a>The median class size varies from student to student.</span>
-<span id="cb66-328"><a href="#cb66-328"></a>To get a sense for the typical student experience and range in student experiences, construct and discuss a histogram of the median class sizes experienced by the students.</span>
-<span id="cb66-329"><a href="#cb66-329"></a></span>
-<span id="cb66-332"><a href="#cb66-332"></a><span class="in">```{r}</span></span>
-<span id="cb66-333"><a href="#cb66-333"></a><span class="fu">ggplot</span>(student_class_size, <span class="fu">aes</span>(<span class="at">x =</span> median)) <span class="sc">+</span></span>
-<span id="cb66-334"><a href="#cb66-334"></a>  <span class="fu">geom_histogram</span>()</span>
-<span id="cb66-335"><a href="#cb66-335"></a><span class="in">```</span></span>
-<span id="cb66-336"><a href="#cb66-336"></a></span>
-<span id="cb66-337"><a href="#cb66-337"></a><span class="fu">### ✏️ Show `session1986` Students</span></span>
-<span id="cb66-338"><a href="#cb66-338"></a></span>
-<span id="cb66-339"><a href="#cb66-339"></a>Show data on the students that enrolled in <span class="in">`session1986`</span>.</span>
-<span id="cb66-340"><a href="#cb66-340"></a>THINK FIRST: Which of the 2 datasets do you need to answer this question?</span>
-<span id="cb66-341"><a href="#cb66-341"></a>One?</span>
-<span id="cb66-342"><a href="#cb66-342"></a>Both?</span>
-<span id="cb66-343"><a href="#cb66-343"></a></span>
-<span id="cb66-346"><a href="#cb66-346"></a><span class="in">```{r}</span></span>
-<span id="cb66-347"><a href="#cb66-347"></a>grades <span class="sc">|&gt;</span> </span>
-<span id="cb66-348"><a href="#cb66-348"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session1986"</span>)</span>
-<span id="cb66-349"><a href="#cb66-349"></a><span class="in">```</span></span>
-<span id="cb66-350"><a href="#cb66-350"></a></span>
-<span id="cb66-351"><a href="#cb66-351"></a><span class="fu">### ✏️ Find Dept E Students</span></span>
-<span id="cb66-352"><a href="#cb66-352"></a></span>
-<span id="cb66-353"><a href="#cb66-353"></a>Below is a dataset with all courses in department E:</span>
-<span id="cb66-354"><a href="#cb66-354"></a></span>
-<span id="cb66-357"><a href="#cb66-357"></a><span class="in">```{r}</span></span>
-<span id="cb66-358"><a href="#cb66-358"></a>dept_E <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
-<span id="cb66-359"><a href="#cb66-359"></a>  <span class="fu">filter</span>(dept <span class="sc">==</span> <span class="st">"E"</span>)</span>
-<span id="cb66-360"><a href="#cb66-360"></a><span class="in">```</span></span>
-<span id="cb66-361"><a href="#cb66-361"></a></span>
-<span id="cb66-362"><a href="#cb66-362"></a>What students enrolled in classes in department E?</span>
-<span id="cb66-363"><a href="#cb66-363"></a>(We just want info on the students, not the classes.)</span>
-<span id="cb66-364"><a href="#cb66-364"></a></span>
-<span id="cb66-367"><a href="#cb66-367"></a><span class="in">```{r}</span></span>
-<span id="cb66-368"><a href="#cb66-368"></a>grades <span class="sc">|&gt;</span> </span>
-<span id="cb66-369"><a href="#cb66-369"></a>  <span class="fu">semi_join</span>(dept_E)</span>
-<span id="cb66-370"><a href="#cb66-370"></a><span class="in">```</span></span>
-<span id="cb66-371"><a href="#cb66-371"></a></span>
-<span id="cb66-372"><a href="#cb66-372"></a><span class="fu">## Wrangling Practice</span></span>
-<span id="cb66-373"><a href="#cb66-373"></a></span>
-<span id="cb66-374"><a href="#cb66-374"></a><span class="fu">### ✏️ Total Enrollments by Dept</span></span>
-<span id="cb66-375"><a href="#cb66-375"></a></span>
-<span id="cb66-376"><a href="#cb66-376"></a>Use all of your wrangling skills to answer the following prompts!</span>
-<span id="cb66-377"><a href="#cb66-377"></a>THINK FIRST:</span>
-<span id="cb66-378"><a href="#cb66-378"></a></span>
-<span id="cb66-379"><a href="#cb66-379"></a><span class="ss">-   </span>Think about what tables you might need to join (if any). Identify the corresponding variables to match.</span>
-<span id="cb66-380"><a href="#cb66-380"></a><span class="ss">-   </span>You'll need an extra table to convert grades to grade point averages:</span>
-<span id="cb66-381"><a href="#cb66-381"></a></span>
-<span id="cb66-384"><a href="#cb66-384"></a><span class="in">```{r}</span></span>
-<span id="cb66-385"><a href="#cb66-385"></a>gpa_conversion <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb66-386"><a href="#cb66-386"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"A+"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>, <span class="st">"B+"</span>, <span class="st">"B"</span>, <span class="st">"B-"</span>, <span class="st">"C+"</span>, <span class="st">"C"</span>, <span class="st">"C-"</span>, <span class="st">"D+"</span>, <span class="st">"D"</span>, <span class="st">"D-"</span>, <span class="st">"NC"</span>, <span class="st">"AU"</span>, <span class="st">"S"</span>),</span>
-<span id="cb66-387"><a href="#cb66-387"></a>  <span class="at">gp =</span> <span class="fu">c</span>(<span class="fl">4.3</span>, <span class="dv">4</span>, <span class="fl">3.7</span>, <span class="fl">3.3</span>, <span class="dv">3</span>, <span class="fl">2.7</span>, <span class="fl">2.3</span>, <span class="dv">2</span>, <span class="fl">1.7</span>, <span class="fl">1.3</span>, <span class="dv">1</span>, <span class="fl">0.7</span>, <span class="dv">0</span>, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
-<span id="cb66-388"><a href="#cb66-388"></a>)</span>
-<span id="cb66-389"><a href="#cb66-389"></a></span>
-<span id="cb66-390"><a href="#cb66-390"></a>gpa_conversion</span>
-<span id="cb66-391"><a href="#cb66-391"></a><span class="in">```</span></span>
-<span id="cb66-392"><a href="#cb66-392"></a></span>
-<span id="cb66-393"><a href="#cb66-393"></a>How many total student enrollments are there in each department?</span>
-<span id="cb66-394"><a href="#cb66-394"></a>Order from high to low.</span>
-<span id="cb66-395"><a href="#cb66-395"></a></span>
-<span id="cb66-398"><a href="#cb66-398"></a><span class="in">```{r}</span></span>
-<span id="cb66-399"><a href="#cb66-399"></a>courses <span class="sc">|&gt;</span> </span>
-<span id="cb66-400"><a href="#cb66-400"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
-<span id="cb66-401"><a href="#cb66-401"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(enroll)) <span class="sc">|&gt;</span></span>
-<span id="cb66-402"><a href="#cb66-402"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span>
-<span id="cb66-403"><a href="#cb66-403"></a><span class="in">```</span></span>
-<span id="cb66-404"><a href="#cb66-404"></a></span>
-<span id="cb66-405"><a href="#cb66-405"></a><span class="fu">### ✏️ Compute Student GPA</span></span>
-<span id="cb66-406"><a href="#cb66-406"></a></span>
-<span id="cb66-407"><a href="#cb66-407"></a>What's the grade-point average (GPA) for each student?</span>
-<span id="cb66-408"><a href="#cb66-408"></a></span>
-<span id="cb66-411"><a href="#cb66-411"></a><span class="in">```{r}</span></span>
-<span id="cb66-412"><a href="#cb66-412"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb66-413"><a href="#cb66-413"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb66-414"><a href="#cb66-414"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
-<span id="cb66-415"><a href="#cb66-415"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb66-416"><a href="#cb66-416"></a><span class="in">```</span></span>
-<span id="cb66-417"><a href="#cb66-417"></a></span>
-<span id="cb66-418"><a href="#cb66-418"></a><span class="fu">### ✏️ Compute Median GPA</span></span>
-<span id="cb66-419"><a href="#cb66-419"></a></span>
-<span id="cb66-420"><a href="#cb66-420"></a>What's the median GPA across all students?</span>
-<span id="cb66-421"><a href="#cb66-421"></a></span>
-<span id="cb66-424"><a href="#cb66-424"></a><span class="in">```{r}</span></span>
-<span id="cb66-425"><a href="#cb66-425"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb66-426"><a href="#cb66-426"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb66-427"><a href="#cb66-427"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
-<span id="cb66-428"><a href="#cb66-428"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb66-429"><a href="#cb66-429"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(gpa))</span>
-<span id="cb66-430"><a href="#cb66-430"></a><span class="in">```</span></span>
-<span id="cb66-431"><a href="#cb66-431"></a></span>
-<span id="cb66-432"><a href="#cb66-432"></a><span class="fu">### ✏️ Find Grades Below B+</span></span>
-<span id="cb66-433"><a href="#cb66-433"></a></span>
-<span id="cb66-434"><a href="#cb66-434"></a>What fraction of grades are below B+?</span>
-<span id="cb66-435"><a href="#cb66-435"></a></span>
-<span id="cb66-438"><a href="#cb66-438"></a><span class="in">```{r}</span></span>
-<span id="cb66-439"><a href="#cb66-439"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb66-440"><a href="#cb66-440"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb66-441"><a href="#cb66-441"></a>  <span class="fu">mutate</span>(<span class="at">below_b_plus =</span> (gp <span class="sc">&lt;</span> <span class="fl">3.3</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb66-442"><a href="#cb66-442"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(below_b_plus, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb66-443"><a href="#cb66-443"></a><span class="in">```</span></span>
-<span id="cb66-444"><a href="#cb66-444"></a></span>
-<span id="cb66-445"><a href="#cb66-445"></a><span class="fu">### ✏️ Compute Instructor GPA</span></span>
-<span id="cb66-446"><a href="#cb66-446"></a></span>
-<span id="cb66-447"><a href="#cb66-447"></a>What's the grade-point average for each instructor?</span>
-<span id="cb66-448"><a href="#cb66-448"></a>Order from low to high.</span>
-<span id="cb66-449"><a href="#cb66-449"></a></span>
-<span id="cb66-452"><a href="#cb66-452"></a><span class="in">```{r}</span></span>
-<span id="cb66-453"><a href="#cb66-453"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb66-454"><a href="#cb66-454"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb66-455"><a href="#cb66-455"></a>  <span class="fu">left_join</span>(courses) <span class="sc">|&gt;</span></span>
-<span id="cb66-456"><a href="#cb66-456"></a>  <span class="fu">group_by</span>(iid) <span class="sc">|&gt;</span></span>
-<span id="cb66-457"><a href="#cb66-457"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb66-458"><a href="#cb66-458"></a>  <span class="fu">arrange</span>(gpa)</span>
-<span id="cb66-459"><a href="#cb66-459"></a><span class="in">```</span></span>
-<span id="cb66-460"><a href="#cb66-460"></a></span>
-<span id="cb66-461"><a href="#cb66-461"></a><span class="fu">### ✏️ Estimate Dept GPA</span></span>
-<span id="cb66-462"><a href="#cb66-462"></a></span>
-<span id="cb66-463"><a href="#cb66-463"></a>CHALLENGE: Estimate the grade-point average for each department, and sort from low to high.</span>
-<span id="cb66-464"><a href="#cb66-464"></a>NOTE: Don't include cross-listed courses.</span>
-<span id="cb66-465"><a href="#cb66-465"></a>Students in cross-listed courses could be enrolled under either department, and we do not know which department to assign the grade to.</span>
-<span id="cb66-466"><a href="#cb66-466"></a>HINT: You'll need to do multiple joins.</span>
-<span id="cb66-467"><a href="#cb66-467"></a></span>
-<span id="cb66-470"><a href="#cb66-470"></a><span class="in">```{r}</span></span>
-<span id="cb66-471"><a href="#cb66-471"></a>cross_listed <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
-<span id="cb66-472"><a href="#cb66-472"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
-<span id="cb66-473"><a href="#cb66-473"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
-<span id="cb66-474"><a href="#cb66-474"></a></span>
-<span id="cb66-475"><a href="#cb66-475"></a>grades <span class="sc">|&gt;</span></span>
-<span id="cb66-476"><a href="#cb66-476"></a>  <span class="fu">anti_join</span>(cross_listed) <span class="sc">|&gt;</span></span>
-<span id="cb66-477"><a href="#cb66-477"></a>  <span class="fu">inner_join</span>(courses) <span class="sc">|&gt;</span></span>
-<span id="cb66-478"><a href="#cb66-478"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
-<span id="cb66-479"><a href="#cb66-479"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
-<span id="cb66-480"><a href="#cb66-480"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb66-481"><a href="#cb66-481"></a>  <span class="fu">arrange</span>(gpa)</span>
-<span id="cb66-482"><a href="#cb66-482"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb66-1"><a href="#cb66-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Join"</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-label="3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
+<span id="cb66-4"><a href="#cb66-4" aria-label="4"></a><span class="co">---</span></span>
+<span id="cb66-5"><a href="#cb66-5" aria-label="5"></a></span>
+<span id="cb66-6"><a href="#cb66-6" aria-label="6"></a><span class="fu">## Join Keys</span></span>
+<span id="cb66-7"><a href="#cb66-7" aria-label="7"></a></span>
+<span id="cb66-8"><a href="#cb66-8" aria-label="8"></a><span class="fu">### ✏️ Spot Key Mismatch</span></span>
+<span id="cb66-9"><a href="#cb66-9" aria-label="9"></a></span>
+<span id="cb66-10"><a href="#cb66-10" aria-label="10"></a>Define two new datasets, with different students and courses:</span>
+<span id="cb66-11"><a href="#cb66-11" aria-label="11"></a></span>
+<span id="cb66-14"><a href="#cb66-14" aria-label="12"></a><span class="in">```{r}</span></span>
+<span id="cb66-15"><a href="#cb66-15" aria-label="13"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb66-16"><a href="#cb66-16" aria-label="14"></a>students_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb66-17"><a href="#cb66-17" aria-label="15"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>),</span>
+<span id="cb66-18"><a href="#cb66-18" aria-label="16"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>)</span>
+<span id="cb66-19"><a href="#cb66-19" aria-label="17"></a>)</span>
+<span id="cb66-20"><a href="#cb66-20" aria-label="18"></a></span>
+<span id="cb66-21"><a href="#cb66-21" aria-label="19"></a><span class="co"># Check it out</span></span>
+<span id="cb66-22"><a href="#cb66-22" aria-label="20"></a>students_2</span>
+<span id="cb66-23"><a href="#cb66-23" aria-label="21"></a></span>
+<span id="cb66-24"><a href="#cb66-24" aria-label="22"></a>enrollments_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb66-25"><a href="#cb66-25" aria-label="23"></a>  <span class="at">course =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"COMP 101"</span>),</span>
+<span id="cb66-26"><a href="#cb66-26" aria-label="24"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">19</span>)</span>
+<span id="cb66-27"><a href="#cb66-27" aria-label="25"></a>)</span>
+<span id="cb66-28"><a href="#cb66-28" aria-label="26"></a></span>
+<span id="cb66-29"><a href="#cb66-29" aria-label="27"></a><span class="co"># Check it out</span></span>
+<span id="cb66-30"><a href="#cb66-30" aria-label="28"></a>enrollments_2</span>
+<span id="cb66-31"><a href="#cb66-31" aria-label="29"></a><span class="in">```</span></span>
+<span id="cb66-32"><a href="#cb66-32" aria-label="30"></a></span>
+<span id="cb66-33"><a href="#cb66-33" aria-label="31"></a>To connect the course enrollments to the students' courses, try to do a <span class="in">`left_join()`</span>.</span>
+<span id="cb66-34"><a href="#cb66-34" aria-label="32"></a>You get an error!</span>
+<span id="cb66-35"><a href="#cb66-35" aria-label="33"></a>Identify the problem by reviewing the error message and the datasets we're trying to join.</span>
+<span id="cb66-36"><a href="#cb66-36" aria-label="34"></a></span>
+<span id="cb66-39"><a href="#cb66-39" aria-label="35"></a><span class="in">```{r}</span></span>
+<span id="cb66-40"><a href="#cb66-40" aria-label="36"></a><span class="co">#| eval: false  # keep this false since it will produce an error</span></span>
+<span id="cb66-41"><a href="#cb66-41" aria-label="37"></a></span>
+<span id="cb66-42"><a href="#cb66-42" aria-label="38"></a><span class="co"># students_2 |&gt;</span></span>
+<span id="cb66-43"><a href="#cb66-43" aria-label="39"></a><span class="co">#   left_join(enrollments_2)</span></span>
+<span id="cb66-44"><a href="#cb66-44" aria-label="40"></a><span class="in">```</span></span>
+<span id="cb66-45"><a href="#cb66-45" aria-label="41"></a></span>
+<span id="cb66-46"><a href="#cb66-46" aria-label="42"></a><span class="fu">### ✏️ Specify Join Keys</span></span>
+<span id="cb66-47"><a href="#cb66-47" aria-label="43"></a></span>
+<span id="cb66-48"><a href="#cb66-48" aria-label="44"></a>The problem is that course name, the **key** or variable that links these two datasets, is labeled differently: <span class="in">`class`</span> in the <span class="in">`students_2`</span> data and <span class="in">`course`</span> in the <span class="in">`enrollments_2`</span> data.</span>
+<span id="cb66-49"><a href="#cb66-49" aria-label="45"></a>Thus we have to specify these keys in our code:</span>
+<span id="cb66-50"><a href="#cb66-50" aria-label="46"></a></span>
+<span id="cb66-53"><a href="#cb66-53" aria-label="47"></a><span class="in">```{r}</span></span>
+<span id="cb66-54"><a href="#cb66-54" aria-label="48"></a><span class="co"># students_2 |&gt;</span></span>
+<span id="cb66-55"><a href="#cb66-55" aria-label="49"></a><span class="co">#   left_join(enrollments_2, join_by(class == course))</span></span>
+<span id="cb66-56"><a href="#cb66-56" aria-label="50"></a><span class="in">```</span></span>
+<span id="cb66-57"><a href="#cb66-57" aria-label="51"></a></span>
+<span id="cb66-60"><a href="#cb66-60" aria-label="52"></a><span class="in">```{r}</span></span>
+<span id="cb66-61"><a href="#cb66-61" aria-label="53"></a><span class="co">#| eval: false  # keep this false since it will produce an error</span></span>
+<span id="cb66-62"><a href="#cb66-62" aria-label="54"></a></span>
+<span id="cb66-63"><a href="#cb66-63" aria-label="55"></a><span class="co"># The order of the keys is important:</span></span>
+<span id="cb66-64"><a href="#cb66-64" aria-label="56"></a><span class="co"># join_by("left data key" == "right data key")</span></span>
+<span id="cb66-65"><a href="#cb66-65" aria-label="57"></a><span class="co"># The order is mixed up here, thus we get an error:</span></span>
+<span id="cb66-66"><a href="#cb66-66" aria-label="58"></a><span class="co"># students_2 |&gt;</span></span>
+<span id="cb66-67"><a href="#cb66-67" aria-label="59"></a><span class="co">#   left_join(enrollments_2, join_by(course == class))</span></span>
+<span id="cb66-68"><a href="#cb66-68" aria-label="60"></a><span class="in">```</span></span>
+<span id="cb66-69"><a href="#cb66-69" aria-label="61"></a></span>
+<span id="cb66-70"><a href="#cb66-70" aria-label="62"></a><span class="fu">### ✏️ Spot Shared Columns</span></span>
+<span id="cb66-71"><a href="#cb66-71" aria-label="63"></a></span>
+<span id="cb66-72"><a href="#cb66-72" aria-label="64"></a>Define another set of fake data which adds grade information:</span>
+<span id="cb66-73"><a href="#cb66-73" aria-label="65"></a></span>
+<span id="cb66-76"><a href="#cb66-76" aria-label="66"></a><span class="in">```{r}</span></span>
+<span id="cb66-77"><a href="#cb66-77" aria-label="67"></a><span class="co"># Add student grades in each course</span></span>
+<span id="cb66-78"><a href="#cb66-78" aria-label="68"></a>students_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb66-79"><a href="#cb66-79" aria-label="69"></a>  <span class="at">student =</span> <span class="fu">c</span>(<span class="st">"Y"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>, <span class="st">"Z"</span>),</span>
+<span id="cb66-80"><a href="#cb66-80" aria-label="70"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"COMP 101"</span>, <span class="st">"BIOL 101"</span>, <span class="st">"POLI 101"</span>, <span class="st">"COMP 101"</span>),</span>
+<span id="cb66-81"><a href="#cb66-81" aria-label="71"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"S"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>)</span>
+<span id="cb66-82"><a href="#cb66-82" aria-label="72"></a>)</span>
+<span id="cb66-83"><a href="#cb66-83" aria-label="73"></a></span>
+<span id="cb66-84"><a href="#cb66-84" aria-label="74"></a><span class="co"># Check it out</span></span>
+<span id="cb66-85"><a href="#cb66-85" aria-label="75"></a>students_3</span>
+<span id="cb66-86"><a href="#cb66-86" aria-label="76"></a></span>
+<span id="cb66-87"><a href="#cb66-87" aria-label="77"></a><span class="co"># Add average grades in each course</span></span>
+<span id="cb66-88"><a href="#cb66-88" aria-label="78"></a>enrollments_3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb66-89"><a href="#cb66-89" aria-label="79"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"ART 101"</span>, <span class="st">"BIOL 101"</span>,<span class="st">"COMP 101"</span>),</span>
+<span id="cb66-90"><a href="#cb66-90" aria-label="80"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>),</span>
+<span id="cb66-91"><a href="#cb66-91" aria-label="81"></a>  <span class="at">enrollment =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">18</span>, <span class="dv">19</span>)</span>
+<span id="cb66-92"><a href="#cb66-92" aria-label="82"></a>)</span>
+<span id="cb66-93"><a href="#cb66-93" aria-label="83"></a></span>
+<span id="cb66-94"><a href="#cb66-94" aria-label="84"></a><span class="co"># Check it out</span></span>
+<span id="cb66-95"><a href="#cb66-95" aria-label="85"></a>enrollments_3</span>
+<span id="cb66-96"><a href="#cb66-96" aria-label="86"></a><span class="in">```</span></span>
+<span id="cb66-97"><a href="#cb66-97" aria-label="87"></a></span>
+<span id="cb66-98"><a href="#cb66-98" aria-label="88"></a>Try doing a <span class="in">`left_join()`</span> to link the students' classes to their enrollment info.</span>
+<span id="cb66-99"><a href="#cb66-99" aria-label="89"></a>Did this work?</span>
+<span id="cb66-100"><a href="#cb66-100" aria-label="90"></a>Try and figure out the culprit by examining the output.</span>
+<span id="cb66-101"><a href="#cb66-101" aria-label="91"></a></span>
+<span id="cb66-104"><a href="#cb66-104" aria-label="92"></a><span class="in">```{r}</span></span>
+<span id="cb66-105"><a href="#cb66-105" aria-label="93"></a>students_3 <span class="sc">|&gt;</span></span>
+<span id="cb66-106"><a href="#cb66-106" aria-label="94"></a>  <span class="fu">left_join</span>(enrollments_3)</span>
+<span id="cb66-107"><a href="#cb66-107" aria-label="95"></a><span class="in">```</span></span>
+<span id="cb66-108"><a href="#cb66-108" aria-label="96"></a></span>
+<span id="cb66-109"><a href="#cb66-109" aria-label="97"></a><span class="fu">### ✏️ Interpret `grade.x` &amp; `grade.y`</span></span>
+<span id="cb66-110"><a href="#cb66-110" aria-label="98"></a></span>
+<span id="cb66-111"><a href="#cb66-111" aria-label="99"></a>The issue here is that our datasets have *2* column names in common: <span class="in">`class`</span> and <span class="in">`grade`</span>.</span>
+<span id="cb66-112"><a href="#cb66-112" aria-label="100"></a>BUT <span class="in">`grade`</span> is measuring 2 different things here: individual student grades in <span class="in">`students_3`</span> and average student grades in <span class="in">`enrollments_3`</span>.</span>
+<span id="cb66-113"><a href="#cb66-113" aria-label="101"></a>Thus it doesn't make sense to try to join the datasets with respect to this variable.</span>
+<span id="cb66-114"><a href="#cb66-114" aria-label="102"></a>We can again solve this by specifying that we want to join the datasets using the <span class="in">`class`</span> variable as a *key*.</span>
+<span id="cb66-115"><a href="#cb66-115" aria-label="103"></a>What are <span class="in">`grade.x`</span> and <span class="in">`grade.y`</span>?</span>
+<span id="cb66-116"><a href="#cb66-116" aria-label="104"></a></span>
+<span id="cb66-119"><a href="#cb66-119" aria-label="105"></a><span class="in">```{r}</span></span>
+<span id="cb66-120"><a href="#cb66-120" aria-label="106"></a>students_3 <span class="sc">|&gt;</span></span>
+<span id="cb66-121"><a href="#cb66-121" aria-label="107"></a>  <span class="fu">left_join</span>(enrollments_3, <span class="fu">join_by</span>(class <span class="sc">==</span> class))</span>
+<span id="cb66-122"><a href="#cb66-122" aria-label="108"></a><span class="in">```</span></span>
+<span id="cb66-123"><a href="#cb66-123" aria-label="109"></a></span>
+<span id="cb66-124"><a href="#cb66-124" aria-label="110"></a><span class="fu">## Choosing Joins</span></span>
+<span id="cb66-125"><a href="#cb66-125" aria-label="111"></a></span>
+<span id="cb66-126"><a href="#cb66-126" aria-label="112"></a>Before applying these ideas to bigger datasets, let's practice identifying which join is appropriate in different scenarios.</span>
+<span id="cb66-127"><a href="#cb66-127" aria-label="113"></a>Define the following fake data on <span class="in">`voters`</span> (people who *have* voted) and `contact` info for voting age adults (people who *could* vote):</span>
+<span id="cb66-128"><a href="#cb66-128" aria-label="114"></a></span>
+<span id="cb66-131"><a href="#cb66-131" aria-label="115"></a><span class="in">```{r}</span></span>
+<span id="cb66-132"><a href="#cb66-132" aria-label="116"></a><span class="co"># People who have voted</span></span>
+<span id="cb66-133"><a href="#cb66-133" aria-label="117"></a>voters <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb66-134"><a href="#cb66-134" aria-label="118"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"G"</span>),</span>
+<span id="cb66-135"><a href="#cb66-135" aria-label="119"></a>  <span class="at">times_voted =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">17</span>, <span class="dv">6</span>, <span class="dv">20</span>)</span>
+<span id="cb66-136"><a href="#cb66-136" aria-label="120"></a>)</span>
+<span id="cb66-137"><a href="#cb66-137" aria-label="121"></a></span>
+<span id="cb66-138"><a href="#cb66-138" aria-label="122"></a>voters</span>
+<span id="cb66-139"><a href="#cb66-139" aria-label="123"></a></span>
+<span id="cb66-140"><a href="#cb66-140" aria-label="124"></a><span class="co"># Contact info for voting age adults</span></span>
+<span id="cb66-141"><a href="#cb66-141" aria-label="125"></a>contact <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb66-142"><a href="#cb66-142" aria-label="126"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
+<span id="cb66-143"><a href="#cb66-143" aria-label="127"></a>  <span class="at">address =</span> <span class="fu">c</span>(<span class="st">"summit"</span>, <span class="st">"grand"</span>, <span class="st">"snelling"</span>, <span class="st">"fairview"</span>),</span>
+<span id="cb66-144"><a href="#cb66-144" aria-label="128"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">89</span>, <span class="dv">43</span>, <span class="dv">38</span>)</span>
+<span id="cb66-145"><a href="#cb66-145" aria-label="129"></a>)</span>
+<span id="cb66-146"><a href="#cb66-146" aria-label="130"></a></span>
+<span id="cb66-147"><a href="#cb66-147" aria-label="131"></a>contact</span>
+<span id="cb66-148"><a href="#cb66-148" aria-label="132"></a><span class="in">```</span></span>
+<span id="cb66-149"><a href="#cb66-149" aria-label="133"></a></span>
+<span id="cb66-150"><a href="#cb66-150" aria-label="134"></a>Use the appropriate join for each prompt below.</span>
+<span id="cb66-151"><a href="#cb66-151" aria-label="135"></a>In each case, think before you type:</span>
+<span id="cb66-152"><a href="#cb66-152" aria-label="136"></a></span>
+<span id="cb66-153"><a href="#cb66-153" aria-label="137"></a><span class="ss">-   </span>What dataset goes on the left?</span>
+<span id="cb66-154"><a href="#cb66-154" aria-label="138"></a><span class="ss">-   </span>What do you want the resulting dataset to look like? How many rows and columns will it have?</span>
+<span id="cb66-155"><a href="#cb66-155" aria-label="139"></a></span>
+<span id="cb66-156"><a href="#cb66-156" aria-label="140"></a><span class="fu">### ✏️ Find Non-Voters</span></span>
+<span id="cb66-157"><a href="#cb66-157" aria-label="141"></a></span>
+<span id="cb66-158"><a href="#cb66-158" aria-label="142"></a>We want contact info for people who HAVEN'T voted.</span>
+<span id="cb66-159"><a href="#cb66-159" aria-label="143"></a></span>
+<span id="cb66-162"><a href="#cb66-162" aria-label="144"></a><span class="in">```{r}</span></span>
+<span id="cb66-163"><a href="#cb66-163" aria-label="145"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb66-164"><a href="#cb66-164" aria-label="146"></a>  <span class="fu">anti_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
+<span id="cb66-165"><a href="#cb66-165" aria-label="147"></a><span class="in">```</span></span>
+<span id="cb66-166"><a href="#cb66-166" aria-label="148"></a></span>
+<span id="cb66-167"><a href="#cb66-167" aria-label="149"></a><span class="fu">### ✏️ Find Voter Contacts</span></span>
+<span id="cb66-168"><a href="#cb66-168" aria-label="150"></a></span>
+<span id="cb66-169"><a href="#cb66-169" aria-label="151"></a>We want contact info for people who HAVE voted.</span>
+<span id="cb66-170"><a href="#cb66-170" aria-label="152"></a></span>
+<span id="cb66-173"><a href="#cb66-173" aria-label="153"></a><span class="in">```{r}</span></span>
+<span id="cb66-174"><a href="#cb66-174" aria-label="154"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb66-175"><a href="#cb66-175" aria-label="155"></a>  <span class="fu">semi_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
+<span id="cb66-176"><a href="#cb66-176" aria-label="156"></a><span class="in">```</span></span>
+<span id="cb66-177"><a href="#cb66-177" aria-label="157"></a></span>
+<span id="cb66-178"><a href="#cb66-178" aria-label="158"></a><span class="fu">### ✏️ Combine All Data</span></span>
+<span id="cb66-179"><a href="#cb66-179" aria-label="159"></a></span>
+<span id="cb66-180"><a href="#cb66-180" aria-label="160"></a>We want any data available on each person.</span>
+<span id="cb66-181"><a href="#cb66-181" aria-label="161"></a></span>
+<span id="cb66-184"><a href="#cb66-184" aria-label="162"></a><span class="in">```{r}</span></span>
+<span id="cb66-185"><a href="#cb66-185" aria-label="163"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb66-186"><a href="#cb66-186" aria-label="164"></a>  <span class="fu">full_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
+<span id="cb66-187"><a href="#cb66-187" aria-label="165"></a><span class="in">```</span></span>
+<span id="cb66-188"><a href="#cb66-188" aria-label="166"></a></span>
+<span id="cb66-189"><a href="#cb66-189" aria-label="167"></a><span class="fu">### ✏️ Add Contacts to Roster</span></span>
+<span id="cb66-190"><a href="#cb66-190" aria-label="168"></a></span>
+<span id="cb66-191"><a href="#cb66-191" aria-label="169"></a>When possible, we want to add contact info to the voting roster.</span>
+<span id="cb66-192"><a href="#cb66-192" aria-label="170"></a></span>
+<span id="cb66-195"><a href="#cb66-195" aria-label="171"></a><span class="in">```{r}</span></span>
+<span id="cb66-196"><a href="#cb66-196" aria-label="172"></a>contact <span class="sc">|&gt;</span> </span>
+<span id="cb66-197"><a href="#cb66-197" aria-label="173"></a>  <span class="fu">left_join</span>(voters, <span class="fu">join_by</span>(name <span class="sc">==</span> id))</span>
+<span id="cb66-198"><a href="#cb66-198" aria-label="174"></a><span class="in">```</span></span>
+<span id="cb66-199"><a href="#cb66-199" aria-label="175"></a></span>
+<span id="cb66-200"><a href="#cb66-200" aria-label="176"></a><span class="fu">## Grades &amp; Courses</span></span>
+<span id="cb66-201"><a href="#cb66-201" aria-label="177"></a></span>
+<span id="cb66-202"><a href="#cb66-202" aria-label="178"></a><span class="fu">### ✏️ Check Data Dimensions</span></span>
+<span id="cb66-203"><a href="#cb66-203" aria-label="179"></a></span>
+<span id="cb66-204"><a href="#cb66-204" aria-label="180"></a>Let's apply these ideas to some bigger datasets.</span>
+<span id="cb66-205"><a href="#cb66-205" aria-label="181"></a>In <span class="in">`grades`</span>, each row is a student-class pair with information on:</span>
+<span id="cb66-206"><a href="#cb66-206" aria-label="182"></a></span>
+<span id="cb66-207"><a href="#cb66-207" aria-label="183"></a><span class="ss">-   </span><span class="in">`sid`</span> = student ID</span>
+<span id="cb66-208"><a href="#cb66-208" aria-label="184"></a><span class="ss">-   </span><span class="in">`grade`</span> = student's grade</span>
+<span id="cb66-209"><a href="#cb66-209" aria-label="185"></a><span class="ss">-   </span><span class="in">`sessionID`</span> = an identifier of the class section</span>
+<span id="cb66-210"><a href="#cb66-210" aria-label="186"></a></span>
+<span id="cb66-213"><a href="#cb66-213" aria-label="187"></a><span class="in">```{r}</span></span>
+<span id="cb66-214"><a href="#cb66-214" aria-label="188"></a><span class="co"># Get rid of some duplicate rows!</span></span>
+<span id="cb66-215"><a href="#cb66-215" aria-label="189"></a>grades <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/grades.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb66-216"><a href="#cb66-216" aria-label="190"></a>  <span class="fu">distinct</span>(sid, sessionID, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb66-217"><a href="#cb66-217" aria-label="191"></a><span class="fu">head</span>(grades)</span>
+<span id="cb66-218"><a href="#cb66-218" aria-label="192"></a><span class="in">```</span></span>
+<span id="cb66-219"><a href="#cb66-219" aria-label="193"></a></span>
+<span id="cb66-220"><a href="#cb66-220" aria-label="194"></a>In <span class="in">`courses`</span>, each row corresponds to a class section with information on:</span>
+<span id="cb66-221"><a href="#cb66-221" aria-label="195"></a></span>
+<span id="cb66-222"><a href="#cb66-222" aria-label="196"></a><span class="ss">-   </span><span class="in">`sessionID`</span> = an identifier of the class section</span>
+<span id="cb66-223"><a href="#cb66-223" aria-label="197"></a><span class="ss">-   </span><span class="in">`dept`</span> = department</span>
+<span id="cb66-224"><a href="#cb66-224" aria-label="198"></a><span class="ss">-   </span><span class="in">`level`</span> = course level (eg: 100)</span>
+<span id="cb66-225"><a href="#cb66-225" aria-label="199"></a><span class="ss">-   </span><span class="in">`sem`</span> = semester</span>
+<span id="cb66-226"><a href="#cb66-226" aria-label="200"></a><span class="ss">-   </span><span class="in">`enroll`</span> = enrollment (number of students)</span>
+<span id="cb66-227"><a href="#cb66-227" aria-label="201"></a><span class="ss">-   </span><span class="in">`iid`</span> = instructor ID</span>
+<span id="cb66-228"><a href="#cb66-228" aria-label="202"></a></span>
+<span id="cb66-231"><a href="#cb66-231" aria-label="203"></a><span class="in">```{r}</span></span>
+<span id="cb66-232"><a href="#cb66-232" aria-label="204"></a>courses <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/courses.csv"</span>)</span>
+<span id="cb66-233"><a href="#cb66-233" aria-label="205"></a><span class="fu">head</span>(courses)</span>
+<span id="cb66-234"><a href="#cb66-234" aria-label="206"></a><span class="in">```</span></span>
+<span id="cb66-235"><a href="#cb66-235" aria-label="207"></a></span>
+<span id="cb66-236"><a href="#cb66-236" aria-label="208"></a>Use R code to take a quick glance at the data.</span>
+<span id="cb66-237"><a href="#cb66-237" aria-label="209"></a></span>
+<span id="cb66-240"><a href="#cb66-240" aria-label="210"></a><span class="in">```{r}</span></span>
+<span id="cb66-241"><a href="#cb66-241" aria-label="211"></a><span class="co"># How many observations (rows) and variables (columns) are there in the grades data?</span></span>
+<span id="cb66-242"><a href="#cb66-242" aria-label="212"></a><span class="fu">dim</span>(grades)</span>
+<span id="cb66-243"><a href="#cb66-243" aria-label="213"></a></span>
+<span id="cb66-244"><a href="#cb66-244" aria-label="214"></a><span class="co"># How many observations (rows) and variables (columns) are there in the courses data?</span></span>
+<span id="cb66-245"><a href="#cb66-245" aria-label="215"></a><span class="fu">dim</span>(courses)</span>
+<span id="cb66-246"><a href="#cb66-246" aria-label="216"></a></span>
+<span id="cb66-247"><a href="#cb66-247" aria-label="217"></a><span class="in">```</span></span>
+<span id="cb66-248"><a href="#cb66-248" aria-label="218"></a></span>
+<span id="cb66-249"><a href="#cb66-249" aria-label="219"></a><span class="fu">### ✏️ Combine Cross-Listed Sections</span></span>
+<span id="cb66-250"><a href="#cb66-250" aria-label="220"></a></span>
+<span id="cb66-251"><a href="#cb66-251" aria-label="221"></a>How big are the classes?</span>
+<span id="cb66-252"><a href="#cb66-252" aria-label="222"></a></span>
+<span id="cb66-253"><a href="#cb66-253" aria-label="223"></a>Before digging in, note that some courses are listed twice in the <span class="in">`courses`</span> data:</span>
+<span id="cb66-254"><a href="#cb66-254" aria-label="224"></a></span>
+<span id="cb66-257"><a href="#cb66-257" aria-label="225"></a><span class="in">```{r}</span></span>
+<span id="cb66-258"><a href="#cb66-258" aria-label="226"></a>courses <span class="sc">|&gt;</span></span>
+<span id="cb66-259"><a href="#cb66-259" aria-label="227"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
+<span id="cb66-260"><a href="#cb66-260" aria-label="228"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb66-261"><a href="#cb66-261" aria-label="229"></a><span class="in">```</span></span>
+<span id="cb66-262"><a href="#cb66-262" aria-label="230"></a></span>
+<span id="cb66-263"><a href="#cb66-263" aria-label="231"></a>If we pick out just 1 of these, we learn that some courses are cross-listed in multiple departments:</span>
+<span id="cb66-264"><a href="#cb66-264" aria-label="232"></a></span>
+<span id="cb66-267"><a href="#cb66-267" aria-label="233"></a><span class="in">```{r}</span></span>
+<span id="cb66-268"><a href="#cb66-268" aria-label="234"></a>courses <span class="sc">|&gt;</span></span>
+<span id="cb66-269"><a href="#cb66-269" aria-label="235"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session2047"</span>)</span>
+<span id="cb66-270"><a href="#cb66-270" aria-label="236"></a><span class="in">```</span></span>
+<span id="cb66-271"><a href="#cb66-271" aria-label="237"></a></span>
+<span id="cb66-272"><a href="#cb66-272" aria-label="238"></a>For our class size exploration, obtain the *total* enrollments in each <span class="in">`sessionID`</span>, combining any cross-listed sections.</span>
+<span id="cb66-273"><a href="#cb66-273" aria-label="239"></a>Save this as <span class="in">`courses_combined`</span>.</span>
+<span id="cb66-274"><a href="#cb66-274" aria-label="240"></a>NOTE: There's no joining to do here!</span>
+<span id="cb66-275"><a href="#cb66-275" aria-label="241"></a></span>
+<span id="cb66-278"><a href="#cb66-278" aria-label="242"></a><span class="in">```{r}</span></span>
+<span id="cb66-279"><a href="#cb66-279" aria-label="243"></a>courses_combined <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
+<span id="cb66-280"><a href="#cb66-280" aria-label="244"></a>  <span class="fu">group_by</span>(sessionID) <span class="sc">|&gt;</span></span>
+<span id="cb66-281"><a href="#cb66-281" aria-label="245"></a>  <span class="fu">summarize</span>(<span class="at">enroll =</span> <span class="fu">sum</span>(enroll))</span>
+<span id="cb66-282"><a href="#cb66-282" aria-label="246"></a></span>
+<span id="cb66-283"><a href="#cb66-283" aria-label="247"></a><span class="co"># Check that this has 1695 rows and 2 columns</span></span>
+<span id="cb66-284"><a href="#cb66-284" aria-label="248"></a><span class="fu">dim</span>(courses_combined)</span>
+<span id="cb66-285"><a href="#cb66-285" aria-label="249"></a><span class="in">```</span></span>
+<span id="cb66-286"><a href="#cb66-286" aria-label="250"></a></span>
+<span id="cb66-287"><a href="#cb66-287" aria-label="251"></a><span class="fu">### ✏️ Compute Median Class Size</span></span>
+<span id="cb66-288"><a href="#cb66-288" aria-label="252"></a></span>
+<span id="cb66-289"><a href="#cb66-289" aria-label="253"></a>Let's first examine the question of class size from the *administration*'s viewpoint.</span>
+<span id="cb66-290"><a href="#cb66-290" aria-label="254"></a>To this end, calculate the median class size across all class sections.</span>
+<span id="cb66-291"><a href="#cb66-291" aria-label="255"></a>(The median is the *middle* or 50th percentile. Unlike the *mean*, it's not skewed by outliers.) THINK FIRST:</span>
+<span id="cb66-292"><a href="#cb66-292" aria-label="256"></a></span>
+<span id="cb66-293"><a href="#cb66-293" aria-label="257"></a><span class="ss">-   </span>Which of the 2 datasets do you need to answer this question? One? Both?</span>
+<span id="cb66-294"><a href="#cb66-294" aria-label="258"></a><span class="ss">-   </span>If you need course information, use <span class="in">`courses_combined`</span> not <span class="in">`courses`</span>.</span>
+<span id="cb66-295"><a href="#cb66-295" aria-label="259"></a><span class="ss">-   </span>Do you have to do any joining? If so, which dataset will go on the left, i.e. which dataset includes your primary observations of interest? Which join function will you need?</span>
+<span id="cb66-296"><a href="#cb66-296" aria-label="260"></a></span>
+<span id="cb66-299"><a href="#cb66-299" aria-label="261"></a><span class="in">```{r}</span></span>
+<span id="cb66-300"><a href="#cb66-300" aria-label="262"></a>courses_combined <span class="sc">|&gt;</span> </span>
+<span id="cb66-301"><a href="#cb66-301" aria-label="263"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(enroll))</span>
+<span id="cb66-302"><a href="#cb66-302" aria-label="264"></a><span class="in">```</span></span>
+<span id="cb66-303"><a href="#cb66-303" aria-label="265"></a></span>
+<span id="cb66-304"><a href="#cb66-304" aria-label="266"></a><span class="fu">### ✏️ Compute Student Class Size</span></span>
+<span id="cb66-305"><a href="#cb66-305" aria-label="267"></a></span>
+<span id="cb66-306"><a href="#cb66-306" aria-label="268"></a>But how big are classes from the student perspective?</span>
+<span id="cb66-307"><a href="#cb66-307" aria-label="269"></a>To this end, calculate the median class size for each individual student.</span>
+<span id="cb66-308"><a href="#cb66-308" aria-label="270"></a>Once you have the correct output, store it as <span class="in">`student_class_size`</span>.</span>
+<span id="cb66-309"><a href="#cb66-309" aria-label="271"></a>THINK FIRST:</span>
+<span id="cb66-310"><a href="#cb66-310" aria-label="272"></a></span>
+<span id="cb66-311"><a href="#cb66-311" aria-label="273"></a><span class="ss">-   </span>Which of the 2 datasets do you need to answer this question? One? Both?</span>
+<span id="cb66-312"><a href="#cb66-312" aria-label="274"></a><span class="ss">-   </span>If you need course information, use <span class="in">`courses_combined`</span> not <span class="in">`courses`</span>.</span>
+<span id="cb66-313"><a href="#cb66-313" aria-label="275"></a><span class="ss">-   </span>Do you have to do any joining? If so, which dataset will go on the left, i.e. which dataset includes your primary observations of interest? Which join function will you need?</span>
+<span id="cb66-314"><a href="#cb66-314" aria-label="276"></a></span>
+<span id="cb66-317"><a href="#cb66-317" aria-label="277"></a><span class="in">```{r}</span></span>
+<span id="cb66-318"><a href="#cb66-318" aria-label="278"></a>student_class_size <span class="ot">&lt;-</span> grades <span class="sc">|&gt;</span> </span>
+<span id="cb66-319"><a href="#cb66-319" aria-label="279"></a>  <span class="fu">left_join</span>(courses_combined) <span class="sc">|&gt;</span> </span>
+<span id="cb66-320"><a href="#cb66-320" aria-label="280"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span> </span>
+<span id="cb66-321"><a href="#cb66-321" aria-label="281"></a>  <span class="fu">summarize</span>(<span class="at">median =</span> <span class="fu">median</span>(enroll))</span>
+<span id="cb66-322"><a href="#cb66-322" aria-label="282"></a>student_class_size</span>
+<span id="cb66-323"><a href="#cb66-323" aria-label="283"></a><span class="in">```</span></span>
+<span id="cb66-324"><a href="#cb66-324" aria-label="284"></a></span>
+<span id="cb66-325"><a href="#cb66-325" aria-label="285"></a><span class="fu">### ✏️ Plot Student Class Sizes</span></span>
+<span id="cb66-326"><a href="#cb66-326" aria-label="286"></a></span>
+<span id="cb66-327"><a href="#cb66-327" aria-label="287"></a>The median class size varies from student to student.</span>
+<span id="cb66-328"><a href="#cb66-328" aria-label="288"></a>To get a sense for the typical student experience and range in student experiences, construct and discuss a histogram of the median class sizes experienced by the students.</span>
+<span id="cb66-329"><a href="#cb66-329" aria-label="289"></a></span>
+<span id="cb66-332"><a href="#cb66-332" aria-label="290"></a><span class="in">```{r}</span></span>
+<span id="cb66-333"><a href="#cb66-333" aria-label="291"></a><span class="fu">ggplot</span>(student_class_size, <span class="fu">aes</span>(<span class="at">x =</span> median)) <span class="sc">+</span></span>
+<span id="cb66-334"><a href="#cb66-334" aria-label="292"></a>  <span class="fu">geom_histogram</span>()</span>
+<span id="cb66-335"><a href="#cb66-335" aria-label="293"></a><span class="in">```</span></span>
+<span id="cb66-336"><a href="#cb66-336" aria-label="294"></a></span>
+<span id="cb66-337"><a href="#cb66-337" aria-label="295"></a><span class="fu">### ✏️ Show `session1986` Students</span></span>
+<span id="cb66-338"><a href="#cb66-338" aria-label="296"></a></span>
+<span id="cb66-339"><a href="#cb66-339" aria-label="297"></a>Show data on the students that enrolled in <span class="in">`session1986`</span>.</span>
+<span id="cb66-340"><a href="#cb66-340" aria-label="298"></a>THINK FIRST: Which of the 2 datasets do you need to answer this question?</span>
+<span id="cb66-341"><a href="#cb66-341" aria-label="299"></a>One?</span>
+<span id="cb66-342"><a href="#cb66-342" aria-label="300"></a>Both?</span>
+<span id="cb66-343"><a href="#cb66-343" aria-label="301"></a></span>
+<span id="cb66-346"><a href="#cb66-346" aria-label="302"></a><span class="in">```{r}</span></span>
+<span id="cb66-347"><a href="#cb66-347" aria-label="303"></a>grades <span class="sc">|&gt;</span> </span>
+<span id="cb66-348"><a href="#cb66-348" aria-label="304"></a>  <span class="fu">filter</span>(sessionID <span class="sc">==</span> <span class="st">"session1986"</span>)</span>
+<span id="cb66-349"><a href="#cb66-349" aria-label="305"></a><span class="in">```</span></span>
+<span id="cb66-350"><a href="#cb66-350" aria-label="306"></a></span>
+<span id="cb66-351"><a href="#cb66-351" aria-label="307"></a><span class="fu">### ✏️ Find Dept E Students</span></span>
+<span id="cb66-352"><a href="#cb66-352" aria-label="308"></a></span>
+<span id="cb66-353"><a href="#cb66-353" aria-label="309"></a>Below is a dataset with all courses in department E:</span>
+<span id="cb66-354"><a href="#cb66-354" aria-label="310"></a></span>
+<span id="cb66-357"><a href="#cb66-357" aria-label="311"></a><span class="in">```{r}</span></span>
+<span id="cb66-358"><a href="#cb66-358" aria-label="312"></a>dept_E <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
+<span id="cb66-359"><a href="#cb66-359" aria-label="313"></a>  <span class="fu">filter</span>(dept <span class="sc">==</span> <span class="st">"E"</span>)</span>
+<span id="cb66-360"><a href="#cb66-360" aria-label="314"></a><span class="in">```</span></span>
+<span id="cb66-361"><a href="#cb66-361" aria-label="315"></a></span>
+<span id="cb66-362"><a href="#cb66-362" aria-label="316"></a>What students enrolled in classes in department E?</span>
+<span id="cb66-363"><a href="#cb66-363" aria-label="317"></a>(We just want info on the students, not the classes.)</span>
+<span id="cb66-364"><a href="#cb66-364" aria-label="318"></a></span>
+<span id="cb66-367"><a href="#cb66-367" aria-label="319"></a><span class="in">```{r}</span></span>
+<span id="cb66-368"><a href="#cb66-368" aria-label="320"></a>grades <span class="sc">|&gt;</span> </span>
+<span id="cb66-369"><a href="#cb66-369" aria-label="321"></a>  <span class="fu">semi_join</span>(dept_E)</span>
+<span id="cb66-370"><a href="#cb66-370" aria-label="322"></a><span class="in">```</span></span>
+<span id="cb66-371"><a href="#cb66-371" aria-label="323"></a></span>
+<span id="cb66-372"><a href="#cb66-372" aria-label="324"></a><span class="fu">## Wrangling Practice</span></span>
+<span id="cb66-373"><a href="#cb66-373" aria-label="325"></a></span>
+<span id="cb66-374"><a href="#cb66-374" aria-label="326"></a><span class="fu">### ✏️ Total Enrollments by Dept</span></span>
+<span id="cb66-375"><a href="#cb66-375" aria-label="327"></a></span>
+<span id="cb66-376"><a href="#cb66-376" aria-label="328"></a>Use all of your wrangling skills to answer the following prompts!</span>
+<span id="cb66-377"><a href="#cb66-377" aria-label="329"></a>THINK FIRST:</span>
+<span id="cb66-378"><a href="#cb66-378" aria-label="330"></a></span>
+<span id="cb66-379"><a href="#cb66-379" aria-label="331"></a><span class="ss">-   </span>Think about what tables you might need to join (if any). Identify the corresponding variables to match.</span>
+<span id="cb66-380"><a href="#cb66-380" aria-label="332"></a><span class="ss">-   </span>You'll need an extra table to convert grades to grade point averages:</span>
+<span id="cb66-381"><a href="#cb66-381" aria-label="333"></a></span>
+<span id="cb66-384"><a href="#cb66-384" aria-label="334"></a><span class="in">```{r}</span></span>
+<span id="cb66-385"><a href="#cb66-385" aria-label="335"></a>gpa_conversion <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb66-386"><a href="#cb66-386" aria-label="336"></a>  <span class="at">grade =</span> <span class="fu">c</span>(<span class="st">"A+"</span>, <span class="st">"A"</span>, <span class="st">"A-"</span>, <span class="st">"B+"</span>, <span class="st">"B"</span>, <span class="st">"B-"</span>, <span class="st">"C+"</span>, <span class="st">"C"</span>, <span class="st">"C-"</span>, <span class="st">"D+"</span>, <span class="st">"D"</span>, <span class="st">"D-"</span>, <span class="st">"NC"</span>, <span class="st">"AU"</span>, <span class="st">"S"</span>),</span>
+<span id="cb66-387"><a href="#cb66-387" aria-label="337"></a>  <span class="at">gp =</span> <span class="fu">c</span>(<span class="fl">4.3</span>, <span class="dv">4</span>, <span class="fl">3.7</span>, <span class="fl">3.3</span>, <span class="dv">3</span>, <span class="fl">2.7</span>, <span class="fl">2.3</span>, <span class="dv">2</span>, <span class="fl">1.7</span>, <span class="fl">1.3</span>, <span class="dv">1</span>, <span class="fl">0.7</span>, <span class="dv">0</span>, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb66-388"><a href="#cb66-388" aria-label="338"></a>)</span>
+<span id="cb66-389"><a href="#cb66-389" aria-label="339"></a></span>
+<span id="cb66-390"><a href="#cb66-390" aria-label="340"></a>gpa_conversion</span>
+<span id="cb66-391"><a href="#cb66-391" aria-label="341"></a><span class="in">```</span></span>
+<span id="cb66-392"><a href="#cb66-392" aria-label="342"></a></span>
+<span id="cb66-393"><a href="#cb66-393" aria-label="343"></a>How many total student enrollments are there in each department?</span>
+<span id="cb66-394"><a href="#cb66-394" aria-label="344"></a>Order from high to low.</span>
+<span id="cb66-395"><a href="#cb66-395" aria-label="345"></a></span>
+<span id="cb66-398"><a href="#cb66-398" aria-label="346"></a><span class="in">```{r}</span></span>
+<span id="cb66-399"><a href="#cb66-399" aria-label="347"></a>courses <span class="sc">|&gt;</span> </span>
+<span id="cb66-400"><a href="#cb66-400" aria-label="348"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
+<span id="cb66-401"><a href="#cb66-401" aria-label="349"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(enroll)) <span class="sc">|&gt;</span></span>
+<span id="cb66-402"><a href="#cb66-402" aria-label="350"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total))</span>
+<span id="cb66-403"><a href="#cb66-403" aria-label="351"></a><span class="in">```</span></span>
+<span id="cb66-404"><a href="#cb66-404" aria-label="352"></a></span>
+<span id="cb66-405"><a href="#cb66-405" aria-label="353"></a><span class="fu">### ✏️ Compute Student GPA</span></span>
+<span id="cb66-406"><a href="#cb66-406" aria-label="354"></a></span>
+<span id="cb66-407"><a href="#cb66-407" aria-label="355"></a>What's the grade-point average (GPA) for each student?</span>
+<span id="cb66-408"><a href="#cb66-408" aria-label="356"></a></span>
+<span id="cb66-411"><a href="#cb66-411" aria-label="357"></a><span class="in">```{r}</span></span>
+<span id="cb66-412"><a href="#cb66-412" aria-label="358"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb66-413"><a href="#cb66-413" aria-label="359"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb66-414"><a href="#cb66-414" aria-label="360"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
+<span id="cb66-415"><a href="#cb66-415" aria-label="361"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb66-416"><a href="#cb66-416" aria-label="362"></a><span class="in">```</span></span>
+<span id="cb66-417"><a href="#cb66-417" aria-label="363"></a></span>
+<span id="cb66-418"><a href="#cb66-418" aria-label="364"></a><span class="fu">### ✏️ Compute Median GPA</span></span>
+<span id="cb66-419"><a href="#cb66-419" aria-label="365"></a></span>
+<span id="cb66-420"><a href="#cb66-420" aria-label="366"></a>What's the median GPA across all students?</span>
+<span id="cb66-421"><a href="#cb66-421" aria-label="367"></a></span>
+<span id="cb66-424"><a href="#cb66-424" aria-label="368"></a><span class="in">```{r}</span></span>
+<span id="cb66-425"><a href="#cb66-425" aria-label="369"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb66-426"><a href="#cb66-426" aria-label="370"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb66-427"><a href="#cb66-427" aria-label="371"></a>  <span class="fu">group_by</span>(sid) <span class="sc">|&gt;</span></span>
+<span id="cb66-428"><a href="#cb66-428" aria-label="372"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb66-429"><a href="#cb66-429" aria-label="373"></a>  <span class="fu">summarize</span>(<span class="fu">median</span>(gpa))</span>
+<span id="cb66-430"><a href="#cb66-430" aria-label="374"></a><span class="in">```</span></span>
+<span id="cb66-431"><a href="#cb66-431" aria-label="375"></a></span>
+<span id="cb66-432"><a href="#cb66-432" aria-label="376"></a><span class="fu">### ✏️ Find Grades Below B+</span></span>
+<span id="cb66-433"><a href="#cb66-433" aria-label="377"></a></span>
+<span id="cb66-434"><a href="#cb66-434" aria-label="378"></a>What fraction of grades are below B+?</span>
+<span id="cb66-435"><a href="#cb66-435" aria-label="379"></a></span>
+<span id="cb66-438"><a href="#cb66-438" aria-label="380"></a><span class="in">```{r}</span></span>
+<span id="cb66-439"><a href="#cb66-439" aria-label="381"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb66-440"><a href="#cb66-440" aria-label="382"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb66-441"><a href="#cb66-441" aria-label="383"></a>  <span class="fu">mutate</span>(<span class="at">below_b_plus =</span> (gp <span class="sc">&lt;</span> <span class="fl">3.3</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb66-442"><a href="#cb66-442" aria-label="384"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(below_b_plus, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb66-443"><a href="#cb66-443" aria-label="385"></a><span class="in">```</span></span>
+<span id="cb66-444"><a href="#cb66-444" aria-label="386"></a></span>
+<span id="cb66-445"><a href="#cb66-445" aria-label="387"></a><span class="fu">### ✏️ Compute Instructor GPA</span></span>
+<span id="cb66-446"><a href="#cb66-446" aria-label="388"></a></span>
+<span id="cb66-447"><a href="#cb66-447" aria-label="389"></a>What's the grade-point average for each instructor?</span>
+<span id="cb66-448"><a href="#cb66-448" aria-label="390"></a>Order from low to high.</span>
+<span id="cb66-449"><a href="#cb66-449" aria-label="391"></a></span>
+<span id="cb66-452"><a href="#cb66-452" aria-label="392"></a><span class="in">```{r}</span></span>
+<span id="cb66-453"><a href="#cb66-453" aria-label="393"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb66-454"><a href="#cb66-454" aria-label="394"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb66-455"><a href="#cb66-455" aria-label="395"></a>  <span class="fu">left_join</span>(courses) <span class="sc">|&gt;</span></span>
+<span id="cb66-456"><a href="#cb66-456" aria-label="396"></a>  <span class="fu">group_by</span>(iid) <span class="sc">|&gt;</span></span>
+<span id="cb66-457"><a href="#cb66-457" aria-label="397"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb66-458"><a href="#cb66-458" aria-label="398"></a>  <span class="fu">arrange</span>(gpa)</span>
+<span id="cb66-459"><a href="#cb66-459" aria-label="399"></a><span class="in">```</span></span>
+<span id="cb66-460"><a href="#cb66-460" aria-label="400"></a></span>
+<span id="cb66-461"><a href="#cb66-461" aria-label="401"></a><span class="fu">### ✏️ Estimate Dept GPA</span></span>
+<span id="cb66-462"><a href="#cb66-462" aria-label="402"></a></span>
+<span id="cb66-463"><a href="#cb66-463" aria-label="403"></a>CHALLENGE: Estimate the grade-point average for each department, and sort from low to high.</span>
+<span id="cb66-464"><a href="#cb66-464" aria-label="404"></a>NOTE: Don't include cross-listed courses.</span>
+<span id="cb66-465"><a href="#cb66-465" aria-label="405"></a>Students in cross-listed courses could be enrolled under either department, and we do not know which department to assign the grade to.</span>
+<span id="cb66-466"><a href="#cb66-466" aria-label="406"></a>HINT: You'll need to do multiple joins.</span>
+<span id="cb66-467"><a href="#cb66-467" aria-label="407"></a></span>
+<span id="cb66-470"><a href="#cb66-470" aria-label="408"></a><span class="in">```{r}</span></span>
+<span id="cb66-471"><a href="#cb66-471" aria-label="409"></a>cross_listed <span class="ot">&lt;-</span> courses <span class="sc">|&gt;</span></span>
+<span id="cb66-472"><a href="#cb66-472" aria-label="410"></a>  <span class="fu">count</span>(sessionID) <span class="sc">|&gt;</span></span>
+<span id="cb66-473"><a href="#cb66-473" aria-label="411"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb66-474"><a href="#cb66-474" aria-label="412"></a></span>
+<span id="cb66-475"><a href="#cb66-475" aria-label="413"></a>grades <span class="sc">|&gt;</span></span>
+<span id="cb66-476"><a href="#cb66-476" aria-label="414"></a>  <span class="fu">anti_join</span>(cross_listed) <span class="sc">|&gt;</span></span>
+<span id="cb66-477"><a href="#cb66-477" aria-label="415"></a>  <span class="fu">inner_join</span>(courses) <span class="sc">|&gt;</span></span>
+<span id="cb66-478"><a href="#cb66-478" aria-label="416"></a>  <span class="fu">left_join</span>(gpa_conversion) <span class="sc">|&gt;</span></span>
+<span id="cb66-479"><a href="#cb66-479" aria-label="417"></a>  <span class="fu">group_by</span>(dept) <span class="sc">|&gt;</span></span>
+<span id="cb66-480"><a href="#cb66-480" aria-label="418"></a>  <span class="fu">summarize</span>(<span class="at">gpa =</span> <span class="fu">mean</span>(gp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb66-481"><a href="#cb66-481" aria-label="419"></a>  <span class="fu">arrange</span>(gpa)</span>
+<span id="cb66-482"><a href="#cb66-482" aria-label="420"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -2,14 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Personal Visualization Journey – COMP/STAT212 Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -500,37 +505,51 @@ cookieconsent.run({
   
 
 
-</header><p>Add content here</p>
+</header><section id="how-does-my-step-count-vary-during-the-school-year" class="level4"><h4 class="anchored" data-anchor-id="how-does-my-step-count-vary-during-the-school-year"><u>How does my step count vary during the school year?</u></h4>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(readr)</span>
-<span id="cb1-3"><a href="#cb1-3"></a>step_count <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"pvj_data.csv"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4"></a></span>
-<span id="cb1-5"><a href="#cb1-5"></a>step_count <span class="ot">&lt;-</span> step_count <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date),</span>
-<span id="cb1-7"><a href="#cb1-7"></a>       <span class="at">steps =</span> <span class="fu">as.numeric</span>(steps)) <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8"></a>  <span class="fu">mutate</span>(<span class="at">day_of_week =</span> <span class="fu">wday</span>(date, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">abbr =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9"></a>  <span class="fu">select</span>(date, day_of_week, steps) <span class="sc">|&gt;</span> </span>
-<span id="cb1-10"><a href="#cb1-10"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(steps))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>step_count <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"pvj_data.csv"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>step_count <span class="ot">&lt;-</span> step_count <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>       <span class="at">steps =</span> <span class="fu">as.numeric</span>(steps)) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>  <span class="fu">mutate</span>(<span class="at">day_of_week =</span> <span class="fu">wday</span>(date, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">abbr =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>  <span class="fu">select</span>(date, day_of_week, steps) <span class="sc">|&gt;</span> </span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(steps)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>  <span class="fu">mutate</span>(<span class="at">day_type =</span> <span class="fu">if_else</span>(day_of_week <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Saturday"</span>, <span class="st">"Sunday"</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>                            <span class="st">"Weekend"</span>, <span class="st">"Weekday"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> steps)) <span class="sc">+</span></span>
-<span id="cb2-2"><a href="#cb2-2"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Steps"</span>, <span class="at">x =</span> <span class="st">"Steps"</span>, <span class="at">y =</span> <span class="st">"Number of Steps"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> steps)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Steps"</span>, <span class="at">x =</span> <span class="st">"Steps"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)<span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="pvj-01_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="fu">summarize</span>(step_count, <span class="at">minimum_steps =</span> <span class="fu">min</span>(steps), <span class="at">median_steps =</span> <span class="fu">median</span>(steps), <span class="at">mean_steps =</span> <span class="fu">mean</span>(steps), <span class="at">maximum_steps =</span> <span class="fu">max</span>(steps))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  minimum_steps median_steps mean_steps maximum_steps
+          &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;         &lt;dbl&gt;
+1          3512        10306     10677.         24400</code></pre>
 </div>
+</div>
+<blockquote class="blockquote">
+<p>The distribution of my steps has a center of around 10k steps with a range from about 3k to 24.5k. The two highest points appear to be outliers with values of around 23k and 24.5k</p>
+</blockquote>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> day_of_week, <span class="at">y =</span> steps)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb3-3"><a href="#cb3-3"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Steps by Day of the Week"</span>, </span>
-<span id="cb3-4"><a href="#cb3-4"></a>       <span class="at">x =</span> <span class="st">"Day of Week"</span>, </span>
-<span id="cb3-5"><a href="#cb3-5"></a>       <span class="at">y =</span> <span class="st">"Steps"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> day_of_week, <span class="at">y =</span> steps)) <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Steps by Day of the Week"</span>, </span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>       <span class="at">x =</span> <span class="st">"Day of Week"</span>, </span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>       <span class="at">y =</span> <span class="st">"Steps"</span>)<span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="pvj-01_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
@@ -538,20 +557,23 @@ cookieconsent.run({
 </div>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>This plot shows how my step count varies by day of the week. I seem to walk less on the weekends and more toward the middle of the week with a peak around Wednesday.</p>
+</blockquote>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> steps, <span class="at">color =</span> day_of_week)) <span class="sc">+</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Sunday"</span> <span class="ot">=</span> <span class="st">"red"</span>, </span>
-<span id="cb4-4"><a href="#cb4-4"></a>                              <span class="st">"Monday"</span> <span class="ot">=</span> <span class="st">"orange"</span>, </span>
-<span id="cb4-5"><a href="#cb4-5"></a>                              <span class="st">"Tuesday"</span> <span class="ot">=</span> <span class="st">"yellow"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6"></a>                              <span class="st">"Wednesday"</span> <span class="ot">=</span> <span class="st">"green"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7"></a>                              <span class="st">"Thursday"</span> <span class="ot">=</span> <span class="st">"blue"</span>,</span>
-<span id="cb4-8"><a href="#cb4-8"></a>                              <span class="st">"Friday"</span> <span class="ot">=</span> <span class="st">"purple"</span>,</span>
-<span id="cb4-9"><a href="#cb4-9"></a>                              <span class="st">"Saturday"</span> <span class="ot">=</span> <span class="st">"magenta"</span>)) <span class="sc">+</span></span>
-<span id="cb4-10"><a href="#cb4-10"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Steps Over Time"</span>, </span>
-<span id="cb4-11"><a href="#cb4-11"></a>       <span class="at">x =</span> <span class="st">"Date"</span>, </span>
-<span id="cb4-12"><a href="#cb4-12"></a>       <span class="at">y =</span> <span class="st">"Number of Steps"</span>, </span>
-<span id="cb4-13"><a href="#cb4-13"></a>       <span class="at">color =</span> <span class="st">"Day of Week"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> steps, <span class="at">color =</span> day_type)) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Weekend"</span> <span class="ot">=</span> <span class="st">"blue"</span>, </span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>                              <span class="st">"Weekday"</span> <span class="ot">=</span> <span class="st">"orange"</span>)) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">subtitle =</span> <span class="st">"I walk less as the weather gets colder and am more likely to walk less on the weekends."</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>       <span class="at">title =</span> <span class="st">"Daily Step Counts Over Time by Type of Day"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, </span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>       <span class="at">y =</span> <span class="cn">NULL</span>, </span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>       <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>       <span class="at">caption =</span> <span class="st">"Author: Lindsay Edmonson | Date: November 18th, 2026 | Data Source: Personal Apple Health Export"</span>) <span class="sc">+</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> <span class="fl">0.001</span>, <span class="at">suffix =</span> <span class="st">"k"</span>))<span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="pvj-01_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -559,12 +581,14 @@ cookieconsent.run({
 </div>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>From the last plot, I observed that in general I walked a lot less on Sundays than I did any other day. I tended to walk more in August than I did in September and October, probably because August was still summer break and I had more free time than I do now in the school year.</p>
+</blockquote>
 
 
 <!-- -->
 
-
-</main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -669,16 +693,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1043,54 +1067,68 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1"></a><span class="co">---</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="an">title:</span><span class="co"> "Personal Visualization Journey"</span></span>
-<span id="cb5-3"><a href="#cb5-3"></a><span class="co">---</span></span>
-<span id="cb5-4"><a href="#cb5-4"></a></span>
-<span id="cb5-5"><a href="#cb5-5"></a>Add content here</span>
-<span id="cb5-6"><a href="#cb5-6"></a></span>
-<span id="cb5-9"><a href="#cb5-9"></a><span class="in">```{r}</span></span>
-<span id="cb5-10"><a href="#cb5-10"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb5-11"><a href="#cb5-11"></a><span class="fu">library</span>(readr)</span>
-<span id="cb5-12"><a href="#cb5-12"></a>step_count <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"pvj_data.csv"</span>)</span>
-<span id="cb5-13"><a href="#cb5-13"></a></span>
-<span id="cb5-14"><a href="#cb5-14"></a>step_count <span class="ot">&lt;-</span> step_count <span class="sc">|&gt;</span></span>
-<span id="cb5-15"><a href="#cb5-15"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date),</span>
-<span id="cb5-16"><a href="#cb5-16"></a>       <span class="at">steps =</span> <span class="fu">as.numeric</span>(steps)) <span class="sc">|&gt;</span></span>
-<span id="cb5-17"><a href="#cb5-17"></a>  <span class="fu">mutate</span>(<span class="at">day_of_week =</span> <span class="fu">wday</span>(date, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">abbr =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb5-18"><a href="#cb5-18"></a>  <span class="fu">select</span>(date, day_of_week, steps) <span class="sc">|&gt;</span> </span>
-<span id="cb5-19"><a href="#cb5-19"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(steps))</span>
-<span id="cb5-20"><a href="#cb5-20"></a><span class="in">```</span></span>
-<span id="cb5-21"><a href="#cb5-21"></a></span>
-<span id="cb5-24"><a href="#cb5-24"></a><span class="in">```{r}</span></span>
-<span id="cb5-25"><a href="#cb5-25"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> steps)) <span class="sc">+</span></span>
-<span id="cb5-26"><a href="#cb5-26"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb5-27"><a href="#cb5-27"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Steps"</span>, <span class="at">x =</span> <span class="st">"Steps"</span>, <span class="at">y =</span> <span class="st">"Number of Steps"</span>)</span>
-<span id="cb5-28"><a href="#cb5-28"></a><span class="in">```</span></span>
-<span id="cb5-29"><a href="#cb5-29"></a></span>
-<span id="cb5-32"><a href="#cb5-32"></a><span class="in">```{r}</span></span>
-<span id="cb5-33"><a href="#cb5-33"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> day_of_week, <span class="at">y =</span> steps)) <span class="sc">+</span></span>
-<span id="cb5-34"><a href="#cb5-34"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb5-35"><a href="#cb5-35"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Steps by Day of the Week"</span>, </span>
-<span id="cb5-36"><a href="#cb5-36"></a>       <span class="at">x =</span> <span class="st">"Day of Week"</span>, </span>
-<span id="cb5-37"><a href="#cb5-37"></a>       <span class="at">y =</span> <span class="st">"Steps"</span>)</span>
-<span id="cb5-38"><a href="#cb5-38"></a><span class="in">```</span></span>
-<span id="cb5-39"><a href="#cb5-39"></a></span>
-<span id="cb5-42"><a href="#cb5-42"></a><span class="in">```{r}</span></span>
-<span id="cb5-43"><a href="#cb5-43"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> steps, <span class="at">color =</span> day_of_week)) <span class="sc">+</span></span>
-<span id="cb5-44"><a href="#cb5-44"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb5-45"><a href="#cb5-45"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Sunday"</span> <span class="ot">=</span> <span class="st">"red"</span>, </span>
-<span id="cb5-46"><a href="#cb5-46"></a>                              <span class="st">"Monday"</span> <span class="ot">=</span> <span class="st">"orange"</span>, </span>
-<span id="cb5-47"><a href="#cb5-47"></a>                              <span class="st">"Tuesday"</span> <span class="ot">=</span> <span class="st">"yellow"</span>,</span>
-<span id="cb5-48"><a href="#cb5-48"></a>                              <span class="st">"Wednesday"</span> <span class="ot">=</span> <span class="st">"green"</span>,</span>
-<span id="cb5-49"><a href="#cb5-49"></a>                              <span class="st">"Thursday"</span> <span class="ot">=</span> <span class="st">"blue"</span>,</span>
-<span id="cb5-50"><a href="#cb5-50"></a>                              <span class="st">"Friday"</span> <span class="ot">=</span> <span class="st">"purple"</span>,</span>
-<span id="cb5-51"><a href="#cb5-51"></a>                              <span class="st">"Saturday"</span> <span class="ot">=</span> <span class="st">"magenta"</span>)) <span class="sc">+</span></span>
-<span id="cb5-52"><a href="#cb5-52"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Steps Over Time"</span>, </span>
-<span id="cb5-53"><a href="#cb5-53"></a>       <span class="at">x =</span> <span class="st">"Date"</span>, </span>
-<span id="cb5-54"><a href="#cb5-54"></a>       <span class="at">y =</span> <span class="st">"Number of Steps"</span>, </span>
-<span id="cb5-55"><a href="#cb5-55"></a>       <span class="at">color =</span> <span class="st">"Day of Week"</span>)</span>
-<span id="cb5-56"><a href="#cb5-56"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Personal Visualization Journey"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="co">---</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="fu">#### [How does my step count vary during the school year?]{.underline}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="7"></a><span class="in">```{r}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="8"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-label="9"></a><span class="fu">library</span>(readr)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-label="10"></a>step_count <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"pvj_data.csv"</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-label="11"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-label="12"></a>step_count <span class="ot">&lt;-</span> step_count <span class="sc">|&gt;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-label="13"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-label="14"></a>       <span class="at">steps =</span> <span class="fu">as.numeric</span>(steps)) <span class="sc">|&gt;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-label="15"></a>  <span class="fu">mutate</span>(<span class="at">day_of_week =</span> <span class="fu">wday</span>(date, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">abbr =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-label="16"></a>  <span class="fu">select</span>(date, day_of_week, steps) <span class="sc">|&gt;</span> </span>
+<span id="cb7-19"><a href="#cb7-19" aria-label="17"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(steps)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-20"><a href="#cb7-20" aria-label="18"></a>  <span class="fu">mutate</span>(<span class="at">day_type =</span> <span class="fu">if_else</span>(day_of_week <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Saturday"</span>, <span class="st">"Sunday"</span>),</span>
+<span id="cb7-21"><a href="#cb7-21" aria-label="19"></a>                            <span class="st">"Weekend"</span>, <span class="st">"Weekday"</span>))</span>
+<span id="cb7-22"><a href="#cb7-22" aria-label="20"></a><span class="in">```</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-label="21"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-label="22"></a><span class="in">```{r}</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-label="23"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> steps)) <span class="sc">+</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-label="24"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-label="25"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Steps"</span>, <span class="at">x =</span> <span class="st">"Steps"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)<span class="sc">+</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-label="26"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-31"><a href="#cb7-31" aria-label="27"></a><span class="fu">summarize</span>(step_count, <span class="at">minimum_steps =</span> <span class="fu">min</span>(steps), <span class="at">median_steps =</span> <span class="fu">median</span>(steps), <span class="at">mean_steps =</span> <span class="fu">mean</span>(steps), <span class="at">maximum_steps =</span> <span class="fu">max</span>(steps))</span>
+<span id="cb7-32"><a href="#cb7-32" aria-label="28"></a><span class="in">```</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-label="29"></a></span>
+<span id="cb7-34"><a href="#cb7-34" aria-label="30"></a><span class="at">&gt; The distribution of my steps has a center of around 10k steps with a range from about 3k to 24.5k.</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-label="31"></a><span class="at">&gt; The two highest points appear to be outliers with values of around 23k and 24.5k</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-label="32"></a></span>
+<span id="cb7-39"><a href="#cb7-39" aria-label="33"></a><span class="in">```{r}</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-label="34"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> day_of_week, <span class="at">y =</span> steps)) <span class="sc">+</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-label="35"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-label="36"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Steps by Day of the Week"</span>, </span>
+<span id="cb7-43"><a href="#cb7-43" aria-label="37"></a>       <span class="at">x =</span> <span class="st">"Day of Week"</span>, </span>
+<span id="cb7-44"><a href="#cb7-44" aria-label="38"></a>       <span class="at">y =</span> <span class="st">"Steps"</span>)<span class="sc">+</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-label="39"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-46"><a href="#cb7-46" aria-label="40"></a><span class="in">```</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-label="41"></a></span>
+<span id="cb7-48"><a href="#cb7-48" aria-label="42"></a><span class="at">&gt; This plot shows how my step count varies by day of the week.</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-label="43"></a><span class="at">&gt; I seem to walk less on the weekends and more toward the middle of the week with a peak around Wednesday.</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-label="44"></a></span>
+<span id="cb7-53"><a href="#cb7-53" aria-label="45"></a><span class="in">```{r}</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-label="46"></a><span class="fu">ggplot</span>(step_count, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> steps, <span class="at">color =</span> day_type)) <span class="sc">+</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-label="47"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-label="48"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Weekend"</span> <span class="ot">=</span> <span class="st">"blue"</span>, </span>
+<span id="cb7-57"><a href="#cb7-57" aria-label="49"></a>                              <span class="st">"Weekday"</span> <span class="ot">=</span> <span class="st">"orange"</span>)) <span class="sc">+</span></span>
+<span id="cb7-58"><a href="#cb7-58" aria-label="50"></a>  <span class="fu">labs</span>(<span class="at">subtitle =</span> <span class="st">"I walk less as the weather gets colder and am more likely to walk less on the weekends."</span>,</span>
+<span id="cb7-59"><a href="#cb7-59" aria-label="51"></a>       <span class="at">title =</span> <span class="st">"Daily Step Counts Over Time by Type of Day"</span>,</span>
+<span id="cb7-60"><a href="#cb7-60" aria-label="52"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, </span>
+<span id="cb7-61"><a href="#cb7-61" aria-label="53"></a>       <span class="at">y =</span> <span class="cn">NULL</span>, </span>
+<span id="cb7-62"><a href="#cb7-62" aria-label="54"></a>       <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-63"><a href="#cb7-63" aria-label="55"></a>       <span class="at">caption =</span> <span class="st">"Author: Lindsay Edmonson | Date: November 18th, 2026 | Data Source: Personal Apple Health Export"</span>) <span class="sc">+</span></span>
+<span id="cb7-64"><a href="#cb7-64" aria-label="56"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> <span class="fl">0.001</span>, <span class="at">suffix =</span> <span class="st">"k"</span>))<span class="sc">+</span></span>
+<span id="cb7-65"><a href="#cb7-65" aria-label="57"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb7-66"><a href="#cb7-66" aria-label="58"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
+<span id="cb7-67"><a href="#cb7-67" aria-label="59"></a><span class="in">```</span></span>
+<span id="cb7-68"><a href="#cb7-68" aria-label="60"></a></span>
+<span id="cb7-69"><a href="#cb7-69" aria-label="61"></a><span class="at">&gt; From the last plot, I observed that in general I walked a lot less on Sundays than I did any other day.</span></span>
+<span id="cb7-70"><a href="#cb7-70" aria-label="62"></a><span class="at">&gt; I tended to walk more in August than I did in September and October, probably because August was still summer break and I had more free time than I do now in the school year.</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

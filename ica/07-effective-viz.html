@@ -2,14 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Effective Viz – COMP/STAT212 Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -66,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-373997cb3a23930aff2ce02df96e7d19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a7c13d1364a65b34c2541189fc3366e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -545,18 +550,18 @@ cookieconsent.run({
 <section id="add-labels" class="level3"><h3 class="anchored" data-anchor-id="add-labels">✏️ Add Labels</h3>
 <p>Let’s examine weather in 3 Australian locations.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co"># Load tidyverse package for plotting and wrangling</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-3"><a href="#cb1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4"></a><span class="co"># Import the data</span></span>
-<span id="cb1-5"><a href="#cb1-5"></a>weather <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/weather_3_locations.csv"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb1-6"><a href="#cb1-6"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Load tidyverse package for plotting and wrangling</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="co"># Import the data</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>weather <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/weather_3_locations.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The following plot is fine for things like homework or just playing around. But we’ll make it more “professional” looking below.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb2-2"><a href="#cb2-2"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="07-effective-viz_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
@@ -571,9 +576,9 @@ cookieconsent.run({
 <li>Change the legend title to “Location” (just for practice, not because it’s better than “location”).</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb3-2"><a href="#cb3-2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb3-3"><a href="#cb3-3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperature at 9am"</span>, <span class="at">y =</span> <span class="st">"Temperature at 3pm"</span>, <span class="at">title =</span> <span class="st">"Temperature at 9am and 3pm in Different Places"</span>, <span class="at">color =</span> <span class="st">"City"</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperature at 9am"</span>, <span class="at">y =</span> <span class="st">"Temperature at 3pm"</span>, <span class="at">title =</span> <span class="st">"Temperature at 9am and 3pm in Different Places"</span>, <span class="at">color =</span> <span class="st">"City"</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="07-effective-viz_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
@@ -588,13 +593,13 @@ cookieconsent.run({
 <li><p>Include your x-axis, y-axis, and legend labels from ✏️ Add Labels.</p></li>
 <li>
 <p>Render your Rmd and check out how the figure caption appears.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a><span class="co">#| fig-cap: "???"</span></span>
-<span id="cb4-3"><a href="#cb4-3"></a></span>
-<span id="cb4-4"><a href="#cb4-4"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb4-5"><a href="#cb4-5"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb4-6"><a href="#cb4-6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"???"</span>, <span class="at">y =</span> <span class="st">"???"</span>, <span class="at">color =</span> <span class="st">"???"</span>)  </span>
-<span id="cb4-7"><a href="#cb4-7"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="in">```{r}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="co">#| fig-cap: "???"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"???"</span>, <span class="at">y =</span> <span class="st">"???"</span>, <span class="at">color =</span> <span class="st">"???"</span>)  </span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </li>
 </ul>
 <div class="cell">
@@ -610,9 +615,9 @@ cookieconsent.run({
 <section id="add-alt-text" class="level3"><h3 class="anchored" data-anchor-id="add-alt-text">✏️ Add Alt Text</h3>
 <p>Let’s now make a graphic more accessible.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb5-2"><a href="#cb5-2"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb5-3"><a href="#cb5-3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="07-effective-viz_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="???" width="672"></p>
@@ -627,14 +632,14 @@ cookieconsent.run({
 <li>A link to your data source if it’s not already in the caption.</li>
 </ul>
 <p>Add appropriate alt text at the top of the chunk, in <code>fig-alt</code>. Then render your qmd, and hover over the image in your rendered html file to check out the alt text.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-2"><a href="#cb6-2"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
-<span id="cb6-3"><a href="#cb6-3"></a><span class="co">#| fig-alt: "???"</span></span>
-<span id="cb6-4"><a href="#cb6-4"></a></span>
-<span id="cb6-5"><a href="#cb6-5"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb6-6"><a href="#cb6-6"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb6-7"><a href="#cb6-7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
-<span id="cb6-8"><a href="#cb6-8"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="in">```{r}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="co">#| fig-alt: "???"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -657,10 +662,10 @@ cookieconsent.run({
 </ul></section><section id="try-color-blind-palettes" class="level3"><h3 class="anchored" data-anchor-id="try-color-blind-palettes">✏️ Try Color-Blind Palettes</h3>
 <p>We can change our color schemes! There are many <a href="https://cran.r-project.org/web/packages/colorBlindness/vignettes/colorBlindness.html">color-blind friendly palettes in R</a>. In the future, we’ll set a default, more color-blind friendly color theme at the top of our Rmds. We can also do this individually for any plot that uses color. Run the chunks below to explore various options.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb7-2"><a href="#cb7-2"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb7-3"><a href="#cb7-3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
-<span id="cb7-4"><a href="#cb7-4"></a>  <span class="fu">scale_fill_viridis_d</span>()    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>  <span class="fu">scale_fill_viridis_d</span>()    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="07-effective-viz_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
@@ -669,13 +674,13 @@ cookieconsent.run({
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a><span class="co"># In the color scale line:</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a><span class="co"># Change "fill" to "color" since we use color in the aes()</span></span>
-<span id="cb8-3"><a href="#cb8-3"></a><span class="co"># Change "d" (discrete) to "c" (continuous) since maxtemp is on a continuous scale</span></span>
-<span id="cb8-4"><a href="#cb8-4"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> maxtemp)) <span class="sc">+</span> </span>
-<span id="cb8-5"><a href="#cb8-5"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb8-6"><a href="#cb8-6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
-<span id="cb8-7"><a href="#cb8-7"></a>  <span class="fu">scale_color_viridis_c</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># In the color scale line:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="co"># Change "fill" to "color" since we use color in the aes()</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a><span class="co"># Change "d" (discrete) to "c" (continuous) since maxtemp is on a continuous scale</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> maxtemp)) <span class="sc">+</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  <span class="fu">scale_color_viridis_c</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="07-effective-viz_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
@@ -887,16 +892,16 @@ cookieconsent.run({
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1261,355 +1266,355 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1"></a><span class="co">---</span></span>
-<span id="cb9-2"><a href="#cb9-2"></a><span class="an">title:</span><span class="co"> "Effective Viz"</span></span>
-<span id="cb9-3"><a href="#cb9-3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
-<span id="cb9-4"><a href="#cb9-4"></a><span class="co">---</span></span>
-<span id="cb9-5"><a href="#cb9-5"></a></span>
-<span id="cb9-6"><a href="#cb9-6"></a><span class="fu">## Professionalism</span></span>
-<span id="cb9-7"><a href="#cb9-7"></a></span>
-<span id="cb9-8"><a href="#cb9-8"></a><span class="fu">### ✏️ Add Labels</span></span>
-<span id="cb9-9"><a href="#cb9-9"></a></span>
-<span id="cb9-10"><a href="#cb9-10"></a>Let's examine weather in 3 Australian locations.</span>
-<span id="cb9-11"><a href="#cb9-11"></a></span>
-<span id="cb9-14"><a href="#cb9-14"></a><span class="in">```{r}</span></span>
-<span id="cb9-15"><a href="#cb9-15"></a><span class="co"># Load tidyverse package for plotting and wrangling</span></span>
-<span id="cb9-16"><a href="#cb9-16"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb9-17"><a href="#cb9-17"></a></span>
-<span id="cb9-18"><a href="#cb9-18"></a><span class="co"># Import the data</span></span>
-<span id="cb9-19"><a href="#cb9-19"></a>weather <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/weather_3_locations.csv"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-20"><a href="#cb9-20"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date))</span>
-<span id="cb9-21"><a href="#cb9-21"></a><span class="in">```</span></span>
-<span id="cb9-22"><a href="#cb9-22"></a></span>
-<span id="cb9-23"><a href="#cb9-23"></a>The following plot is fine for things like homework or just playing around.</span>
-<span id="cb9-24"><a href="#cb9-24"></a>But we'll make it more "professional" looking below.</span>
-<span id="cb9-25"><a href="#cb9-25"></a></span>
-<span id="cb9-28"><a href="#cb9-28"></a><span class="in">```{r}</span></span>
-<span id="cb9-29"><a href="#cb9-29"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-30"><a href="#cb9-30"></a>  <span class="fu">geom_point</span>()</span>
-<span id="cb9-31"><a href="#cb9-31"></a><span class="in">```</span></span>
-<span id="cb9-32"><a href="#cb9-32"></a></span>
-<span id="cb9-33"><a href="#cb9-33"></a>Replace A, B, C, and D in the code below to:</span>
-<span id="cb9-34"><a href="#cb9-34"></a></span>
-<span id="cb9-35"><a href="#cb9-35"></a><span class="ss">-   </span>Add a short, but descriptive title. Under 10 words.</span>
-<span id="cb9-36"><a href="#cb9-36"></a><span class="ss">-   </span>Change the x- and y-axis labels, currently just the names of the variables in the dataset. These should be short and include units.</span>
-<span id="cb9-37"><a href="#cb9-37"></a><span class="ss">-   </span>Change the legend title to "Location" (just for practice, not because it's better than "location").</span>
-<span id="cb9-38"><a href="#cb9-38"></a></span>
-<span id="cb9-41"><a href="#cb9-41"></a><span class="in">```{r}</span></span>
-<span id="cb9-42"><a href="#cb9-42"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-43"><a href="#cb9-43"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb9-44"><a href="#cb9-44"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperature at 9am"</span>, <span class="at">y =</span> <span class="st">"Temperature at 3pm"</span>, <span class="at">title =</span> <span class="st">"Temperature at 9am and 3pm in Different Places"</span>, <span class="at">color =</span> <span class="st">"City"</span>)  </span>
-<span id="cb9-45"><a href="#cb9-45"></a><span class="in">```</span></span>
-<span id="cb9-46"><a href="#cb9-46"></a></span>
-<span id="cb9-47"><a href="#cb9-47"></a><span class="fu">### ✏️ Add Figure Caption</span></span>
-<span id="cb9-48"><a href="#cb9-48"></a></span>
-<span id="cb9-49"><a href="#cb9-49"></a>When we're including our plot in an article, paper, book, or other similar outlet, we should (and are expected to) provide a more descriptive figure caption.</span>
-<span id="cb9-50"><a href="#cb9-50"></a>Typically, this is *instead* of a title and is more descriptive of what exactly is being plotted.</span>
-<span id="cb9-51"><a href="#cb9-51"></a></span>
-<span id="cb9-52"><a href="#cb9-52"></a><span class="ss">-   </span>Add a figure caption in the top of the chunk.</span>
-<span id="cb9-53"><a href="#cb9-53"></a></span>
-<span id="cb9-54"><a href="#cb9-54"></a><span class="ss">-   </span>Include your x-axis, y-axis, and legend labels from ✏️ Add Labels.</span>
-<span id="cb9-55"><a href="#cb9-55"></a></span>
-<span id="cb9-56"><a href="#cb9-56"></a><span class="ss">-   </span>Render your Rmd and check out how the figure caption appears.</span>
-<span id="cb9-57"><a href="#cb9-57"></a></span>
-<span id="cb9-58"><a href="#cb9-58"></a>    <span class="in">```{r}</span></span>
-<span id="cb9-59"><a href="#cb9-59"></a>    <span class="co">#| fig-cap: "???"</span></span>
-<span id="cb9-60"><a href="#cb9-60"></a></span>
-<span id="cb9-61"><a href="#cb9-61"></a>    <span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-62"><a href="#cb9-62"></a>      <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb9-63"><a href="#cb9-63"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"???"</span>, <span class="at">y =</span> <span class="st">"???"</span>, <span class="at">color =</span> <span class="st">"???"</span>)  </span>
-<span id="cb9-64"><a href="#cb9-64"></a>    <span class="in">```</span></span>
-<span id="cb9-65"><a href="#cb9-65"></a></span>
-<span id="cb9-68"><a href="#cb9-68"></a><span class="in">```{r}</span></span>
-<span id="cb9-69"><a href="#cb9-69"></a><span class="co">#| echo: false</span></span>
-<span id="cb9-70"><a href="#cb9-70"></a><span class="co">#| fig-cap: "This shows a scatterplot of temperatures at 9am vs 3pm for different places. The trend is linear, positive, and pretty strong."</span></span>
-<span id="cb9-71"><a href="#cb9-71"></a></span>
-<span id="cb9-72"><a href="#cb9-72"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-73"><a href="#cb9-73"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb9-74"><a href="#cb9-74"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperature at 9am"</span>, <span class="at">y =</span> <span class="st">"Temperature at 3pm"</span>, <span class="at">color =</span> <span class="st">"City"</span>)  </span>
-<span id="cb9-75"><a href="#cb9-75"></a><span class="in">```</span></span>
-<span id="cb9-76"><a href="#cb9-76"></a></span>
-<span id="cb9-77"><a href="#cb9-77"></a>\</span>
-<span id="cb9-78"><a href="#cb9-78"></a>\</span>
-<span id="cb9-79"><a href="#cb9-79"></a>\</span>
-<span id="cb9-80"><a href="#cb9-80"></a>\</span>
-<span id="cb9-81"><a href="#cb9-81"></a></span>
-<span id="cb9-82"><a href="#cb9-82"></a><span class="fu">## Accessibility</span></span>
-<span id="cb9-83"><a href="#cb9-83"></a></span>
-<span id="cb9-84"><a href="#cb9-84"></a><span class="fu">### ✏️ Add Alt Text</span></span>
-<span id="cb9-85"><a href="#cb9-85"></a></span>
-<span id="cb9-86"><a href="#cb9-86"></a>Let's now make a graphic more accessible.</span>
-<span id="cb9-87"><a href="#cb9-87"></a></span>
-<span id="cb9-90"><a href="#cb9-90"></a><span class="in">```{r}</span></span>
-<span id="cb9-91"><a href="#cb9-91"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
-<span id="cb9-92"><a href="#cb9-92"></a><span class="co">#| fig-alt: "???"</span></span>
-<span id="cb9-93"><a href="#cb9-93"></a></span>
-<span id="cb9-94"><a href="#cb9-94"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-95"><a href="#cb9-95"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb9-96"><a href="#cb9-96"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
-<span id="cb9-97"><a href="#cb9-97"></a><span class="in">```</span></span>
-<span id="cb9-98"><a href="#cb9-98"></a></span>
-<span id="cb9-99"><a href="#cb9-99"></a>Let's add some alt text that can be picked up by screen readers.</span>
-<span id="cb9-100"><a href="#cb9-100"></a>This is a <span class="co">[</span><span class="ot">great resource on writing alt text for data viz</span><span class="co">](https://medium.com/nightingale/writing-alt-text-for-data-visualization-2a218ef43f81)</span>.</span>
-<span id="cb9-101"><a href="#cb9-101"></a>In short, whereas figure captions are quick descriptions which assume that the viz is accessible, alt text is a longer description which assumes the viz is not accessible.</span>
-<span id="cb9-102"><a href="#cb9-102"></a>Alt text should concisely articulate:</span>
-<span id="cb9-103"><a href="#cb9-103"></a></span>
-<span id="cb9-104"><a href="#cb9-104"></a><span class="ss">-   </span>What your visualization is (e.g. a density plot of 3pm temperatures in Hobart, Uluru, and Wollongong, Australia).</span>
-<span id="cb9-105"><a href="#cb9-105"></a><span class="ss">-   </span>A 1-sentence description of the most important *takeaway*.</span>
-<span id="cb9-106"><a href="#cb9-106"></a><span class="ss">-   </span>A link to your data source if it's not already in the caption.</span>
-<span id="cb9-107"><a href="#cb9-107"></a></span>
-<span id="cb9-108"><a href="#cb9-108"></a>Add appropriate alt text at the top of the chunk, in <span class="in">`fig-alt`</span>.</span>
-<span id="cb9-109"><a href="#cb9-109"></a>Then render your qmd, and hover over the image in your rendered html file to check out the alt text.</span>
-<span id="cb9-110"><a href="#cb9-110"></a></span>
-<span id="cb9-111"><a href="#cb9-111"></a><span class="in">```{r}</span></span>
-<span id="cb9-112"><a href="#cb9-112"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
-<span id="cb9-113"><a href="#cb9-113"></a><span class="co">#| fig-alt: "???"</span></span>
-<span id="cb9-114"><a href="#cb9-114"></a></span>
-<span id="cb9-115"><a href="#cb9-115"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-116"><a href="#cb9-116"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb9-117"><a href="#cb9-117"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
-<span id="cb9-118"><a href="#cb9-118"></a><span class="in">```</span></span>
-<span id="cb9-119"><a href="#cb9-119"></a></span>
-<span id="cb9-122"><a href="#cb9-122"></a><span class="in">```{r}</span></span>
-<span id="cb9-123"><a href="#cb9-123"></a><span class="co">#| echo: false</span></span>
-<span id="cb9-124"><a href="#cb9-124"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
-<span id="cb9-125"><a href="#cb9-125"></a><span class="co">#| fig-alt: "???"</span></span>
-<span id="cb9-126"><a href="#cb9-126"></a></span>
-<span id="cb9-127"><a href="#cb9-127"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-128"><a href="#cb9-128"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb9-129"><a href="#cb9-129"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
-<span id="cb9-130"><a href="#cb9-130"></a><span class="in">```</span></span>
-<span id="cb9-131"><a href="#cb9-131"></a></span>
-<span id="cb9-132"><a href="#cb9-132"></a>\</span>
-<span id="cb9-133"><a href="#cb9-133"></a>\</span>
-<span id="cb9-134"><a href="#cb9-134"></a>\</span>
-<span id="cb9-135"><a href="#cb9-135"></a>\</span>
-<span id="cb9-136"><a href="#cb9-136"></a></span>
-<span id="cb9-137"><a href="#cb9-137"></a><span class="fu">### ✏️ Check Color Accessibility</span></span>
-<span id="cb9-138"><a href="#cb9-138"></a></span>
-<span id="cb9-139"><a href="#cb9-139"></a>Color is another important accessibility consideration.</span>
-<span id="cb9-140"><a href="#cb9-140"></a>Let's check out the color accessibility of our density plot.</span>
-<span id="cb9-141"><a href="#cb9-141"></a></span>
-<span id="cb9-142"><a href="#cb9-142"></a><span class="ss">-   </span>Run the <span class="in">`ggplot()`</span> code from ✏️ Add Alt Text in your console. The viz will pop up in the Plots tab.</span>
-<span id="cb9-143"><a href="#cb9-143"></a><span class="ss">-   </span>In the Plots tab, click "Export" then "Save as image". Save the image somewhere.</span>
-<span id="cb9-144"><a href="#cb9-144"></a><span class="ss">-   </span>Navigate to <span class="ot">&lt;https://www.color-blindness.com/coblis-color-blindness-simulator/&gt;</span></span>
-<span id="cb9-145"><a href="#cb9-145"></a><span class="ss">-   </span>Above the image of crayons (I think it's crayons?), click "Choose file" and choose the plot file you just saved.</span>
-<span id="cb9-146"><a href="#cb9-146"></a><span class="ss">-   </span>Click the various simulator buttons (eg: Red-Weak/Protanomaly) to check out how the colors in this plot might appear to others.</span>
-<span id="cb9-147"><a href="#cb9-147"></a><span class="ss">-   </span>Summarize what you learn. What impact might our color choices have on one's ability to interpret the viz?</span>
-<span id="cb9-148"><a href="#cb9-148"></a></span>
-<span id="cb9-149"><a href="#cb9-149"></a><span class="fu">### ✏️ Try Color-Blind Palettes</span></span>
-<span id="cb9-150"><a href="#cb9-150"></a></span>
-<span id="cb9-151"><a href="#cb9-151"></a>We can change our color schemes!</span>
-<span id="cb9-152"><a href="#cb9-152"></a>There are many <span class="co">[</span><span class="ot">color-blind friendly palettes in R</span><span class="co">](https://cran.r-project.org/web/packages/colorBlindness/vignettes/colorBlindness.html)</span>.</span>
-<span id="cb9-153"><a href="#cb9-153"></a>In the future, we'll set a default, more color-blind friendly color theme at the top of our Rmds.</span>
-<span id="cb9-154"><a href="#cb9-154"></a>We can also do this individually for any plot that uses color.</span>
-<span id="cb9-155"><a href="#cb9-155"></a>Run the chunks below to explore various options.</span>
-<span id="cb9-156"><a href="#cb9-156"></a></span>
-<span id="cb9-159"><a href="#cb9-159"></a><span class="in">```{r}</span></span>
-<span id="cb9-160"><a href="#cb9-160"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
-<span id="cb9-161"><a href="#cb9-161"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb9-162"><a href="#cb9-162"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
-<span id="cb9-163"><a href="#cb9-163"></a>  <span class="fu">scale_fill_viridis_d</span>()    </span>
-<span id="cb9-164"><a href="#cb9-164"></a><span class="in">```</span></span>
-<span id="cb9-165"><a href="#cb9-165"></a></span>
-<span id="cb9-168"><a href="#cb9-168"></a><span class="in">```{r}</span></span>
-<span id="cb9-169"><a href="#cb9-169"></a><span class="co"># In the color scale line:</span></span>
-<span id="cb9-170"><a href="#cb9-170"></a><span class="co"># Change "fill" to "color" since we use color in the aes()</span></span>
-<span id="cb9-171"><a href="#cb9-171"></a><span class="co"># Change "d" (discrete) to "c" (continuous) since maxtemp is on a continuous scale</span></span>
-<span id="cb9-172"><a href="#cb9-172"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> maxtemp)) <span class="sc">+</span> </span>
-<span id="cb9-173"><a href="#cb9-173"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb9-174"><a href="#cb9-174"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
-<span id="cb9-175"><a href="#cb9-175"></a>  <span class="fu">scale_color_viridis_c</span>()</span>
-<span id="cb9-176"><a href="#cb9-176"></a><span class="in">```</span></span>
-<span id="cb9-177"><a href="#cb9-177"></a></span>
-<span id="cb9-178"><a href="#cb9-178"></a>\</span>
-<span id="cb9-179"><a href="#cb9-179"></a>\</span>
-<span id="cb9-180"><a href="#cb9-180"></a>\</span>
-<span id="cb9-181"><a href="#cb9-181"></a>\</span>
-<span id="cb9-182"><a href="#cb9-182"></a></span>
-<span id="cb9-183"><a href="#cb9-183"></a><span class="fu">## Ethics</span></span>
-<span id="cb9-184"><a href="#cb9-184"></a></span>
-<span id="cb9-185"><a href="#cb9-185"></a><span class="fu">### ✏️ Spot Misleading Viz</span></span>
-<span id="cb9-186"><a href="#cb9-186"></a></span>
-<span id="cb9-187"><a href="#cb9-187"></a>Let's scratch the surface of ethics in data viz.</span>
-<span id="cb9-188"><a href="#cb9-188"></a>Central to this discussion is the consideration of *impact*.</span>
-<span id="cb9-189"><a href="#cb9-189"></a></span>
-<span id="cb9-190"><a href="#cb9-190"></a>At a minimum, our data viz should not mislead.</span>
-<span id="cb9-191"><a href="#cb9-191"></a>Reconsider the climate change example from above.</span>
-<span id="cb9-192"><a href="#cb9-192"></a>Why is this plot unethical and what impact might it have on policy, public opinion, etc?</span>
-<span id="cb9-193"><a href="#cb9-193"></a></span>
-<span id="cb9-194"><a href="#cb9-194"></a><span class="al">![](https://mac-stat.github.io/images/112/bad_viz/bad_viz_climate_change.png)</span></span>
-<span id="cb9-195"><a href="#cb9-195"></a></span>
-<span id="cb9-196"><a href="#cb9-196"></a><span class="fu">### ✏️ Discuss Viz Approaches</span></span>
-<span id="cb9-197"><a href="#cb9-197"></a></span>
-<span id="cb9-198"><a href="#cb9-198"></a>Again, data viz ethical considerations go beyond whether or not a plot is misleading.</span>
-<span id="cb9-199"><a href="#cb9-199"></a>As described in the warm-up, we need to consider: visibility, privacy, power, emotion &amp; embodiment, pluralism, &amp; context.</span>
-<span id="cb9-200"><a href="#cb9-200"></a>Depending upon the audience and goals of a data viz, addressing these points might require more nuance.</span>
-<span id="cb9-201"><a href="#cb9-201"></a>Mainly, the viz tools we've learned are a great base or foundation, but aren't the only approaches to data viz.</span>
-<span id="cb9-202"><a href="#cb9-202"></a></span>
-<span id="cb9-203"><a href="#cb9-203"></a>Pick one or more of the following examples of data viz to discuss with your group.</span>
-<span id="cb9-204"><a href="#cb9-204"></a>How do the approaches taken:</span>
-<span id="cb9-205"><a href="#cb9-205"></a></span>
-<span id="cb9-206"><a href="#cb9-206"></a><span class="ss">-   </span>emphasize one or more of: visibility, privacy, power, emotion, embodiment, pluralism, and/or context?</span>
-<span id="cb9-207"><a href="#cb9-207"></a><span class="ss">-   </span>improve upon what we might be able to convey with a simpler bar chart, scatterplot, etc?</span>
-<span id="cb9-208"><a href="#cb9-208"></a></span>
-<span id="cb9-209"><a href="#cb9-209"></a>\</span>
-<span id="cb9-210"><a href="#cb9-210"></a>\</span>
-<span id="cb9-211"><a href="#cb9-211"></a></span>
-<span id="cb9-212"><a href="#cb9-212"></a>Example: **W.E.B. Du Bois (1868–1963)**</span>
-<span id="cb9-213"><a href="#cb9-213"></a></span>
-<span id="cb9-214"><a href="#cb9-214"></a>Du Bois ("Doo Boys") was a "sociologist, socialist, historian, civil rights activist, Pan-Africanist, author, writer, and editor"<span class="ot">[^07-effective-viz-1]</span>.</span>
-<span id="cb9-215"><a href="#cb9-215"></a>He was also a *pioneer* in elevating emotion and embodiment in data visualization.</span>
-<span id="cb9-216"><a href="#cb9-216"></a>For the Paris World Fair of 1900, Du Bois and his team of students from Atlanta University presented 60 data visualizations of the Black experience in America, less than 50 years after the abolishment of slavery.</span>
-<span id="cb9-217"><a href="#cb9-217"></a>Du Bois noted: "I wanted to set down its aim and method in some outstanding way which would bring my work to notice by the thinking world." That is, he wanted to increase the impact of his work by partnering technical visualizations with design that better connects to lived experiences.</span>
-<span id="cb9-218"><a href="#cb9-218"></a>NOTE: This work uses language common to that time period and addresses the topic of slavery.</span>
-<span id="cb9-219"><a href="#cb9-219"></a>Check out:</span>
-<span id="cb9-220"><a href="#cb9-220"></a></span>
-<span id="cb9-221"><a href="#cb9-221"></a><span class="ot">[^07-effective-viz-1]: https://en.wikipedia.org/wiki/W.\_E.\_B.\_Du_Bois</span></span>
-<span id="cb9-222"><a href="#cb9-222"></a></span>
-<span id="cb9-223"><a href="#cb9-223"></a><span class="ss">-   </span>A <span class="co">[</span><span class="ot">complete set of the data visualizations provided by Anthony Starks</span><span class="co">](https://speakerdeck.com/ajstarks/du-bois-visualizations-originals)</span> (@ajstarks).</span>
-<span id="cb9-224"><a href="#cb9-224"></a><span class="ss">-   </span>An <span class="co">[</span><span class="ot">article by Allen Hillery</span><span class="co">](https://dataliteracy.com/web-du-bois-story-of-resilience/)</span> (@AlDatavizguy).</span>
-<span id="cb9-225"><a href="#cb9-225"></a></span>
-<span id="cb9-226"><a href="#cb9-226"></a>\</span>
-<span id="cb9-227"><a href="#cb9-227"></a>\</span>
-<span id="cb9-228"><a href="#cb9-228"></a></span>
-<span id="cb9-229"><a href="#cb9-229"></a>Example: **One person's experience with long COVID**</span>
-<span id="cb9-230"><a href="#cb9-230"></a></span>
-<span id="cb9-231"><a href="#cb9-231"></a><span class="co">[</span><span class="ot">NYT article</span><span class="co">](https://www.nytimes.com/interactive/2023/12/14/opinion/my-life-with-long-covid.html?unlocked_article_code=1.F00.Sz4i.NRF1fZrnwEIh&amp;smid=url-share)</span></span>
-<span id="cb9-232"><a href="#cb9-232"></a></span>
-<span id="cb9-233"><a href="#cb9-233"></a>\</span>
-<span id="cb9-234"><a href="#cb9-234"></a>\</span>
-<span id="cb9-235"><a href="#cb9-235"></a></span>
-<span id="cb9-236"><a href="#cb9-236"></a>Example: **Decolonizing data viz**</span>
-<span id="cb9-237"><a href="#cb9-237"></a></span>
-<span id="cb9-238"><a href="#cb9-238"></a><span class="co">[</span><span class="ot">blog post</span><span class="co">](https://stephanieevergreen.com/decolonizing-data-viz/)</span></span>
-<span id="cb9-239"><a href="#cb9-239"></a></span>
-<span id="cb9-240"><a href="#cb9-240"></a>\</span>
-<span id="cb9-241"><a href="#cb9-241"></a>\</span>
-<span id="cb9-242"><a href="#cb9-242"></a></span>
-<span id="cb9-243"><a href="#cb9-243"></a>Example: **Visualizing climate change through art**</span>
-<span id="cb9-244"><a href="#cb9-244"></a></span>
-<span id="cb9-245"><a href="#cb9-245"></a><span class="co">[</span><span class="ot">Futures North with Prof John Kim &amp; Mac students</span><span class="co">](https://www.variableprojects.com/#/phase-change/)</span> (by Prof Kim, Mac research students)</span>
-<span id="cb9-246"><a href="#cb9-246"></a></span>
-<span id="cb9-247"><a href="#cb9-247"></a>\</span>
-<span id="cb9-248"><a href="#cb9-248"></a>\</span>
-<span id="cb9-249"><a href="#cb9-249"></a></span>
-<span id="cb9-250"><a href="#cb9-250"></a>Example: **Personal data collection**</span>
-<span id="cb9-251"><a href="#cb9-251"></a></span>
-<span id="cb9-252"><a href="#cb9-252"></a><span class="co">[</span><span class="ot">Dear Data</span><span class="co">](https://www.dear-data.com/by-week)</span></span>
-<span id="cb9-253"><a href="#cb9-253"></a></span>
-<span id="cb9-254"><a href="#cb9-254"></a>\</span>
-<span id="cb9-255"><a href="#cb9-255"></a>\</span>
-<span id="cb9-256"><a href="#cb9-256"></a></span>
-<span id="cb9-257"><a href="#cb9-257"></a><span class="fu">### ✏️ Read Data Feminism</span></span>
-<span id="cb9-258"><a href="#cb9-258"></a></span>
-<span id="cb9-259"><a href="#cb9-259"></a>For a deeper treatment of similar topics, and more examples, read <span class="co">[</span><span class="ot">Data Feminism</span><span class="co">](https://data-feminism.mitpress.mit.edu/)</span>.</span>
-<span id="cb9-260"><a href="#cb9-260"></a></span>
-<span id="cb9-261"><a href="#cb9-261"></a>\</span>
-<span id="cb9-262"><a href="#cb9-262"></a>\</span>
-<span id="cb9-263"><a href="#cb9-263"></a>\</span>
-<span id="cb9-264"><a href="#cb9-264"></a>\</span>
-<span id="cb9-265"><a href="#cb9-265"></a></span>
-<span id="cb9-266"><a href="#cb9-266"></a><span class="fu">## Critique</span></span>
-<span id="cb9-267"><a href="#cb9-267"></a></span>
-<span id="cb9-268"><a href="#cb9-268"></a><span class="fu">### ✏️ Critique Viz</span></span>
-<span id="cb9-269"><a href="#cb9-269"></a></span>
-<span id="cb9-270"><a href="#cb9-270"></a>Practice critiquing some more complicated data viz listed at <span class="co">[</span><span class="ot">Modern Data Science with R, Exercise 2.5</span><span class="co">](http://mdsr-book.github.io/exercises.html#exercise_25)</span>.</span>
-<span id="cb9-271"><a href="#cb9-271"></a></span>
-<span id="cb9-272"><a href="#cb9-272"></a>Think about the following questions:</span>
-<span id="cb9-273"><a href="#cb9-273"></a></span>
-<span id="cb9-274"><a href="#cb9-274"></a><span class="ss">-   </span>What story does the data graphic tell? What is the main message that you take away from it?</span>
-<span id="cb9-275"><a href="#cb9-275"></a><span class="ss">-   </span>Can the data graphic be described in terms of the Grammar of Graphics (frame, glyphs, aesthetics, facet, scale, guide)? If so, please describe.</span>
-<span id="cb9-276"><a href="#cb9-276"></a><span class="ss">-   </span>Critique and/or praise the visualization choices made by the designer. Do they work? Are they misleading? Thought-provoking? Are there things that you would have done differently?</span>
-<span id="cb9-277"><a href="#cb9-277"></a></span>
-<span id="cb9-278"><a href="#cb9-278"></a>\</span>
-<span id="cb9-279"><a href="#cb9-279"></a>\</span>
-<span id="cb9-280"><a href="#cb9-280"></a>\</span>
-<span id="cb9-281"><a href="#cb9-281"></a>\</span>
-<span id="cb9-282"><a href="#cb9-282"></a></span>
-<span id="cb9-283"><a href="#cb9-283"></a><span class="fu">## Design Details</span></span>
-<span id="cb9-284"><a href="#cb9-284"></a></span>
-<span id="cb9-285"><a href="#cb9-285"></a><span class="fu">### ✏️ Notice Selectivity</span></span>
-<span id="cb9-286"><a href="#cb9-286"></a></span>
-<span id="cb9-287"><a href="#cb9-287"></a>This final exercise is just "food for thought".</span>
-<span id="cb9-288"><a href="#cb9-288"></a>It's more of a discussion than an exercise, and gets into some of the finer design details and data viz theory.</span>
-<span id="cb9-289"><a href="#cb9-289"></a>Go as deep or not deep as you'd like here.</span>
-<span id="cb9-290"><a href="#cb9-290"></a></span>
-<span id="cb9-291"><a href="#cb9-291"></a>In refining the details of our data viz, <span class="co">[</span><span class="ot">Visualize This</span><span class="co">](https://www.amazon.com/Visualize-This-FlowingData-Visualization-Statistics/dp/0470944889/)</span> and <span class="co">[</span><span class="ot">Storytelling with Data</span><span class="co">](https://www.amazon.com/Storytelling-Data-Visualization-Business-Professionals/dp/1119002257)</span> provide some of *their* guiding principles.</span>
-<span id="cb9-292"><a href="#cb9-292"></a>But again, every context is different.</span>
-<span id="cb9-293"><a href="#cb9-293"></a></span>
-<span id="cb9-294"><a href="#cb9-294"></a><span class="ss">-   </span>Put yourself in a reader's shoes. What parts of the data need explanation?</span>
-<span id="cb9-295"><a href="#cb9-295"></a><span class="ss">-   </span>Shine a light on your data. Try to remove any "chart junk" that distracts from the data.</span>
-<span id="cb9-296"><a href="#cb9-296"></a><span class="ss">-   </span>Vary color and style to emphasize the viz elements that are most important to the story you're telling.</span>
-<span id="cb9-297"><a href="#cb9-297"></a><span class="ss">-   </span>It is easier to judge length than it is to judge area or angles.</span>
-<span id="cb9-298"><a href="#cb9-298"></a><span class="ss">-   </span>Be thoughtful about how your categories are ordered for categorical data.</span>
-<span id="cb9-299"><a href="#cb9-299"></a></span>
-<span id="cb9-300"><a href="#cb9-300"></a>Getting into even more of the nitty gritty, we need to be mindful of what geometric elements and aesthetics we use.</span>
-<span id="cb9-301"><a href="#cb9-301"></a>The following elements/aesthetics are listed in roughly descending order of human ability to perceive and compare nearby objects:<span class="ot">[^07-effective-viz-2]</span></span>
-<span id="cb9-302"><a href="#cb9-302"></a></span>
-<span id="cb9-303"><a href="#cb9-303"></a><span class="ot">[^07-effective-viz-2]: </span>B. S. Baumer, D. T. Kaplan, and N.</span>
-<span id="cb9-304"><a href="#cb9-304"></a>    J. Horton, *Modern Data Science with R*, 2017, p. 15.</span>
-<span id="cb9-305"><a href="#cb9-305"></a></span>
-<span id="cb9-306"><a href="#cb9-306"></a><span class="ss">1.  </span>Position</span>
-<span id="cb9-307"><a href="#cb9-307"></a><span class="ss">2.  </span>Length</span>
-<span id="cb9-308"><a href="#cb9-308"></a><span class="ss">3.  </span>Angle</span>
-<span id="cb9-309"><a href="#cb9-309"></a><span class="ss">4.  </span>Direction</span>
-<span id="cb9-310"><a href="#cb9-310"></a><span class="ss">5.  </span>Shape (but only a very few different shapes)</span>
-<span id="cb9-311"><a href="#cb9-311"></a><span class="ss">6.  </span>Area</span>
-<span id="cb9-312"><a href="#cb9-312"></a><span class="ss">7.  </span>Volume</span>
-<span id="cb9-313"><a href="#cb9-313"></a><span class="ss">8.  </span>Shade</span>
-<span id="cb9-314"><a href="#cb9-314"></a><span class="ss">9.  </span>Color. (Color is the most difficult, because it is a 3-dimensional quantity.)</span>
-<span id="cb9-315"><a href="#cb9-315"></a></span>
-<span id="cb9-316"><a href="#cb9-316"></a>Finally, here are some facts to keep in mind about visual perception from <span class="co">[</span><span class="ot">Now You See It</span><span class="co">](https://www.amazon.com/Now-You-See-Visualization-Quantitative/dp/0970601980)</span>.</span>
-<span id="cb9-317"><a href="#cb9-317"></a></span>
-<span id="cb9-318"><a href="#cb9-318"></a>**Selectivity**</span>
-<span id="cb9-319"><a href="#cb9-319"></a></span>
-<span id="cb9-320"><a href="#cb9-320"></a>Visual perception is selective, and our attention is often drawn to contrasts from the norm.</span>
-<span id="cb9-321"><a href="#cb9-321"></a></span>
-<span id="cb9-322"><a href="#cb9-322"></a>**Implication**: We should design visualizations so that the features we want to highlight stand out in contrast from those that are not worth the audience's attention.</span>
-<span id="cb9-323"><a href="#cb9-323"></a></span>
-<span id="cb9-324"><a href="#cb9-324"></a>**Example**: What stands out in this example image?</span>
-<span id="cb9-325"><a href="#cb9-325"></a>This is originally from C.</span>
-<span id="cb9-326"><a href="#cb9-326"></a>Ware, *Information Visualization: Perception for Design*, 2004?</span>
-<span id="cb9-327"><a href="#cb9-327"></a>Source: S. Few, *Now You See It*, 2009, p. 33.</span>
-<span id="cb9-328"><a href="#cb9-328"></a></span>
-<span id="cb9-329"><a href="#cb9-329"></a><span class="al">![](https://mac-stat.github.io/images/112/contrast.png)</span></span>
-<span id="cb9-330"><a href="#cb9-330"></a></span>
-<span id="cb9-331"><a href="#cb9-331"></a><span class="fu">### ✏️ Notice Familiarity</span></span>
-<span id="cb9-332"><a href="#cb9-332"></a></span>
-<span id="cb9-333"><a href="#cb9-333"></a>Our eyes are drawn to familiar patterns.</span>
-<span id="cb9-334"><a href="#cb9-334"></a>We observe what we know and expect.</span>
-<span id="cb9-335"><a href="#cb9-335"></a></span>
-<span id="cb9-336"><a href="#cb9-336"></a>**Implication**: Visualizations work best when they display information as patterns that familiar and easy to spot.</span>
-<span id="cb9-337"><a href="#cb9-337"></a></span>
-<span id="cb9-338"><a href="#cb9-338"></a>**Example**: Do you notice anything embedded in this rose image from coolbubble.com?</span>
-<span id="cb9-339"><a href="#cb9-339"></a>Source: S. Few, *Now You See It*, 2009, p. 34.</span>
-<span id="cb9-340"><a href="#cb9-340"></a></span>
-<span id="cb9-341"><a href="#cb9-341"></a><span class="al">![](https://mac-stat.github.io/images/112/rose1.png)</span></span>
-<span id="cb9-342"><a href="#cb9-342"></a></span>
-<span id="cb9-343"><a href="#cb9-343"></a><span class="fu">### ✏️ Revisit Rose Image</span></span>
-<span id="cb9-344"><a href="#cb9-344"></a></span>
-<span id="cb9-345"><a href="#cb9-345"></a>Revisit the rose image above.</span>
-<span id="cb9-346"><a href="#cb9-346"></a>Do you notice anything in the shadows?</span>
-<span id="cb9-347"><a href="#cb9-347"></a>Go to <span class="ot">&lt;https://mac-stat.github.io/images/112/rose2.png&gt;</span> for an image.</span>
-<span id="cb9-348"><a href="#cb9-348"></a></span>
-<span id="cb9-349"><a href="#cb9-349"></a>\</span>
-<span id="cb9-350"><a href="#cb9-350"></a>\</span>
-<span id="cb9-351"><a href="#cb9-351"></a>\</span>
-<span id="cb9-352"><a href="#cb9-352"></a>\</span>
-<span id="cb9-353"><a href="#cb9-353"></a></span>
-<span id="cb9-354"><a href="#cb9-354"></a><span class="fu">## Wrapping up</span></span>
-<span id="cb9-355"><a href="#cb9-355"></a></span>
-<span id="cb9-356"><a href="#cb9-356"></a>If you finish early:</span>
-<span id="cb9-357"><a href="#cb9-357"></a></span>
-<span id="cb9-358"><a href="#cb9-358"></a><span class="ss">-   </span>Work on homework if not done already</span>
-<span id="cb9-359"><a href="#cb9-359"></a><span class="ss">-   </span>Complete any activities you haven't finished yet, eg, spatial viz, the optional but fun exercises in the Multivariate viz and Bivariate viz activities.</span>
-<span id="cb9-360"><a href="#cb9-360"></a><span class="ss">-   </span>If you've done all that, explore some datasets in <span class="co">[</span><span class="ot">TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/master)</span>.</span>
-<span id="cb9-361"><a href="#cb9-361"></a></span>
-<span id="cb9-362"><a href="#cb9-362"></a>\</span>
-<span id="cb9-363"><a href="#cb9-363"></a>\</span>
-<span id="cb9-364"><a href="#cb9-364"></a>\</span>
-<span id="cb9-365"><a href="#cb9-365"></a>\</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Effective Viz"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a><span class="co">---</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a><span class="fu">## Professionalism</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a><span class="fu">### ✏️ Add Labels</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>Let's examine weather in 3 Australian locations.</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="12"></a><span class="in">```{r}</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="13"></a><span class="co"># Load tidyverse package for plotting and wrangling</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="14"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="15"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="16"></a><span class="co"># Import the data</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="17"></a>weather <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/weather_3_locations.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb9-20"><a href="#cb9-20" aria-label="18"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(date))</span>
+<span id="cb9-21"><a href="#cb9-21" aria-label="19"></a><span class="in">```</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-label="20"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-label="21"></a>The following plot is fine for things like homework or just playing around.</span>
+<span id="cb9-24"><a href="#cb9-24" aria-label="22"></a>But we'll make it more "professional" looking below.</span>
+<span id="cb9-25"><a href="#cb9-25" aria-label="23"></a></span>
+<span id="cb9-28"><a href="#cb9-28" aria-label="24"></a><span class="in">```{r}</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-label="25"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-30"><a href="#cb9-30" aria-label="26"></a>  <span class="fu">geom_point</span>()</span>
+<span id="cb9-31"><a href="#cb9-31" aria-label="27"></a><span class="in">```</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-label="28"></a></span>
+<span id="cb9-33"><a href="#cb9-33" aria-label="29"></a>Replace A, B, C, and D in the code below to:</span>
+<span id="cb9-34"><a href="#cb9-34" aria-label="30"></a></span>
+<span id="cb9-35"><a href="#cb9-35" aria-label="31"></a><span class="ss">-   </span>Add a short, but descriptive title. Under 10 words.</span>
+<span id="cb9-36"><a href="#cb9-36" aria-label="32"></a><span class="ss">-   </span>Change the x- and y-axis labels, currently just the names of the variables in the dataset. These should be short and include units.</span>
+<span id="cb9-37"><a href="#cb9-37" aria-label="33"></a><span class="ss">-   </span>Change the legend title to "Location" (just for practice, not because it's better than "location").</span>
+<span id="cb9-38"><a href="#cb9-38" aria-label="34"></a></span>
+<span id="cb9-41"><a href="#cb9-41" aria-label="35"></a><span class="in">```{r}</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-label="36"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-43"><a href="#cb9-43" aria-label="37"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb9-44"><a href="#cb9-44" aria-label="38"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperature at 9am"</span>, <span class="at">y =</span> <span class="st">"Temperature at 3pm"</span>, <span class="at">title =</span> <span class="st">"Temperature at 9am and 3pm in Different Places"</span>, <span class="at">color =</span> <span class="st">"City"</span>)  </span>
+<span id="cb9-45"><a href="#cb9-45" aria-label="39"></a><span class="in">```</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-label="40"></a></span>
+<span id="cb9-47"><a href="#cb9-47" aria-label="41"></a><span class="fu">### ✏️ Add Figure Caption</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-label="42"></a></span>
+<span id="cb9-49"><a href="#cb9-49" aria-label="43"></a>When we're including our plot in an article, paper, book, or other similar outlet, we should (and are expected to) provide a more descriptive figure caption.</span>
+<span id="cb9-50"><a href="#cb9-50" aria-label="44"></a>Typically, this is *instead* of a title and is more descriptive of what exactly is being plotted.</span>
+<span id="cb9-51"><a href="#cb9-51" aria-label="45"></a></span>
+<span id="cb9-52"><a href="#cb9-52" aria-label="46"></a><span class="ss">-   </span>Add a figure caption in the top of the chunk.</span>
+<span id="cb9-53"><a href="#cb9-53" aria-label="47"></a></span>
+<span id="cb9-54"><a href="#cb9-54" aria-label="48"></a><span class="ss">-   </span>Include your x-axis, y-axis, and legend labels from ✏️ Add Labels.</span>
+<span id="cb9-55"><a href="#cb9-55" aria-label="49"></a></span>
+<span id="cb9-56"><a href="#cb9-56" aria-label="50"></a><span class="ss">-   </span>Render your Rmd and check out how the figure caption appears.</span>
+<span id="cb9-57"><a href="#cb9-57" aria-label="51"></a></span>
+<span id="cb9-58"><a href="#cb9-58" aria-label="52"></a>    <span class="in">```{r}</span></span>
+<span id="cb9-59"><a href="#cb9-59" aria-label="53"></a>    <span class="co">#| fig-cap: "???"</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-label="54"></a></span>
+<span id="cb9-61"><a href="#cb9-61" aria-label="55"></a>    <span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-62"><a href="#cb9-62" aria-label="56"></a>      <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb9-63"><a href="#cb9-63" aria-label="57"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"???"</span>, <span class="at">y =</span> <span class="st">"???"</span>, <span class="at">color =</span> <span class="st">"???"</span>)  </span>
+<span id="cb9-64"><a href="#cb9-64" aria-label="58"></a>    <span class="in">```</span></span>
+<span id="cb9-65"><a href="#cb9-65" aria-label="59"></a></span>
+<span id="cb9-68"><a href="#cb9-68" aria-label="60"></a><span class="in">```{r}</span></span>
+<span id="cb9-69"><a href="#cb9-69" aria-label="61"></a><span class="co">#| echo: false</span></span>
+<span id="cb9-70"><a href="#cb9-70" aria-label="62"></a><span class="co">#| fig-cap: "This shows a scatterplot of temperatures at 9am vs 3pm for different places. The trend is linear, positive, and pretty strong."</span></span>
+<span id="cb9-71"><a href="#cb9-71" aria-label="63"></a></span>
+<span id="cb9-72"><a href="#cb9-72" aria-label="64"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-73"><a href="#cb9-73" aria-label="65"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb9-74"><a href="#cb9-74" aria-label="66"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperature at 9am"</span>, <span class="at">y =</span> <span class="st">"Temperature at 3pm"</span>, <span class="at">color =</span> <span class="st">"City"</span>)  </span>
+<span id="cb9-75"><a href="#cb9-75" aria-label="67"></a><span class="in">```</span></span>
+<span id="cb9-76"><a href="#cb9-76" aria-label="68"></a></span>
+<span id="cb9-77"><a href="#cb9-77" aria-label="69"></a>\</span>
+<span id="cb9-78"><a href="#cb9-78" aria-label="70"></a>\</span>
+<span id="cb9-79"><a href="#cb9-79" aria-label="71"></a>\</span>
+<span id="cb9-80"><a href="#cb9-80" aria-label="72"></a>\</span>
+<span id="cb9-81"><a href="#cb9-81" aria-label="73"></a></span>
+<span id="cb9-82"><a href="#cb9-82" aria-label="74"></a><span class="fu">## Accessibility</span></span>
+<span id="cb9-83"><a href="#cb9-83" aria-label="75"></a></span>
+<span id="cb9-84"><a href="#cb9-84" aria-label="76"></a><span class="fu">### ✏️ Add Alt Text</span></span>
+<span id="cb9-85"><a href="#cb9-85" aria-label="77"></a></span>
+<span id="cb9-86"><a href="#cb9-86" aria-label="78"></a>Let's now make a graphic more accessible.</span>
+<span id="cb9-87"><a href="#cb9-87" aria-label="79"></a></span>
+<span id="cb9-90"><a href="#cb9-90" aria-label="80"></a><span class="in">```{r}</span></span>
+<span id="cb9-91"><a href="#cb9-91" aria-label="81"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
+<span id="cb9-92"><a href="#cb9-92" aria-label="82"></a><span class="co">#| fig-alt: "???"</span></span>
+<span id="cb9-93"><a href="#cb9-93" aria-label="83"></a></span>
+<span id="cb9-94"><a href="#cb9-94" aria-label="84"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-95"><a href="#cb9-95" aria-label="85"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb9-96"><a href="#cb9-96" aria-label="86"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
+<span id="cb9-97"><a href="#cb9-97" aria-label="87"></a><span class="in">```</span></span>
+<span id="cb9-98"><a href="#cb9-98" aria-label="88"></a></span>
+<span id="cb9-99"><a href="#cb9-99" aria-label="89"></a>Let's add some alt text that can be picked up by screen readers.</span>
+<span id="cb9-100"><a href="#cb9-100" aria-label="90"></a>This is a <span class="co">[</span><span class="ot">great resource on writing alt text for data viz</span><span class="co">](https://medium.com/nightingale/writing-alt-text-for-data-visualization-2a218ef43f81)</span>.</span>
+<span id="cb9-101"><a href="#cb9-101" aria-label="91"></a>In short, whereas figure captions are quick descriptions which assume that the viz is accessible, alt text is a longer description which assumes the viz is not accessible.</span>
+<span id="cb9-102"><a href="#cb9-102" aria-label="92"></a>Alt text should concisely articulate:</span>
+<span id="cb9-103"><a href="#cb9-103" aria-label="93"></a></span>
+<span id="cb9-104"><a href="#cb9-104" aria-label="94"></a><span class="ss">-   </span>What your visualization is (e.g. a density plot of 3pm temperatures in Hobart, Uluru, and Wollongong, Australia).</span>
+<span id="cb9-105"><a href="#cb9-105" aria-label="95"></a><span class="ss">-   </span>A 1-sentence description of the most important *takeaway*.</span>
+<span id="cb9-106"><a href="#cb9-106" aria-label="96"></a><span class="ss">-   </span>A link to your data source if it's not already in the caption.</span>
+<span id="cb9-107"><a href="#cb9-107" aria-label="97"></a></span>
+<span id="cb9-108"><a href="#cb9-108" aria-label="98"></a>Add appropriate alt text at the top of the chunk, in <span class="in">`fig-alt`</span>.</span>
+<span id="cb9-109"><a href="#cb9-109" aria-label="99"></a>Then render your qmd, and hover over the image in your rendered html file to check out the alt text.</span>
+<span id="cb9-110"><a href="#cb9-110" aria-label="100"></a></span>
+<span id="cb9-111"><a href="#cb9-111" aria-label="101"></a><span class="in">```{r}</span></span>
+<span id="cb9-112"><a href="#cb9-112" aria-label="102"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
+<span id="cb9-113"><a href="#cb9-113" aria-label="103"></a><span class="co">#| fig-alt: "???"</span></span>
+<span id="cb9-114"><a href="#cb9-114" aria-label="104"></a></span>
+<span id="cb9-115"><a href="#cb9-115" aria-label="105"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-116"><a href="#cb9-116" aria-label="106"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb9-117"><a href="#cb9-117" aria-label="107"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
+<span id="cb9-118"><a href="#cb9-118" aria-label="108"></a><span class="in">```</span></span>
+<span id="cb9-119"><a href="#cb9-119" aria-label="109"></a></span>
+<span id="cb9-122"><a href="#cb9-122" aria-label="110"></a><span class="in">```{r}</span></span>
+<span id="cb9-123"><a href="#cb9-123" aria-label="111"></a><span class="co">#| echo: false</span></span>
+<span id="cb9-124"><a href="#cb9-124" aria-label="112"></a><span class="co">#| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."</span></span>
+<span id="cb9-125"><a href="#cb9-125" aria-label="113"></a><span class="co">#| fig-alt: "???"</span></span>
+<span id="cb9-126"><a href="#cb9-126" aria-label="114"></a></span>
+<span id="cb9-127"><a href="#cb9-127" aria-label="115"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-128"><a href="#cb9-128" aria-label="116"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb9-129"><a href="#cb9-129" aria-label="117"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>)  </span>
+<span id="cb9-130"><a href="#cb9-130" aria-label="118"></a><span class="in">```</span></span>
+<span id="cb9-131"><a href="#cb9-131" aria-label="119"></a></span>
+<span id="cb9-132"><a href="#cb9-132" aria-label="120"></a>\</span>
+<span id="cb9-133"><a href="#cb9-133" aria-label="121"></a>\</span>
+<span id="cb9-134"><a href="#cb9-134" aria-label="122"></a>\</span>
+<span id="cb9-135"><a href="#cb9-135" aria-label="123"></a>\</span>
+<span id="cb9-136"><a href="#cb9-136" aria-label="124"></a></span>
+<span id="cb9-137"><a href="#cb9-137" aria-label="125"></a><span class="fu">### ✏️ Check Color Accessibility</span></span>
+<span id="cb9-138"><a href="#cb9-138" aria-label="126"></a></span>
+<span id="cb9-139"><a href="#cb9-139" aria-label="127"></a>Color is another important accessibility consideration.</span>
+<span id="cb9-140"><a href="#cb9-140" aria-label="128"></a>Let's check out the color accessibility of our density plot.</span>
+<span id="cb9-141"><a href="#cb9-141" aria-label="129"></a></span>
+<span id="cb9-142"><a href="#cb9-142" aria-label="130"></a><span class="ss">-   </span>Run the <span class="in">`ggplot()`</span> code from ✏️ Add Alt Text in your console. The viz will pop up in the Plots tab.</span>
+<span id="cb9-143"><a href="#cb9-143" aria-label="131"></a><span class="ss">-   </span>In the Plots tab, click "Export" then "Save as image". Save the image somewhere.</span>
+<span id="cb9-144"><a href="#cb9-144" aria-label="132"></a><span class="ss">-   </span>Navigate to <span class="ot">&lt;https://www.color-blindness.com/coblis-color-blindness-simulator/&gt;</span></span>
+<span id="cb9-145"><a href="#cb9-145" aria-label="133"></a><span class="ss">-   </span>Above the image of crayons (I think it's crayons?), click "Choose file" and choose the plot file you just saved.</span>
+<span id="cb9-146"><a href="#cb9-146" aria-label="134"></a><span class="ss">-   </span>Click the various simulator buttons (eg: Red-Weak/Protanomaly) to check out how the colors in this plot might appear to others.</span>
+<span id="cb9-147"><a href="#cb9-147" aria-label="135"></a><span class="ss">-   </span>Summarize what you learn. What impact might our color choices have on one's ability to interpret the viz?</span>
+<span id="cb9-148"><a href="#cb9-148" aria-label="136"></a></span>
+<span id="cb9-149"><a href="#cb9-149" aria-label="137"></a><span class="fu">### ✏️ Try Color-Blind Palettes</span></span>
+<span id="cb9-150"><a href="#cb9-150" aria-label="138"></a></span>
+<span id="cb9-151"><a href="#cb9-151" aria-label="139"></a>We can change our color schemes!</span>
+<span id="cb9-152"><a href="#cb9-152" aria-label="140"></a>There are many <span class="co">[</span><span class="ot">color-blind friendly palettes in R</span><span class="co">](https://cran.r-project.org/web/packages/colorBlindness/vignettes/colorBlindness.html)</span>.</span>
+<span id="cb9-153"><a href="#cb9-153" aria-label="141"></a>In the future, we'll set a default, more color-blind friendly color theme at the top of our Rmds.</span>
+<span id="cb9-154"><a href="#cb9-154" aria-label="142"></a>We can also do this individually for any plot that uses color.</span>
+<span id="cb9-155"><a href="#cb9-155" aria-label="143"></a>Run the chunks below to explore various options.</span>
+<span id="cb9-156"><a href="#cb9-156" aria-label="144"></a></span>
+<span id="cb9-159"><a href="#cb9-159" aria-label="145"></a><span class="in">```{r}</span></span>
+<span id="cb9-160"><a href="#cb9-160" aria-label="146"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">x =</span> temp3pm, <span class="at">fill =</span> location)) <span class="sc">+</span> </span>
+<span id="cb9-161"><a href="#cb9-161" aria-label="147"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb9-162"><a href="#cb9-162" aria-label="148"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
+<span id="cb9-163"><a href="#cb9-163" aria-label="149"></a>  <span class="fu">scale_fill_viridis_d</span>()    </span>
+<span id="cb9-164"><a href="#cb9-164" aria-label="150"></a><span class="in">```</span></span>
+<span id="cb9-165"><a href="#cb9-165" aria-label="151"></a></span>
+<span id="cb9-168"><a href="#cb9-168" aria-label="152"></a><span class="in">```{r}</span></span>
+<span id="cb9-169"><a href="#cb9-169" aria-label="153"></a><span class="co"># In the color scale line:</span></span>
+<span id="cb9-170"><a href="#cb9-170" aria-label="154"></a><span class="co"># Change "fill" to "color" since we use color in the aes()</span></span>
+<span id="cb9-171"><a href="#cb9-171" aria-label="155"></a><span class="co"># Change "d" (discrete) to "c" (continuous) since maxtemp is on a continuous scale</span></span>
+<span id="cb9-172"><a href="#cb9-172" aria-label="156"></a><span class="fu">ggplot</span>(weather, <span class="fu">aes</span>(<span class="at">y =</span> temp3pm, <span class="at">x =</span> temp9am, <span class="at">color =</span> maxtemp)) <span class="sc">+</span> </span>
+<span id="cb9-173"><a href="#cb9-173" aria-label="157"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb9-174"><a href="#cb9-174" aria-label="158"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"3pm temperature (Celsius)"</span>) <span class="sc">+</span> </span>
+<span id="cb9-175"><a href="#cb9-175" aria-label="159"></a>  <span class="fu">scale_color_viridis_c</span>()</span>
+<span id="cb9-176"><a href="#cb9-176" aria-label="160"></a><span class="in">```</span></span>
+<span id="cb9-177"><a href="#cb9-177" aria-label="161"></a></span>
+<span id="cb9-178"><a href="#cb9-178" aria-label="162"></a>\</span>
+<span id="cb9-179"><a href="#cb9-179" aria-label="163"></a>\</span>
+<span id="cb9-180"><a href="#cb9-180" aria-label="164"></a>\</span>
+<span id="cb9-181"><a href="#cb9-181" aria-label="165"></a>\</span>
+<span id="cb9-182"><a href="#cb9-182" aria-label="166"></a></span>
+<span id="cb9-183"><a href="#cb9-183" aria-label="167"></a><span class="fu">## Ethics</span></span>
+<span id="cb9-184"><a href="#cb9-184" aria-label="168"></a></span>
+<span id="cb9-185"><a href="#cb9-185" aria-label="169"></a><span class="fu">### ✏️ Spot Misleading Viz</span></span>
+<span id="cb9-186"><a href="#cb9-186" aria-label="170"></a></span>
+<span id="cb9-187"><a href="#cb9-187" aria-label="171"></a>Let's scratch the surface of ethics in data viz.</span>
+<span id="cb9-188"><a href="#cb9-188" aria-label="172"></a>Central to this discussion is the consideration of *impact*.</span>
+<span id="cb9-189"><a href="#cb9-189" aria-label="173"></a></span>
+<span id="cb9-190"><a href="#cb9-190" aria-label="174"></a>At a minimum, our data viz should not mislead.</span>
+<span id="cb9-191"><a href="#cb9-191" aria-label="175"></a>Reconsider the climate change example from above.</span>
+<span id="cb9-192"><a href="#cb9-192" aria-label="176"></a>Why is this plot unethical and what impact might it have on policy, public opinion, etc?</span>
+<span id="cb9-193"><a href="#cb9-193" aria-label="177"></a></span>
+<span id="cb9-194"><a href="#cb9-194" aria-label="178"></a><span class="al">![](https://mac-stat.github.io/images/112/bad_viz/bad_viz_climate_change.png)</span></span>
+<span id="cb9-195"><a href="#cb9-195" aria-label="179"></a></span>
+<span id="cb9-196"><a href="#cb9-196" aria-label="180"></a><span class="fu">### ✏️ Discuss Viz Approaches</span></span>
+<span id="cb9-197"><a href="#cb9-197" aria-label="181"></a></span>
+<span id="cb9-198"><a href="#cb9-198" aria-label="182"></a>Again, data viz ethical considerations go beyond whether or not a plot is misleading.</span>
+<span id="cb9-199"><a href="#cb9-199" aria-label="183"></a>As described in the warm-up, we need to consider: visibility, privacy, power, emotion &amp; embodiment, pluralism, &amp; context.</span>
+<span id="cb9-200"><a href="#cb9-200" aria-label="184"></a>Depending upon the audience and goals of a data viz, addressing these points might require more nuance.</span>
+<span id="cb9-201"><a href="#cb9-201" aria-label="185"></a>Mainly, the viz tools we've learned are a great base or foundation, but aren't the only approaches to data viz.</span>
+<span id="cb9-202"><a href="#cb9-202" aria-label="186"></a></span>
+<span id="cb9-203"><a href="#cb9-203" aria-label="187"></a>Pick one or more of the following examples of data viz to discuss with your group.</span>
+<span id="cb9-204"><a href="#cb9-204" aria-label="188"></a>How do the approaches taken:</span>
+<span id="cb9-205"><a href="#cb9-205" aria-label="189"></a></span>
+<span id="cb9-206"><a href="#cb9-206" aria-label="190"></a><span class="ss">-   </span>emphasize one or more of: visibility, privacy, power, emotion, embodiment, pluralism, and/or context?</span>
+<span id="cb9-207"><a href="#cb9-207" aria-label="191"></a><span class="ss">-   </span>improve upon what we might be able to convey with a simpler bar chart, scatterplot, etc?</span>
+<span id="cb9-208"><a href="#cb9-208" aria-label="192"></a></span>
+<span id="cb9-209"><a href="#cb9-209" aria-label="193"></a>\</span>
+<span id="cb9-210"><a href="#cb9-210" aria-label="194"></a>\</span>
+<span id="cb9-211"><a href="#cb9-211" aria-label="195"></a></span>
+<span id="cb9-212"><a href="#cb9-212" aria-label="196"></a>Example: **W.E.B. Du Bois (1868–1963)**</span>
+<span id="cb9-213"><a href="#cb9-213" aria-label="197"></a></span>
+<span id="cb9-214"><a href="#cb9-214" aria-label="198"></a>Du Bois ("Doo Boys") was a "sociologist, socialist, historian, civil rights activist, Pan-Africanist, author, writer, and editor"<span class="ot">[^07-effective-viz-1]</span>.</span>
+<span id="cb9-215"><a href="#cb9-215" aria-label="199"></a>He was also a *pioneer* in elevating emotion and embodiment in data visualization.</span>
+<span id="cb9-216"><a href="#cb9-216" aria-label="200"></a>For the Paris World Fair of 1900, Du Bois and his team of students from Atlanta University presented 60 data visualizations of the Black experience in America, less than 50 years after the abolishment of slavery.</span>
+<span id="cb9-217"><a href="#cb9-217" aria-label="201"></a>Du Bois noted: "I wanted to set down its aim and method in some outstanding way which would bring my work to notice by the thinking world." That is, he wanted to increase the impact of his work by partnering technical visualizations with design that better connects to lived experiences.</span>
+<span id="cb9-218"><a href="#cb9-218" aria-label="202"></a>NOTE: This work uses language common to that time period and addresses the topic of slavery.</span>
+<span id="cb9-219"><a href="#cb9-219" aria-label="203"></a>Check out:</span>
+<span id="cb9-220"><a href="#cb9-220" aria-label="204"></a></span>
+<span id="cb9-221"><a href="#cb9-221" aria-label="205"></a><span class="ot">[^07-effective-viz-1]: https://en.wikipedia.org/wiki/W.\_E.\_B.\_Du_Bois</span></span>
+<span id="cb9-222"><a href="#cb9-222" aria-label="206"></a></span>
+<span id="cb9-223"><a href="#cb9-223" aria-label="207"></a><span class="ss">-   </span>A <span class="co">[</span><span class="ot">complete set of the data visualizations provided by Anthony Starks</span><span class="co">](https://speakerdeck.com/ajstarks/du-bois-visualizations-originals)</span> (@ajstarks).</span>
+<span id="cb9-224"><a href="#cb9-224" aria-label="208"></a><span class="ss">-   </span>An <span class="co">[</span><span class="ot">article by Allen Hillery</span><span class="co">](https://dataliteracy.com/web-du-bois-story-of-resilience/)</span> (@AlDatavizguy).</span>
+<span id="cb9-225"><a href="#cb9-225" aria-label="209"></a></span>
+<span id="cb9-226"><a href="#cb9-226" aria-label="210"></a>\</span>
+<span id="cb9-227"><a href="#cb9-227" aria-label="211"></a>\</span>
+<span id="cb9-228"><a href="#cb9-228" aria-label="212"></a></span>
+<span id="cb9-229"><a href="#cb9-229" aria-label="213"></a>Example: **One person's experience with long COVID**</span>
+<span id="cb9-230"><a href="#cb9-230" aria-label="214"></a></span>
+<span id="cb9-231"><a href="#cb9-231" aria-label="215"></a><span class="co">[</span><span class="ot">NYT article</span><span class="co">](https://www.nytimes.com/interactive/2023/12/14/opinion/my-life-with-long-covid.html?unlocked_article_code=1.F00.Sz4i.NRF1fZrnwEIh&amp;smid=url-share)</span></span>
+<span id="cb9-232"><a href="#cb9-232" aria-label="216"></a></span>
+<span id="cb9-233"><a href="#cb9-233" aria-label="217"></a>\</span>
+<span id="cb9-234"><a href="#cb9-234" aria-label="218"></a>\</span>
+<span id="cb9-235"><a href="#cb9-235" aria-label="219"></a></span>
+<span id="cb9-236"><a href="#cb9-236" aria-label="220"></a>Example: **Decolonizing data viz**</span>
+<span id="cb9-237"><a href="#cb9-237" aria-label="221"></a></span>
+<span id="cb9-238"><a href="#cb9-238" aria-label="222"></a><span class="co">[</span><span class="ot">blog post</span><span class="co">](https://stephanieevergreen.com/decolonizing-data-viz/)</span></span>
+<span id="cb9-239"><a href="#cb9-239" aria-label="223"></a></span>
+<span id="cb9-240"><a href="#cb9-240" aria-label="224"></a>\</span>
+<span id="cb9-241"><a href="#cb9-241" aria-label="225"></a>\</span>
+<span id="cb9-242"><a href="#cb9-242" aria-label="226"></a></span>
+<span id="cb9-243"><a href="#cb9-243" aria-label="227"></a>Example: **Visualizing climate change through art**</span>
+<span id="cb9-244"><a href="#cb9-244" aria-label="228"></a></span>
+<span id="cb9-245"><a href="#cb9-245" aria-label="229"></a><span class="co">[</span><span class="ot">Futures North with Prof John Kim &amp; Mac students</span><span class="co">](https://www.variableprojects.com/#/phase-change/)</span> (by Prof Kim, Mac research students)</span>
+<span id="cb9-246"><a href="#cb9-246" aria-label="230"></a></span>
+<span id="cb9-247"><a href="#cb9-247" aria-label="231"></a>\</span>
+<span id="cb9-248"><a href="#cb9-248" aria-label="232"></a>\</span>
+<span id="cb9-249"><a href="#cb9-249" aria-label="233"></a></span>
+<span id="cb9-250"><a href="#cb9-250" aria-label="234"></a>Example: **Personal data collection**</span>
+<span id="cb9-251"><a href="#cb9-251" aria-label="235"></a></span>
+<span id="cb9-252"><a href="#cb9-252" aria-label="236"></a><span class="co">[</span><span class="ot">Dear Data</span><span class="co">](https://www.dear-data.com/by-week)</span></span>
+<span id="cb9-253"><a href="#cb9-253" aria-label="237"></a></span>
+<span id="cb9-254"><a href="#cb9-254" aria-label="238"></a>\</span>
+<span id="cb9-255"><a href="#cb9-255" aria-label="239"></a>\</span>
+<span id="cb9-256"><a href="#cb9-256" aria-label="240"></a></span>
+<span id="cb9-257"><a href="#cb9-257" aria-label="241"></a><span class="fu">### ✏️ Read Data Feminism</span></span>
+<span id="cb9-258"><a href="#cb9-258" aria-label="242"></a></span>
+<span id="cb9-259"><a href="#cb9-259" aria-label="243"></a>For a deeper treatment of similar topics, and more examples, read <span class="co">[</span><span class="ot">Data Feminism</span><span class="co">](https://data-feminism.mitpress.mit.edu/)</span>.</span>
+<span id="cb9-260"><a href="#cb9-260" aria-label="244"></a></span>
+<span id="cb9-261"><a href="#cb9-261" aria-label="245"></a>\</span>
+<span id="cb9-262"><a href="#cb9-262" aria-label="246"></a>\</span>
+<span id="cb9-263"><a href="#cb9-263" aria-label="247"></a>\</span>
+<span id="cb9-264"><a href="#cb9-264" aria-label="248"></a>\</span>
+<span id="cb9-265"><a href="#cb9-265" aria-label="249"></a></span>
+<span id="cb9-266"><a href="#cb9-266" aria-label="250"></a><span class="fu">## Critique</span></span>
+<span id="cb9-267"><a href="#cb9-267" aria-label="251"></a></span>
+<span id="cb9-268"><a href="#cb9-268" aria-label="252"></a><span class="fu">### ✏️ Critique Viz</span></span>
+<span id="cb9-269"><a href="#cb9-269" aria-label="253"></a></span>
+<span id="cb9-270"><a href="#cb9-270" aria-label="254"></a>Practice critiquing some more complicated data viz listed at <span class="co">[</span><span class="ot">Modern Data Science with R, Exercise 2.5</span><span class="co">](http://mdsr-book.github.io/exercises.html#exercise_25)</span>.</span>
+<span id="cb9-271"><a href="#cb9-271" aria-label="255"></a></span>
+<span id="cb9-272"><a href="#cb9-272" aria-label="256"></a>Think about the following questions:</span>
+<span id="cb9-273"><a href="#cb9-273" aria-label="257"></a></span>
+<span id="cb9-274"><a href="#cb9-274" aria-label="258"></a><span class="ss">-   </span>What story does the data graphic tell? What is the main message that you take away from it?</span>
+<span id="cb9-275"><a href="#cb9-275" aria-label="259"></a><span class="ss">-   </span>Can the data graphic be described in terms of the Grammar of Graphics (frame, glyphs, aesthetics, facet, scale, guide)? If so, please describe.</span>
+<span id="cb9-276"><a href="#cb9-276" aria-label="260"></a><span class="ss">-   </span>Critique and/or praise the visualization choices made by the designer. Do they work? Are they misleading? Thought-provoking? Are there things that you would have done differently?</span>
+<span id="cb9-277"><a href="#cb9-277" aria-label="261"></a></span>
+<span id="cb9-278"><a href="#cb9-278" aria-label="262"></a>\</span>
+<span id="cb9-279"><a href="#cb9-279" aria-label="263"></a>\</span>
+<span id="cb9-280"><a href="#cb9-280" aria-label="264"></a>\</span>
+<span id="cb9-281"><a href="#cb9-281" aria-label="265"></a>\</span>
+<span id="cb9-282"><a href="#cb9-282" aria-label="266"></a></span>
+<span id="cb9-283"><a href="#cb9-283" aria-label="267"></a><span class="fu">## Design Details</span></span>
+<span id="cb9-284"><a href="#cb9-284" aria-label="268"></a></span>
+<span id="cb9-285"><a href="#cb9-285" aria-label="269"></a><span class="fu">### ✏️ Notice Selectivity</span></span>
+<span id="cb9-286"><a href="#cb9-286" aria-label="270"></a></span>
+<span id="cb9-287"><a href="#cb9-287" aria-label="271"></a>This final exercise is just "food for thought".</span>
+<span id="cb9-288"><a href="#cb9-288" aria-label="272"></a>It's more of a discussion than an exercise, and gets into some of the finer design details and data viz theory.</span>
+<span id="cb9-289"><a href="#cb9-289" aria-label="273"></a>Go as deep or not deep as you'd like here.</span>
+<span id="cb9-290"><a href="#cb9-290" aria-label="274"></a></span>
+<span id="cb9-291"><a href="#cb9-291" aria-label="275"></a>In refining the details of our data viz, <span class="co">[</span><span class="ot">Visualize This</span><span class="co">](https://www.amazon.com/Visualize-This-FlowingData-Visualization-Statistics/dp/0470944889/)</span> and <span class="co">[</span><span class="ot">Storytelling with Data</span><span class="co">](https://www.amazon.com/Storytelling-Data-Visualization-Business-Professionals/dp/1119002257)</span> provide some of *their* guiding principles.</span>
+<span id="cb9-292"><a href="#cb9-292" aria-label="276"></a>But again, every context is different.</span>
+<span id="cb9-293"><a href="#cb9-293" aria-label="277"></a></span>
+<span id="cb9-294"><a href="#cb9-294" aria-label="278"></a><span class="ss">-   </span>Put yourself in a reader's shoes. What parts of the data need explanation?</span>
+<span id="cb9-295"><a href="#cb9-295" aria-label="279"></a><span class="ss">-   </span>Shine a light on your data. Try to remove any "chart junk" that distracts from the data.</span>
+<span id="cb9-296"><a href="#cb9-296" aria-label="280"></a><span class="ss">-   </span>Vary color and style to emphasize the viz elements that are most important to the story you're telling.</span>
+<span id="cb9-297"><a href="#cb9-297" aria-label="281"></a><span class="ss">-   </span>It is easier to judge length than it is to judge area or angles.</span>
+<span id="cb9-298"><a href="#cb9-298" aria-label="282"></a><span class="ss">-   </span>Be thoughtful about how your categories are ordered for categorical data.</span>
+<span id="cb9-299"><a href="#cb9-299" aria-label="283"></a></span>
+<span id="cb9-300"><a href="#cb9-300" aria-label="284"></a>Getting into even more of the nitty gritty, we need to be mindful of what geometric elements and aesthetics we use.</span>
+<span id="cb9-301"><a href="#cb9-301" aria-label="285"></a>The following elements/aesthetics are listed in roughly descending order of human ability to perceive and compare nearby objects:<span class="ot">[^07-effective-viz-2]</span></span>
+<span id="cb9-302"><a href="#cb9-302" aria-label="286"></a></span>
+<span id="cb9-303"><a href="#cb9-303" aria-label="287"></a><span class="ot">[^07-effective-viz-2]: </span>B. S. Baumer, D. T. Kaplan, and N.</span>
+<span id="cb9-304"><a href="#cb9-304" aria-label="288"></a>    J. Horton, *Modern Data Science with R*, 2017, p. 15.</span>
+<span id="cb9-305"><a href="#cb9-305" aria-label="289"></a></span>
+<span id="cb9-306"><a href="#cb9-306" aria-label="290"></a><span class="ss">1.  </span>Position</span>
+<span id="cb9-307"><a href="#cb9-307" aria-label="291"></a><span class="ss">2.  </span>Length</span>
+<span id="cb9-308"><a href="#cb9-308" aria-label="292"></a><span class="ss">3.  </span>Angle</span>
+<span id="cb9-309"><a href="#cb9-309" aria-label="293"></a><span class="ss">4.  </span>Direction</span>
+<span id="cb9-310"><a href="#cb9-310" aria-label="294"></a><span class="ss">5.  </span>Shape (but only a very few different shapes)</span>
+<span id="cb9-311"><a href="#cb9-311" aria-label="295"></a><span class="ss">6.  </span>Area</span>
+<span id="cb9-312"><a href="#cb9-312" aria-label="296"></a><span class="ss">7.  </span>Volume</span>
+<span id="cb9-313"><a href="#cb9-313" aria-label="297"></a><span class="ss">8.  </span>Shade</span>
+<span id="cb9-314"><a href="#cb9-314" aria-label="298"></a><span class="ss">9.  </span>Color. (Color is the most difficult, because it is a 3-dimensional quantity.)</span>
+<span id="cb9-315"><a href="#cb9-315" aria-label="299"></a></span>
+<span id="cb9-316"><a href="#cb9-316" aria-label="300"></a>Finally, here are some facts to keep in mind about visual perception from <span class="co">[</span><span class="ot">Now You See It</span><span class="co">](https://www.amazon.com/Now-You-See-Visualization-Quantitative/dp/0970601980)</span>.</span>
+<span id="cb9-317"><a href="#cb9-317" aria-label="301"></a></span>
+<span id="cb9-318"><a href="#cb9-318" aria-label="302"></a>**Selectivity**</span>
+<span id="cb9-319"><a href="#cb9-319" aria-label="303"></a></span>
+<span id="cb9-320"><a href="#cb9-320" aria-label="304"></a>Visual perception is selective, and our attention is often drawn to contrasts from the norm.</span>
+<span id="cb9-321"><a href="#cb9-321" aria-label="305"></a></span>
+<span id="cb9-322"><a href="#cb9-322" aria-label="306"></a>**Implication**: We should design visualizations so that the features we want to highlight stand out in contrast from those that are not worth the audience's attention.</span>
+<span id="cb9-323"><a href="#cb9-323" aria-label="307"></a></span>
+<span id="cb9-324"><a href="#cb9-324" aria-label="308"></a>**Example**: What stands out in this example image?</span>
+<span id="cb9-325"><a href="#cb9-325" aria-label="309"></a>This is originally from C.</span>
+<span id="cb9-326"><a href="#cb9-326" aria-label="310"></a>Ware, *Information Visualization: Perception for Design*, 2004?</span>
+<span id="cb9-327"><a href="#cb9-327" aria-label="311"></a>Source: S. Few, *Now You See It*, 2009, p. 33.</span>
+<span id="cb9-328"><a href="#cb9-328" aria-label="312"></a></span>
+<span id="cb9-329"><a href="#cb9-329" aria-label="313"></a><span class="al">![](https://mac-stat.github.io/images/112/contrast.png)</span></span>
+<span id="cb9-330"><a href="#cb9-330" aria-label="314"></a></span>
+<span id="cb9-331"><a href="#cb9-331" aria-label="315"></a><span class="fu">### ✏️ Notice Familiarity</span></span>
+<span id="cb9-332"><a href="#cb9-332" aria-label="316"></a></span>
+<span id="cb9-333"><a href="#cb9-333" aria-label="317"></a>Our eyes are drawn to familiar patterns.</span>
+<span id="cb9-334"><a href="#cb9-334" aria-label="318"></a>We observe what we know and expect.</span>
+<span id="cb9-335"><a href="#cb9-335" aria-label="319"></a></span>
+<span id="cb9-336"><a href="#cb9-336" aria-label="320"></a>**Implication**: Visualizations work best when they display information as patterns that familiar and easy to spot.</span>
+<span id="cb9-337"><a href="#cb9-337" aria-label="321"></a></span>
+<span id="cb9-338"><a href="#cb9-338" aria-label="322"></a>**Example**: Do you notice anything embedded in this rose image from coolbubble.com?</span>
+<span id="cb9-339"><a href="#cb9-339" aria-label="323"></a>Source: S. Few, *Now You See It*, 2009, p. 34.</span>
+<span id="cb9-340"><a href="#cb9-340" aria-label="324"></a></span>
+<span id="cb9-341"><a href="#cb9-341" aria-label="325"></a><span class="al">![](https://mac-stat.github.io/images/112/rose1.png)</span></span>
+<span id="cb9-342"><a href="#cb9-342" aria-label="326"></a></span>
+<span id="cb9-343"><a href="#cb9-343" aria-label="327"></a><span class="fu">### ✏️ Revisit Rose Image</span></span>
+<span id="cb9-344"><a href="#cb9-344" aria-label="328"></a></span>
+<span id="cb9-345"><a href="#cb9-345" aria-label="329"></a>Revisit the rose image above.</span>
+<span id="cb9-346"><a href="#cb9-346" aria-label="330"></a>Do you notice anything in the shadows?</span>
+<span id="cb9-347"><a href="#cb9-347" aria-label="331"></a>Go to <span class="ot">&lt;https://mac-stat.github.io/images/112/rose2.png&gt;</span> for an image.</span>
+<span id="cb9-348"><a href="#cb9-348" aria-label="332"></a></span>
+<span id="cb9-349"><a href="#cb9-349" aria-label="333"></a>\</span>
+<span id="cb9-350"><a href="#cb9-350" aria-label="334"></a>\</span>
+<span id="cb9-351"><a href="#cb9-351" aria-label="335"></a>\</span>
+<span id="cb9-352"><a href="#cb9-352" aria-label="336"></a>\</span>
+<span id="cb9-353"><a href="#cb9-353" aria-label="337"></a></span>
+<span id="cb9-354"><a href="#cb9-354" aria-label="338"></a><span class="fu">## Wrapping up</span></span>
+<span id="cb9-355"><a href="#cb9-355" aria-label="339"></a></span>
+<span id="cb9-356"><a href="#cb9-356" aria-label="340"></a>If you finish early:</span>
+<span id="cb9-357"><a href="#cb9-357" aria-label="341"></a></span>
+<span id="cb9-358"><a href="#cb9-358" aria-label="342"></a><span class="ss">-   </span>Work on homework if not done already</span>
+<span id="cb9-359"><a href="#cb9-359" aria-label="343"></a><span class="ss">-   </span>Complete any activities you haven't finished yet, eg, spatial viz, the optional but fun exercises in the Multivariate viz and Bivariate viz activities.</span>
+<span id="cb9-360"><a href="#cb9-360" aria-label="344"></a><span class="ss">-   </span>If you've done all that, explore some datasets in <span class="co">[</span><span class="ot">TidyTuesday</span><span class="co">](https://github.com/rfordatascience/tidytuesday/tree/master)</span>.</span>
+<span id="cb9-361"><a href="#cb9-361" aria-label="345"></a></span>
+<span id="cb9-362"><a href="#cb9-362" aria-label="346"></a>\</span>
+<span id="cb9-363"><a href="#cb9-363" aria-label="347"></a>\</span>
+<span id="cb9-364"><a href="#cb9-364" aria-label="348"></a>\</span>
+<span id="cb9-365"><a href="#cb9-365" aria-label="349"></a>\</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
