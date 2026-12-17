@@ -15,8 +15,8 @@ In general, there are two important pieces to every map:
 
 This dataset must include either:
 
--   location coordinates for your points of interest (for point maps); or
--   variable outcomes for your regions of interest (for choropleth maps)
+- location coordinates for your points of interest (for point maps); or
+- variable outcomes for your regions of interest (for choropleth maps)
 
 \
 
@@ -25,16 +25,16 @@ This dataset must include either:
 We need latitude and longitude coordinates to specify the boundaries for your regions of interest (eg: countries, states).
 This is where it gets really sticky!
 
--   County-level, state-level, country-level, continent-level info live in multiple places.
--   Where we grab this info *can* depend upon whether we want to make a point map or a choropleth map. (The background maps can be used somewhat interchangeably, but it requires extra code :/)
--   Where we grab this info can also depend upon the structure of our data and how much data wrangling / cleaning we're up for. For choropleth maps, the labels of regions in our data must match those in the background map. For example, if our data labels states with their abbreviations (eg: MN) and the background map refers to them as full names in lower case (eg: minnesota), we have to wrangle our data so that it matches the background map.
+- County-level, state-level, country-level, continent-level info live in multiple places.
+- Where we grab this info *can* depend upon whether we want to make a point map or a choropleth map. (The background maps can be used somewhat interchangeably, but it requires extra code :/)
+- Where we grab this info can also depend upon the structure of our data and how much data wrangling / cleaning we're up for. For choropleth maps, the labels of regions in our data must match those in the background map. For example, if our data labels states with their abbreviations (eg: MN) and the background map refers to them as full names in lower case (eg: minnesota), we have to wrangle our data so that it matches the background map.
 
 In short, the code for spatial viz gets very specialized.
 The goal of these exercises is to:
 
--   play around and experience the wide variety of spatial viz tools out there
--   understand the difference between point maps and choropleth maps
--   have fun
+- play around and experience the wide variety of spatial viz tools out there
+- understand the difference between point maps and choropleth maps
+- have fun
 
 You can skip around as you wish and it's totally fine if you don't finish everything.
 Just come back at some point to play around.
@@ -150,16 +150,16 @@ leaflet(data = fave_places) |>
 
 In general:
 
--   `addProviderTiles()` changes the base map.\
-    To explore all available provider base maps, type `providers` in the console.
-    (Though some don't work :/)
+- `addProviderTiles()` changes the base map.\
+  To explore all available provider base maps, type `providers` in the console.
+  (Though some don't work :/)
 
--   Use `addMarkers()` or `addCircles()` to mark locations.
-    Type `?addControl` into the console to pull up a help file which summarizes the aesthetics of these markers and how you can change them.
-    For example:
+- Use `addMarkers()` or `addCircles()` to mark locations.
+  Type `?addControl` into the console to pull up a help file which summarizes the aesthetics of these markers and how you can change them.
+  For example:
 
-    -   `weight` = how thick to make the lines, points, pixels
-    -   `opacity` = transparency (like `alpha` in `ggplot2`)
+  - `weight` = how thick to make the lines, points, pixels
+  - `opacity` = transparency (like `alpha` in `ggplot2`)
 
 ### ✏️ Map Starbucks Locations
 
@@ -192,8 +192,8 @@ leaflet(data = starbucks_mn) |>
 Leaflet is very powerful and fun.
 But:
 
--   It's not great when we have lots of points to map -- it takes lots of time.
--   It makes good interactive maps, but we often need a static map (eg: we can not print interactive maps!).
+- It's not great when we have lots of points to map -- it takes lots of time.
+- It makes good interactive maps, but we often need a static map (eg: we can not print interactive maps!).
 
 Let's explore how to make point maps with `ggplot()`, not `leaflet()`.
 
@@ -202,8 +202,8 @@ Let's explore how to make point maps with `ggplot()`, not `leaflet()`.
 Let's start with the `ggplot()` tools we already know.
 Construct a scatterplot of all `starbucks` locations, not just those in Minnesota, with:
 
--   Latitude and Longitude coordinates (which goes on the y-axis?!)
--   Make the points transparent (alpha = 0.2) and smaller (size = 0.2)
+- Latitude and Longitude coordinates (which goes on the y-axis?!)
+- Make the points transparent (alpha = 0.2) and smaller (size = 0.2)
 
 It's pretty cool that the plots we already know can provide some spatial context.
 But what *don't* you like about this plot?
@@ -268,9 +268,9 @@ Summarize what you learned about Starbucks from this map.
 
 Instead of `world_boundaries <- ne_countries(returnclass = 'sf')` we could zoom in on...
 
--   the continent of Africa: `ne_countries(continent = 'Africa', returnclass = 'sf')`
--   a set of countries: `ne_countries(country = c('france', 'united kingdom', 'germany'), returnclass = 'sf')`
--   boundaries within a country: `ne_states(country = 'united states of america', returnclass = 'sf')`
+- the continent of Africa: `ne_countries(continent = 'Africa', returnclass = 'sf')`
+- a set of countries: `ne_countries(country = c('france', 'united kingdom', 'germany'), returnclass = 'sf')`
+- boundaries within a country: `ne_states(country = 'united states of america', returnclass = 'sf')`
 
 Our goal here will be to map the Starbucks locations in Canada, Mexico, and the US.
 
@@ -539,10 +539,10 @@ ggplot(elections_by_state, aes(map_id = state_name, fill = repub_20_categories))
 
 **Details (if you're curious)**
 
--   `map_id` is a required aesthetic for `geom_map()`.
-    -   It specifies which variable in our dataset indicates the region (here `state_name`).
-    -   It connects this variable (`state_name`) to the `region` variable in our mapping background (`states_map`). These variables must have the same possible outcomes in order to be matched up (`alabama`, `alaska`, `arizona`,...).
--   `expand_limits()` assures that the map covers the entire area it's supposed to, by pulling longitudes and latitudes from the `states_map`.
+- `map_id` is a required aesthetic for `geom_map()`.
+  - It specifies which variable in our dataset indicates the region (here `state_name`).
+  - It connects this variable (`state_name`) to the `region` variable in our mapping background (`states_map`). These variables must have the same possible outcomes in order to be matched up (`alabama`, `alaska`, `arizona`,...).
+- `expand_limits()` assures that the map covers the entire area it's supposed to, by pulling longitudes and latitudes from the `states_map`.
 
 ### ✏️ Name Choropleth Geom
 

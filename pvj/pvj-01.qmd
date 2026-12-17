@@ -22,16 +22,25 @@ step_count <- step_count |>
 ```{r}
 ggplot(step_count, aes(x = steps)) +
   geom_histogram(color = "white") +
-  labs(title = "Number of Steps", x = "Steps", y = "Count")
+  labs(title = "Number of Steps", x = "Steps", y = "Count")+
+  theme_minimal()
+summarize(step_count, minimum_steps = min(steps), median_steps = median(steps), mean_steps = mean(steps), maximum_steps = max(steps))
 ```
+
+> The distribution of my steps has a center of around 10k steps with a range from about 3k to 24.5k.
+> The two highest points appear to be outliers with values of around 23k and 24.5k
 
 ```{r}
 ggplot(step_count, aes(x = day_of_week, y = steps)) +
   geom_boxplot() +
   labs(title = "Steps by Day of the Week", 
        x = "Day of Week", 
-       y = "Steps")
+       y = "Steps")+
+  theme_minimal()
 ```
+
+> This plot shows how my step count varies by day of the week.
+> I seem to walk less on the weekends and more toward the middle of the week with a peak around Wednesday.
 
 ```{r}
 ggplot(step_count, aes(x = date, y = steps, color = day_type)) +
